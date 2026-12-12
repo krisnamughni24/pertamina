@@ -149,7 +149,8 @@ async function liveStart(){
    <label><span>PIN</span><input id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></label>
    <p id="pinm" class="pinm" role="alert"></p><div class="row"><button class="btn" type="submit">Masuk</button><button class="btn alt" type="button" id="pinx">Batal</button></div></form></div>
    <div id="pinmenu" class="pinmenu" hidden><button type="button" id="pmon"></button><button type="button" id="pmout">Keluar dari operator</button></div><div id="ltoast" class="ltoast" role="status" hidden></div>`;
-  [...ui.children].forEach(c=>document.body.appendChild(c));
+  /* the PIN dialog covers the real screen; the menu and toast live in the (possibly scaled) frame beside the pill */
+  const host=$('#frame')||document.body;[...ui.children].forEach(c=>(c.id==='pind'?document.body:host).appendChild(c));
   $('#pinf').onsubmit=pinSubmit;$('#pinx').onclick=()=>$('#pind').hidden=true;$('#pind').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();$('#pind').hidden=true;}});
   $('#pmon').onclick=()=>{LIVE.on=!LIVE.on;liveSend('ev',{k:'away',v:LIVE.on?0:1,seq:++LIVE.seq},false);if(LIVE.on)liveTell({k:'snap',s:liveSnap()});else liveSave();$('#pinmenu').hidden=true;liveBadge();};
   $('#pmout').onclick=()=>liveLeave(0);

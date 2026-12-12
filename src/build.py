@@ -4,6 +4,8 @@ import base64,re,subprocess
 A=open('base/app.js').read()
 def cut(a,b): i=A.index(a); return A[i:A.index(b,i)]
 m=open('main.js').read()
+ROOT="const root=document.documentElement,nf=n=>n.toLocaleString('id-ID');\n";assert m.count(ROOT)==1
+m=m.replace(ROOT,ROOT+open('frame.js').read(),1)
 charts=cut('/* Charts at true pixel size */','const ro=new ResizeObserver')
 lib=cut('const T=THREE,cv=','/* Scenes */')
 lib=lib.replace("SC.add(g)","SC.add(g)")
@@ -18,5 +20,6 @@ subprocess.run(['python3','mk_sheet.py'],check=True)
 h=open('head.html').read().replace('</head>','<style>\n'+open('stage.css').read()+'</style>\n</head>',1).replace('@@LOGO@@',base64.b64encode(open('assets/logo.webp','rb').read()).decode())
 sh=open('sheet.html').read(); k='<button class="t" id="nb"'; assert sh.count(k)==1
 sh=sh.replace(k,'<button id="film" aria-pressed="false" aria-label="Putar sebagai film"><svg viewBox="0 0 24 24"><path class="a" d="M7 5l12 7-12 7z" fill="currentColor"/><path class="b" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>\n'+k)
-open('../index.html','w').write(h+sh+'<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>\n'+m+'</script>\n</body>\n</html>\n')
+from fxcss import fx_css
+open('../index.html','w').write(fx_css(h+sh+'<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>\n'+m+'</script>\n</body>\n</html>\n'))
 print(subprocess.run(['node','--check','app.js'],capture_output=True,text=True).stderr[:800] or 'ok')

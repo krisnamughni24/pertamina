@@ -10,6 +10,10 @@ The whole presentation is one self-contained page: **`index.html`**. Open it in 
 - Film mode (about 4 minutes), keyboard navigation, light and dark themes, and an appendix (Lampiran) with the full data.
 - The lab drives the island's hero station hour by hour (4–20 Oct) from a small illustrative model; its assumptions are listed in the appendix under "Asumsi". It is a model, not a measurement.
 
+## Landscape frame
+
+Whenever the screen is wider than it is tall (a phone turned sideways, a tablet, a desktop window), the page is laid out once at 1280×720 and scaled to fit, letterboxed, so every device shows the same 16:9 composition. Upright phones keep the responsive portrait layout. `frame.js` does the scaling; at build time `fxcss.py` scopes the narrow-screen media queries to portrait and turns `vw`/`vh` into variables that follow the frame.
+
 ## Live mode
 
 Anyone who knows the operator PIN can drive the presentation; no account is needed. Tap **Masuk operator**, enter the PIN, and your scene changes, events, controls, appendix and lab are mirrored on every other open copy of the page. Followers stay locked while an operator is on air and can explore freely when nobody is. Entering the PIN on a second device takes the broadcast over; **Keluar dari operator** ends it.
@@ -38,6 +42,7 @@ python3 build.py     # writes ../index.html
 | `lab.js` | the one-station lab model and its panel |
 | `live.js` | live mode: one operator (PIN), everyone else follows |
 | `set_pin.mjs`, `live_key.json` | makes and holds the PIN-sealed operator key |
+| `frame.js`, `fxcss.py` | the 16:9 landscape frame and its CSS pass |
 | `island.js`, `life.js`, `loop.js` | the 3D island (roads, buildings, traffic) and render loop |
 | `mk_sheet.py` | builds the appendix |
 | `base/` | earlier build parts that `build.py` and `mk_sheet.py` reuse |

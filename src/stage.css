@@ -476,8 +476,10 @@
 #stage .e-line .thx{font:600 12px "Libre Franklin",sans-serif;fill:light-dark(#8a6400,#f2c94c);text-anchor:end;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 #stage .e-line[data-gs="4"] .bi.lo{transition:fill .45s .7s}
 #stage .e-line .call{font:700 13px Jost,sans-serif;fill:var(--red);text-anchor:middle}
-#stage .e-line .lg{opacity:0;transition:opacity .5s .4s}#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) .lg{opacity:1}
-#stage .e-line .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-line .lg .i{fill:var(--in)}#stage .e-line .lg .o{fill:var(--out)}
+/* the legend names the red stock line from the first step; sales in and out join it when the bars appear */
+#stage .e-line .lgb{opacity:0;transition:opacity .5s .4s}#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) .lgb{opacity:1}
+#stage .e-line .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-line .lgi{fill:var(--in)}#stage .e-line .lgo{fill:var(--out)}
+#stage :is(.e-line,.e-q) .lgs{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}#stage :is(.e-line,.e-q) .lgd{fill:var(--surface);stroke:var(--red);stroke-width:1.8}
 /* bands: panic buying (steps 2-3), the Waspada week and the decision week (steps 5-6) */
 #stage .e-line .bnd{opacity:0;transition:opacity .6s}
 #stage .e-line .bnd rect{fill:color-mix(in srgb,var(--c) 16%,transparent)}
@@ -511,7 +513,7 @@
 #stage .e-q .dt{fill:var(--surface);stroke:var(--red);stroke-width:2.2}
 #stage .e-q .ls{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:6 5;opacity:0;transition:opacity .4s}#stage .e-q.zd:not([data-tq="0"]) .ls{opacity:.9}
 #stage .e-q .lst{font:700 13px Jost,sans-serif;fill:var(--red);text-anchor:end;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
-#stage .e-q .lg{opacity:0;transition:opacity .5s}#stage .e-q.zd .lg{opacity:1}
+#stage .e-q .lgb{opacity:0;transition:opacity .5s}#stage .e-q.zd .lgb{opacity:1}
 #stage .e-q .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-q .lgi{fill:var(--in)}#stage .e-q .lgo{fill:var(--out)}#stage .e-q .lgx{fill:#7fa8d6;stroke:#2f6db5;stroke-dasharray:3 2}
 
 /* ---------- How Might We (scene 25): from what Bali showed, through two questions, to the answers ---------- */

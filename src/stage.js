@@ -156,8 +156,8 @@ function queueRoom(){
     sv.innerHTML=`<defs><clipPath id="qclip"><rect x="${L}" y="0" width="${f1(pw)}" height="${f1(H)}"/></clipPath></defs>${grid}<text class="yl u" x="${L-6}" y="${T-12}">KL/hari</text>
       <g clip-path="url(#qclip)"><g class="bars">${bars}</g><path class="ln"/><path class="ls"/><g class="dts">${STOCK.map((v,k)=>`<circle class="dt" data-d="${k+1}" cy="${f1(Y(v))}" r="${sm?4:5}"/>`).join('')}</g></g>
       <text class="lst"></text><text class="xl u" x="${f1(W-R)}" y="${f1(P+36)}">Oktober</text>
-      <g class="lg"><rect class="lgi" x="${L}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+14}" y="${T-21}">masuk</text><rect class="lgo" x="${L+(sm?58:66)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?72:80)}" y="${T-21}">terjual</text>
-      <rect class="lgx" x="${L+(sm?120:136)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?134:150)}" y="${T-21}">tambahan truk</text></g>`;
+      <g class="lg"><path class="lgs" d="M${L} ${T-25}h16"/><circle class="lgd" cx="${L+8}" cy="${T-25}" r="3"/><text x="${L+21}" y="${T-21}">stok</text><rect class="lgi" x="${L+(sm?52:58)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?66:72)}" y="${T-21}">masuk</text><rect class="lgo" x="${L+(sm?108:122)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?122:136)}" y="${T-21}">terjual</text>
+      <g class="lgb"><rect class="lgx" x="${L+(sm?168:190)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?182:204)}" y="${T-21}">tambahan truk</text></g></g>`;
     g={L,pw,P,Y,sm};kq=-1;lay();}
   /* place everything for the visible day range [a,b] (the zoom) and the simulated extra (q) */
   function lay(){if(!g)return;const[a,b]=dom,n=b-a+1,cw=g.pw/n,X=d=>g.L+(d-a+.5)*cw,bw=Math.max(3,Math.min(cw*.3,60)),q=S.tq||0,x=TQ[q],per=x/(Z1-Z0+1),kept=per*KEPT,Y=g.Y;
@@ -351,7 +351,8 @@ function lineRoom(){
     s1.innerHTML=`<g class="pl">${grid}<text class="yl u" x="${L-6}" y="${T-10}">KL/hari</text>${xl}
       ${band(13,16,'y pb','Panic buying',sm?'':'penjualan s.d. +35%')}${band(4,10,'y wa','7 hari Waspada',sm?'tanpa tindakan':'tanpa tindakan')}${band(11,17,'r mk','Minggu keputusan',sm?'akar masalah':'akar masalah, bukan panic buying')}
       <g class="bars">${bars}</g>${thr}${hi}<path class="ln" d="M${pts}"/><g class="dts">${dots}</g>${pt}
-      <g class="lg"><rect class="i" x="${L}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+14}" y="${T-13}">sales in</text><rect class="o" x="${L+(sm?62:72)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?76:86)}" y="${T-13}">sales out</text></g>
+      <g class="lg"><path class="lgs" d="M${L} ${T-17}h16"/><circle class="lgd" cx="${L+8}" cy="${T-17}" r="3"/><text x="${L+21}" y="${T-13}">stok SPBU</text>
+       <g class="lgb"><rect class="lgi" x="${L+(sm?84:94)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?98:108)}" y="${T-13}">sales in</text><rect class="lgo" x="${L+(sm?146:164)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?160:178)}" y="${T-13}">sales out</text></g></g>
       <line class="l-cur" y1="${T}" y2="${f1(P)}"/><text class="rd" x="${W-R}" y="${T-10}"></text></g>`;
     el._X=X;}
   return{el,enter(){hov=0;gs_=-1;drw=1;},sync(){

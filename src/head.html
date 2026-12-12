@@ -157,7 +157,7 @@ a{color:inherit}
 .locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
 .steps button{font-variant-numeric:tabular-nums}
 /* scene 8: the loop picture and the truck simulation under the text */
-.cyc{width:min(100%,280px);height:auto;overflow:visible}
+.cyc{width:min(100%,280px);height:auto;overflow:visible;justify-self:center}
 .cyc .ca{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 7;animation:cyc 1.2s linear infinite}
 .cyc marker path{fill:var(--red)}
 @keyframes cyc{to{stroke-dashoffset:-13}}
@@ -385,8 +385,8 @@ body{font-size:16px}
 <defs><marker id="cya" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
 <path class="ca" d="M150 26A62 62 0 0 1 188 70" marker-end="url(#cya)"/><path class="ca" d="M188 106A62 62 0 0 1 150 150" marker-end="url(#cya)"/><path class="ca" d="M110 150A62 62 0 0 1 72 106" marker-end="url(#cya)"/><path class="ca" d="M72 70A62 62 0 0 1 110 26" marker-end="url(#cya)"/>
 <text class="cr" x="130" y="95">R</text>
-<g class="cn"><rect x="92" y="6" width="76" height="28" rx="14"/><text x="130" y="25">Antrean</text></g>
-<g class="cn"><rect x="166" y="74" width="84" height="28" rx="14"/><text x="208" y="93">Khawatir</text></g>
+<g class="cn"><rect x="88" y="6" width="84" height="28" rx="14"/><text x="130" y="25">Antrean</text></g>
+<g class="cn"><rect x="164" y="74" width="92" height="28" rx="14"/><text x="210" y="93">Khawatir</text></g>
 <g class="cn"><rect x="88" y="142" width="84" height="28" rx="14"/><text x="130" y="161">Isi penuh</text></g>
 <g class="cn hot"><rect x="4" y="74" width="92" height="28" rx="14"/><text x="50" y="93">Stok habis</text></g>
 </svg>

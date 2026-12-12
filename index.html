@@ -528,8 +528,10 @@ a{color:inherit}
 #stage .e-line .thx{font:600 12px "Libre Franklin",sans-serif;fill:light-dark(#8a6400,#f2c94c);text-anchor:end;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 #stage .e-line[data-gs="4"] .bi.lo{transition:fill .45s .7s}
 #stage .e-line .call{font:700 13px Jost,sans-serif;fill:var(--red);text-anchor:middle}
-#stage .e-line .lg{opacity:0;transition:opacity .5s .4s}#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) .lg{opacity:1}
-#stage .e-line .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-line .lg .i{fill:var(--in)}#stage .e-line .lg .o{fill:var(--out)}
+/* the legend names the red stock line from the first step; sales in and out join it when the bars appear */
+#stage .e-line .lgb{opacity:0;transition:opacity .5s .4s}#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) .lgb{opacity:1}
+#stage .e-line .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-line .lgi{fill:var(--in)}#stage .e-line .lgo{fill:var(--out)}
+#stage :is(.e-line,.e-q) .lgs{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}#stage :is(.e-line,.e-q) .lgd{fill:var(--surface);stroke:var(--red);stroke-width:1.8}
 /* bands: panic buying (steps 2-3), the Waspada week and the decision week (steps 5-6) */
 #stage .e-line .bnd{opacity:0;transition:opacity .6s}
 #stage .e-line .bnd rect{fill:color-mix(in srgb,var(--c) 16%,transparent)}
@@ -563,7 +565,7 @@ a{color:inherit}
 #stage .e-q .dt{fill:var(--surface);stroke:var(--red);stroke-width:2.2}
 #stage .e-q .ls{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:6 5;opacity:0;transition:opacity .4s}#stage .e-q.zd:not([data-tq="0"]) .ls{opacity:.9}
 #stage .e-q .lst{font:700 13px Jost,sans-serif;fill:var(--red);text-anchor:end;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
-#stage .e-q .lg{opacity:0;transition:opacity .5s}#stage .e-q.zd .lg{opacity:1}
+#stage .e-q .lgb{opacity:0;transition:opacity .5s}#stage .e-q.zd .lgb{opacity:1}
 #stage .e-q .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-q .lgi{fill:var(--in)}#stage .e-q .lgo{fill:var(--out)}#stage .e-q .lgx{fill:#7fa8d6;stroke:#2f6db5;stroke-dasharray:3 2}
 
 /* ---------- How Might We (scene 25): from what Bali showed, through two questions, to the answers ---------- */
@@ -792,7 +794,7 @@ a{color:inherit}
 .locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
 .steps button{font-variant-numeric:tabular-nums}
 /* scene 8: the loop picture and the truck simulation under the text */
-.cyc{width:min(100%,280px);height:auto;overflow:visible}
+.cyc{width:min(100%,280px);height:auto;overflow:visible;justify-self:center}
 .cyc .ca{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 7;animation:cyc 1.2s linear infinite}
 .cyc marker path{fill:var(--red)}
 @keyframes cyc{to{stroke-dashoffset:-13}}
@@ -1011,8 +1013,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <defs><marker id="cya" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
 <path class="ca" d="M150 26A62 62 0 0 1 188 70" marker-end="url(#cya)"/><path class="ca" d="M188 106A62 62 0 0 1 150 150" marker-end="url(#cya)"/><path class="ca" d="M110 150A62 62 0 0 1 72 106" marker-end="url(#cya)"/><path class="ca" d="M72 70A62 62 0 0 1 110 26" marker-end="url(#cya)"/>
 <text class="cr" x="130" y="95">R</text>
-<g class="cn"><rect x="92" y="6" width="76" height="28" rx="14"/><text x="130" y="25">Antrean</text></g>
-<g class="cn"><rect x="166" y="74" width="84" height="28" rx="14"/><text x="208" y="93">Khawatir</text></g>
+<g class="cn"><rect x="88" y="6" width="84" height="28" rx="14"/><text x="130" y="25">Antrean</text></g>
+<g class="cn"><rect x="164" y="74" width="92" height="28" rx="14"/><text x="210" y="93">Khawatir</text></g>
 <g class="cn"><rect x="88" y="142" width="84" height="28" rx="14"/><text x="130" y="161">Isi penuh</text></g>
 <g class="cn hot"><rect x="4" y="74" width="92" height="28" rx="14"/><text x="50" y="93">Stok habis</text></g>
 </svg>
@@ -1949,8 +1951,8 @@ function queueRoom(){
     sv.innerHTML=`<defs><clipPath id="qclip"><rect x="${L}" y="0" width="${f1(pw)}" height="${f1(H)}"/></clipPath></defs>${grid}<text class="yl u" x="${L-6}" y="${T-12}">KL/hari</text>
       <g clip-path="url(#qclip)"><g class="bars">${bars}</g><path class="ln"/><path class="ls"/><g class="dts">${STOCK.map((v,k)=>`<circle class="dt" data-d="${k+1}" cy="${f1(Y(v))}" r="${sm?4:5}"/>`).join('')}</g></g>
       <text class="lst"></text><text class="xl u" x="${f1(W-R)}" y="${f1(P+36)}">Oktober</text>
-      <g class="lg"><rect class="lgi" x="${L}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+14}" y="${T-21}">masuk</text><rect class="lgo" x="${L+(sm?58:66)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?72:80)}" y="${T-21}">terjual</text>
-      <rect class="lgx" x="${L+(sm?120:136)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?134:150)}" y="${T-21}">tambahan truk</text></g>`;
+      <g class="lg"><path class="lgs" d="M${L} ${T-25}h16"/><circle class="lgd" cx="${L+8}" cy="${T-25}" r="3"/><text x="${L+21}" y="${T-21}">stok</text><rect class="lgi" x="${L+(sm?52:58)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?66:72)}" y="${T-21}">masuk</text><rect class="lgo" x="${L+(sm?108:122)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?122:136)}" y="${T-21}">terjual</text>
+      <g class="lgb"><rect class="lgx" x="${L+(sm?168:190)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?182:204)}" y="${T-21}">tambahan truk</text></g></g>`;
     g={L,pw,P,Y,sm};kq=-1;lay();}
   /* place everything for the visible day range [a,b] (the zoom) and the simulated extra (q) */
   function lay(){if(!g)return;const[a,b]=dom,n=b-a+1,cw=g.pw/n,X=d=>g.L+(d-a+.5)*cw,bw=Math.max(3,Math.min(cw*.3,60)),q=S.tq||0,x=TQ[q],per=x/(Z1-Z0+1),kept=per*KEPT,Y=g.Y;
@@ -2144,7 +2146,8 @@ function lineRoom(){
     s1.innerHTML=`<g class="pl">${grid}<text class="yl u" x="${L-6}" y="${T-10}">KL/hari</text>${xl}
       ${band(13,16,'y pb','Panic buying',sm?'':'penjualan s.d. +35%')}${band(4,10,'y wa','7 hari Waspada',sm?'tanpa tindakan':'tanpa tindakan')}${band(11,17,'r mk','Minggu keputusan',sm?'akar masalah':'akar masalah, bukan panic buying')}
       <g class="bars">${bars}</g>${thr}${hi}<path class="ln" d="M${pts}"/><g class="dts">${dots}</g>${pt}
-      <g class="lg"><rect class="i" x="${L}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+14}" y="${T-13}">sales in</text><rect class="o" x="${L+(sm?62:72)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?76:86)}" y="${T-13}">sales out</text></g>
+      <g class="lg"><path class="lgs" d="M${L} ${T-17}h16"/><circle class="lgd" cx="${L+8}" cy="${T-17}" r="3"/><text x="${L+21}" y="${T-13}">stok SPBU</text>
+       <g class="lgb"><rect class="lgi" x="${L+(sm?84:94)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?98:108)}" y="${T-13}">sales in</text><rect class="lgo" x="${L+(sm?146:164)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?160:178)}" y="${T-13}">sales out</text></g></g>
       <line class="l-cur" y1="${T}" y2="${f1(P)}"/><text class="rd" x="${W-R}" y="${T-10}"></text></g>`;
     el._X=X;}
   return{el,enter(){hov=0;gs_=-1;drw=1;},sync(){

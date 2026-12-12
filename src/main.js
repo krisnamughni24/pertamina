@@ -160,7 +160,7 @@ let tm=0;const halt=()=>{clearInterval(tm);tm=0;};
 const play=(ms,f)=>{halt();tm=setInterval(()=>{if(!f())halt();},ms);};
 const run=(from,to,ms)=>{S.day=calm.matches?to:from;showDay();if(!calm.matches&&from<to)play(ms,()=>{S.day++;showDay();return S.day<to;});};
 const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>{halt();S.sh=2;api.fly();},5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>run(13,16,1300),9:()=>{},10:()=>run(17,20,1500),23:()=>ktRest(),24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
-const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<3:S.i===23?!(S.kt&&S.kt.length===4&&S.kt.every(Boolean)):!S.done);
+const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<5:S.i===23?!(S.kt&&S.kt.length===4&&S.kt.every(Boolean)):!S.done);
 function showAct(){$$('.s').forEach((e,k)=>e.classList.toggle('wait',k===S.i&&waiting()));$('#nextb').classList.toggle('run',waiting());$('#nextb').setAttribute('aria-label',waiting()?ACT[S.i]:'Adegan berikutnya');}
 /* Numbers run up to their value when they appear */
 const cnts=new Map();
@@ -169,16 +169,18 @@ function count(el){const s=el.dataset.v||(el.dataset.v=el.textContent);cancelAni
 const counts=()=>{if(!waiting())$$('.fact b,.flows b',$$('.s')[S.i]).forEach(count);};
 function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});if(S.i===24){gsGo((S.gs||0)+1);return;}S.done=1;showAct();counts();DO[S.i]();wake();}
 /* Chart scene (24): [when, headline, line, numbers] per step, and the button that opens the next step */
-/* October, read like an iceberg: the event on top, the pattern, the structure and the root cause below the waterline */
-const GSX=[['Kejadian · 17 Oktober','Pembatasan baru datang setelah panic buying.','Seharusnya dipicu tanda bahaya, bukan oleh antrean.',[]],
- ['Pola · 4–17 Oktober','Pasokan pulih sejak 12 Oktober, stok tetap rendah.','Empat belas hari di bawah rata-rata.',[]],
- ['Struktur · 4–11 Oktober','Tanda bahaya sudah terbaca sejak 4 Oktober.','Tujuh hari Waspada, tanpa pemicu tindakan.',[]],
- ['Akar masalah','Keputusan tanpa pemicu terukur.','Dengan protokol, usulan pembatasan sampai ke Pemda 12 Oktober: lima hari lebih cepat.',[]]],
- GSB=['Lihat polanya','Lihat strukturnya','Temukan akar masalah'];
-function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').textContent=x[1];$('#gsp').textContent=x[2];
+/* October in one chart, six short steps; the speaker tells the rest */
+const GSX=[['Stok SPBU Bali · 1–22 Oktober','Stok turun dua minggu.','',[]],
+ ['13–16 Oktober','Panic buying.','',[]],
+ ['17 Oktober','Pembatasan baru berlaku.','Setelah panic buying.',[]],
+ ['Sales in dan sales out','Pasokan pulih sejak 12 Oktober.','Stok tetap rendah.',[]],
+ ['4–10 Oktober','Tanda sudah ada.','Kiriman 59% dan 49%. Tujuh hari tanpa tindakan.',[]],
+ ['11–17 Oktober','Minggu keputusan.','Akar masalah: keputusan tanpa pemicu terukur.',[]]],
+ GSB=['Tandai panic buying','Lihat pembatasan','Munculkan sales','Lihat tandanya','Minggu keputusan'];
+function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').textContent=x[1];$('#gsp').textContent=x[2];$('#gsp').hidden=!x[2];
   const f=$('#gsf');f.className='flows'+(x[3].length>2?' f3':'');f.innerHTML=x[3].map(n=>`<p><b>${n[0]}</b><span>${n[1]}</span></p>`).join('');f.hidden=!x[3].length;$$('b',f).forEach(count);
-  const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=3;press('#gsx button',e=>+e.dataset.gs===g);}
-function gsGo(g){g=Math.max(0,Math.min(3,g));S.gs=g;S.lk=-1;S.done=g>=3?1:0;halt();if(g===2)run(3,11,600);else S.day=g>2?22:16;gsShow();showAct();wake();}
+  const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=5;press('#gsx button',e=>+e.dataset.gs===g);}
+function gsGo(g){g=Math.max(0,Math.min(5,g));S.gs=g;S.lk=-1;S.done=g>=5?1:0;halt();S.day=16;gsShow();showAct();wake();}
 const next=()=>waiting()?doAct():go(step(S.i,1));
 const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;showStage();},14:()=>{S.day=4;S.ks=1;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
@@ -191,9 +193,9 @@ function runH(){show4();play(1500,()=>{S.h++;show4();return S.h<6;});}
 
 /* Film: the story plays by itself, including the events and the controls. Any touch or key hands it back to the viewer */
 let film=0,ft=[];const tap_=s=>()=>{const e=$(s);if(!e)return;if(typeof e.click==='function')e.click();else e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));},later=(ms,f)=>ft.push(setTimeout(f,ms));
-const DEMO={1:[7800,'#br [data-br="k"]'],24:[8600,()=>gsGo(2),15400,()=>gsGo(3)],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2500,'.pre button:nth-child(1)',5500,'.pre button:nth-child(2)',8500,'.pre button:nth-child(3)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
+const DEMO={1:[7800,'#br [data-br="k"]'],24:[6800,()=>gsGo(2),11600,()=>gsGo(3),16000,()=>gsGo(4),21000,()=>gsGo(5)],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2500,'.pre button:nth-child(1)',5500,'.pre button:nth-child(2)',8500,'.pre button:nth-child(3)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
  24:[5600,'.e-line [data-lk="1"]',8600,()=>doAct(),12600,'.e-line [data-lk="0"]',15600,()=>doAct(),19600,'.e-line [data-lk="1"]'],14:[6200,'#ksx [data-ks="2"]',12600,'#ksx [data-ks="3"]'],25:[2400,'.e-hmw [data-hm="0"]',7400,'.e-hmw [data-hm="1"]'],26:[18600,'.e-cycle [data-cs="1"]'],27:[6200,'.e-risk [data-uv="100"]',9200,'.e-risk [data-uv="50"]']},
- LEN_={1:17,4:14,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:19,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:24,25:13,26:21,27:15};
+ LEN_={1:17,4:14,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:19,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:27,25:13,26:21,27:15};
 function plan(){ft.forEach(clearTimeout);ft=[];if(!film)return;const i=S.i,d=DEMO[i]||[];let t=(LEN_[i]||Math.min(13,5+$$('.s')[i].querySelector('.cap').textContent.split(/\s+/).length/7))*1000;
   if(ACT[i])later(i===4?7600:2600,doAct);if(i===20)$$('#dec input').forEach(c=>c.checked&&c.click());
   for(let k=0;k<d.length;k+=2)later(d[k],typeof d[k+1]==='string'?tap_(d[k+1]):d[k+1]);
@@ -257,7 +259,7 @@ function svShow(n){const im=$('#svi');if(im.dataset.n!=n){im.dataset.n=n;im.src=
     if(z)requestAnimationFrame(()=>{sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2;});});
   sc.addEventListener('pointerdown',e=>{x0=sc.classList.contains('z')||e.pointerType==='mouse'?null:e.clientX;y0=e.clientY;});
   sc.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))sheet(S.sheet+(dx<0?1:-1)||1);});}
-$('#lb').onclick=()=>sheet(S.sheet?0:S.i===24?[3,3,13,12][S.gs||0]:[1,2,3,3,3,13,4,3,4,12,3,14,12,9,11,11,14,12,16,20,20,14,2,5,3,7,8,17][S.i]);$('#sx').onclick=()=>sheet(0);
+$('#lb').onclick=()=>sheet(S.sheet?0:S.i===24?[3,3,3,3,13,12][S.gs||0]:[1,2,3,3,3,13,4,3,4,12,3,14,12,9,11,11,14,12,16,20,20,14,2,5,3,7,8,17][S.i]);$('#sx').onclick=()=>sheet(0);
 document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e.target.closest('.cap button,.cap summary,.cap label')){S.sel=null;api.card();api.home();}const t=e.target.closest('[data-step],[data-sheet],[data-p],[data-m],.next24');if(!t)return;const d=t.dataset;
   if(d.step)sheet(0),go(+d.step);else if(d.sheet)sheet(+d.sheet);
   else if(d.p){S.lv=d.p.split(',').map(Number);S.stage=detect(S.lv);S.safe=0;showStage();}

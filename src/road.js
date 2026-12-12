@@ -6,7 +6,7 @@
    checks roadOwn). */
 let roadOwn=0;
 try{(()=>{
-const RD=$('#road'),LEG=$('#rleg');if(!RD)return;
+const RD=$('#road');if(!RD)return;
 let RR;try{RR=new T.WebGLRenderer({canvas:RD,antialias:true});}catch(e){return;}
 /* keep the island from flashing on the cover while this world is built */
 if(deck.scrollLeft<deck.clientWidth*.5)roadOwn=1;
@@ -237,9 +237,6 @@ const camP=v3(),camL=v3(),tp=v3(),FWD=v3(),off=v3(),tmpV=v3(),velV=v3();
 function frame_(s,o){const k=camKey(s),a=at(s+k[0],AQ[1]),b=at(s+k[3],AQ[2]);o.p.copy(a.p).addScaledVector(a.l,2+k[1]).setY(a.p.y+k[2]);o.l.copy(b.p).addScaledVector(b.l,2).setY(b.p.y+1.4+k[4]);return o;}
 const SH={p:v3(),l:v3()};
 
-/* ---- route strip ---- */
-const LEGN=['Kilang','Pegunungan','Jembatan','Jalan rusak','SPBU'],LEGS=[0,sSw,sB0-20,sB1+20,sTown0,sCoast];
-LEG.innerHTML='<ol>'+LEGN.map(n=>`<li><i></i><span>${n}</span></li>`).join('')+'</ol>';const LI=[...LEG.querySelectorAll('li')];let legK=-2,legP=-1;
 
 /* ---- draw one moment ---- */
 let lastS=-1,spin=0,clock=0,CAMO=null;
@@ -263,10 +260,6 @@ function draw(c,dt){const s=sOfT(c),a=at(s,AQ[0]),md=mudAt(s);paint(md);
   /* rain over the mud, round the camera */
   RAIN.m.material.opacity=.7*md;RAIN.m.material.color.set(0x8e9fb4);RAIN.m.visible=md>.01;
   if(RAIN.m.visible){const P=RAIN.P;RAIN.O.forEach((o,i)=>{o[1]-=dt*36;if(o[1]<0)o[1]+=28;const x=camP.x+o[0],y=camP.y-8+o[1],z=camP.z+o[2],j=i*6;P[j]=x;P[j+1]=y;P[j+2]=z;P[j+3]=x+.25;P[j+4]=y+1.1;P[j+5]=z+.1;});RAIN.m.geometry.attributes.position.needsUpdate=true;}
-  /* route strip: the leg under way; on the coast road back, every leg is done */
-  let n=-1;for(let i=0;i<5;i++)if(s>=LEGS[i]&&s<LEGS[i+1])n=i;
-  if(legK!==n){legK=n;LI.forEach((l,i)=>{l.classList.toggle('on',i===n);l.classList.toggle('past',n<0||i<n);});}
-  const lp=n<0?1:Math.round(cl((s-LEGS[n])/(LEGS[n+1]-LEGS[n]),0,1)*40)/40;if(lp!==legP){legP=lp;LEG.style.setProperty('--p',lp);}
   RR.render(SCN,CAM);}
 
 /* ---- size, framing, loop ---- */
@@ -275,7 +268,7 @@ let Wd=0,Hd=0,PL=false;function fit(){const w=RD.clientWidth,h=RD.clientHeight;i
 let ready=0,fin=0,raf_=0,lastT=0,lastO=-1,lastK='';
 const vis=()=>{const t=deck.scrollLeft/Math.max(1,deck.clientWidth);return cl(1-t*1.35,0,1);};
 function step(now){raf_=0;const real=Math.min(.1,(now-lastT)/1000||.016);lastT=now;if(!ready)return;
-  fin=Math.min(1,fin+real/.5);const o=vis()*fin;if(o!==lastO){RD.style.opacity=o.toFixed(3);LEG.hidden=o<.5;document.body.classList.toggle('rdon',o>.02);lastO=o;}
+  fin=Math.min(1,fin+real/.5);const o=vis()*fin;if(o!==lastO){RD.style.opacity=o.toFixed(3);document.body.classList.toggle('rdon',o>.02);lastO=o;}
   const own=vis()>=.999?1:0;if(own!==roadOwn){roadOwn=own;if(!own)wake();}
   if(o<=0)return;
   if(RD.clientWidth!==Wd||RD.clientHeight!==Hd)fit();

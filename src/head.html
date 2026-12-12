@@ -156,6 +156,15 @@ a{color:inherit}
 @keyframes lvp{70%{box-shadow:0 0 0 7px transparent}}@media(prefers-reduced-motion:reduce){#live.on i{animation:none}}
 .locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
 .steps button{font-variant-numeric:tabular-nums}
+/* action-card status buttons and the indicator presets wear the colour of the status they lead to */
+.pre button[data-st]{--c:var(--s0);--on:#fff;box-shadow:inset 0 0 0 2px var(--c);color:var(--ink)}
+.pre button[data-st]::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.pre button[data-st="1"]{--c:var(--s1);--on:#3a2a00}.pre button[data-st="2"]{--c:var(--s2)}.pre button[data-st="3"]{--c:var(--s3)}
+.pre button[data-st][aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}.pre button[data-st][aria-pressed=true]::before{background:var(--on)}
+#ksx button{--c:var(--s0);--on:#fff;box-shadow:inset 0 0 0 2px var(--c);color:var(--ink)}
+#ksx button::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+#ksx button[data-ks="1"]{--c:var(--s1);--on:#3a2a00}#ksx button[data-ks="2"]{--c:var(--s2)}#ksx button[data-ks="3"]{--c:var(--s3)}
+#ksx button[aria-pressed=true]{background:var(--c);color:var(--on);box-shadow:none}#ksx button[aria-pressed=true]::before{background:var(--on)}
 /* scene 8: the truck simulation under the text */
 .tq{display:grid;gap:8px}.tq small{font:600 12px "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 #tqx button{font-variant-numeric:tabular-nums}
@@ -454,8 +463,7 @@ body{font-size:16px}
 <h2>5 leading. 2 lagging.</h2>
 <p>Ketuk. Status menyala.</p>
 <div class="now" aria-live="polite"><b class="nowt"></b><button class="next24">Maju 24 jam</button><span class="nowr"></span></div>
-<div class="row chips pre"><button data-p="0,0,0,0,1,0,0">4 Okt</button><button data-p="0,0,0,0,2,0,0">11 Okt</button><button data-p="0,0,0,0,2,3,3">13 Okt</button><button data-p="0,0,2,0,0,0,0">1 sinyal publik</button><button data-p="0,0,0,0,0,0,0">Normal</button></div>
-<button class="btn alt" data-sheet="9">Tabel</button>
+<div class="row chips pre"><button data-p="0,0,0,0,0,0,0" data-st="0">Normal</button><button data-p="0,0,0,0,1,0,0" data-st="1">4 Okt</button><button data-p="0,0,2,0,0,0,0" data-st="1">Sinyal publik</button><button data-p="0,0,0,0,2,0,0" data-st="2">11 Okt</button><button data-p="0,0,0,0,2,3,3" data-st="3">13 Okt</button></div>
 <p class="src"><b>Krisis</b>: indikator 4/5 atau 2 kelompok</p>
 </div><div class="view"></div>
 </section>
@@ -473,7 +481,6 @@ body{font-size:16px}
 <p class="when">Kartu aksi</p>
 <h2>4 status. Setiap tindakan bertenggat.</h2>
 <div class="row chips" id="ksx"><button data-ks="0">Normal</button><button data-ks="1">Waspada</button><button data-ks="2">Krisis</button><button data-ks="3">Darurat</button></div>
-<div class="row"><button class="btn alt replay">Putar lagi</button></div>
 </div><div class="view"></div>
 </section>
 

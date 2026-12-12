@@ -80,7 +80,7 @@ let lbSent='';function labUI(){if(LIVE&&LIVE.role==='op'){const k=JSON.stringify
   $$('#lvar .var').forEach(v=>{const k=v.dataset.k,d=LBV.find(x=>x[0]===k);$('output',v).textContent=d[5](+$('input',v).value);v.classList.toggle('ch',+$('input',v).value!==LVD[k]);});
   const ap=$('#lapply');if(ap)ap.classList.toggle('dirty',!!LS.dirty);}
 let lbT=0,lbLast=0;function labTick(now){lbT=0;if(!LS.play||S.i!==21){LS.play=0;labUI();return;}const dt=Math.min(.1,(now-(lbLast||now))/1000);lbLast=now;
-  LS.acc=(LS.acc||0)+dt*(LS.sp===3?36:12);if(LS.acc>=1){LS.t=Math.min(LAB.HH-1,LS.t+Math.floor(LS.acc));LS.acc%=1;LS.sync&&LS.sync();}
+  LS.acc=(LS.acc||0)+dt*12*(LS.sp||1);if(LS.acc>=1){LS.t=Math.min(LAB.HH-1,LS.t+Math.floor(LS.acc));LS.acc%=1;LS.sync&&LS.sync();}
   if(LS.t>=LAB.HH-1){LS.play=0;labUI();return;}lbT=requestAnimationFrame(labTick);}
 function labPlay(v){LS.play=v;if(v&&LS.t>=LAB.HH-1)LS.t=0;lbLast=0;labUI();if(v&&!lbT)lbT=requestAnimationFrame(labTick);}
 function labMode(m){LS.mode=m;if(!LS.play&&m===2)LS.t=LAB.HH-1;labUI();LS.sync&&LS.sync();}

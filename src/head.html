@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protokol krisis SPBU</title>
+<meta name="claude:search" content="Interactive 3D story that presents the Protokol Pengendalian Krisis SPBU proposal by ALP Kelompok 9 to company leaders. One living model of Bali, opened from a helicopter view; the camera only zooms into the part of the causal chain being told, from tanker ship and trucks to stations, residents, queue and decision. Viewers set off each event, disturb the system, drag a day timeline, pull six what-if levers, tap any object to follow cause and effect, test seven indicators, replay the alert and crisis action cards and approve four decisions. Speaker script and an eleven-part appendix. Light and dark versions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE a strategist telling the board a true story, then asking for one decision
+   IDEA one living island seen from a helicopter; every scene is the same world, closer or further
+   PICTURE a single 3D Bali whose ship, trucks, tank, queue and decision path drive each other
+   COLOUR the sea carries the mood; deck navy and red; green only for the decision path and recovery
+   TYPE Jost large and light, Libre Franklin for reading, as in the source deck
+   LAYOUT laptop: caption over the sea at left; phone: island above, caption below */
+@property --sky{syntax:"<color>";inherits:true;initial-value:#d9e5f2}
+@property --glow{syntax:"<color>";inherits:true;initial-value:#f2f7fc}
+:root{color-scheme:light dark;
+--surface:light-dark(#ffffff,#0f1f3c);--tint:light-dark(#f0f2f5,#182d52);
+--ink:light-dark(#0b2d5b,#eef4ff);--text:light-dark(#2a3547,#cbd7ea);--mute:light-dark(#4d596b,#a5b5ce);
+--line:light-dark(#c6ccd5,#2f4673);--red:light-dark(#c8141a,#ff8284);--navy:light-dark(#0b2d5b,#26508f);
+--in:light-dark(#aab4c1,#8796ad);--out:light-dark(#0b2d5b,#6ea3ee);
+--s0:light-dark(#2e8b57,#37a267);--s1:#f2b705;--s2:light-dark(#d4600c,#e8731a);--s3:light-dark(#a50f15,#c8232b);
+transition:--sky .9s ease,--glow .9s ease}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 70% 20%,var(--glow),var(--sky) 70%);color:var(--text);font:17px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2{font-family:Jost,"Century Gothic",sans-serif;font-weight:300;color:var(--ink);letter-spacing:-.015em;text-wrap:balance}
+h3{font:600 17px/1.3 Jost,sans-serif;color:var(--ink)}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #3d8bff;outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+:root[data-motion=off],:root[data-motion=off] *{animation:none!important;transition:none!important}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+@keyframes word{from{opacity:0;translate:0 .7em;rotate:3deg}}
+@keyframes soft{from{opacity:0}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+</head>
+<body>
+<style>
+#world{position:fixed;inset:0 0 56px;width:100%;height:calc(100% - 56px);display:block}
+.scrim{position:fixed;inset:0 0 56px;pointer-events:none;transition:opacity .6s;background:linear-gradient(90deg,var(--sky) 30%,color-mix(in srgb,var(--sky) 78%,transparent) 41%,transparent 56%)}
+.scrim.h{opacity:0;background:radial-gradient(ellipse 58% 104% at 2% 100%,var(--sky) 50%,color-mix(in srgb,var(--sky) 72%,transparent) 72%,transparent 94%)}
+.heli .scrim{opacity:0}.heli .scrim.h{opacity:1}
+#hud{position:fixed;top:14px;right:14px;background:var(--surface);border-radius:10px;padding:6px 4px;font-size:14px;line-height:1.25;color:var(--text);box-shadow:0 1px 5px #0b2d5b2b;z-index:2}
+#hs{display:flex;gap:2px}
+#hs span{padding:2px 12px;border-left:1px solid var(--line);white-space:nowrap;display:grid;flex:1 0 auto}#hs span:first-child{border:0}
+#hs b{color:var(--ink);font:600 17px/1.2 Jost,sans-serif}#hs .g{border:0;border-radius:7px;margin:-2px 0 -2px 4px;padding:4px 12px}#hs .g b{color:inherit}
+#tl{position:relative;height:40px;margin:6px 8px 2px;cursor:ew-resize;touch-action:none}
+#tl svg{display:block;width:100%;height:34px;border-bottom:1px solid var(--line)}
+#tl i{position:absolute;bottom:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#e31e24;border:2px solid var(--surface);box-shadow:0 0 0 1px #e31e24}
+#zoom{position:fixed;right:14px;bottom:70px;display:grid;gap:6px;z-index:2}
+#zoom button{width:44px;height:44px;border-radius:10px;background:var(--surface);color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 5px #0b2d5b2b}
+#zoom button:hover{background:var(--tint)}#zoom svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheeted #zoom{display:none}
+#card{position:fixed;right:70px;bottom:70px;width:340px;background:var(--surface);border-radius:14px;box-shadow:0 6px 28px #04102444;padding:14px 18px 16px;z-index:3;display:grid;gap:10px;font-size:15px;line-height:1.45}
+#card h3{font-size:22px;padding-right:40px}#card p{color:var(--ink)}#card div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#card small{width:100%;font-size:13px;color:var(--mute)}
+#card div button{min-height:40px;padding:0 13px;border-radius:9px;background:var(--tint);color:var(--ink);font-weight:600}
+#card .x{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+#tip{position:fixed;left:0;top:0;background:#0b2d5b;color:#fff;font-size:13px;font-weight:600;padding:4px 9px;border-radius:6px;pointer-events:none;z-index:3;white-space:nowrap}
+#no3d{position:fixed;right:20px;top:20px;max-width:300px;background:var(--surface);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:15px;z-index:2}
+.view{touch-action:none}
+.tag.act{background:#e31e24;color:#fff;box-shadow:0 2px 10px #0b2d5b55}
+.tag.lev{background:#0b2d5b;color:#fff;padding:7px 12px;border-radius:9px;border:1.5px solid #ffffff55}.tag.lev.ch{background:#e31e24}
+.w{display:inline-block;transform-origin:0 100%}
+.fresh .cap>*{animation:rise .75s cubic-bezier(.2,.75,.2,1) calc(.25s + var(--d,0)*.09s) backwards}
+.fresh .cap>h1,.fresh .cap>h2{animation:none}.fresh .w{animation:word .7s cubic-bezier(.2,.75,.2,1) calc(.3s + var(--i)*.065s) backwards}
+.s:not(.wait) .late>*{animation:rise .7s cubic-bezier(.2,.75,.2,1) calc(.1s + var(--d,0)*.14s) backwards}
+:root[data-motion=soft] :is(.fresh .cap>*,.s:not(.wait) .late>*){animation-name:soft}:root[data-motion=soft] .fresh .w{animation:none}
+.fact b,.flows b{font-variant-numeric:tabular-nums}
+.film .acts button[aria-current]{position:relative}.film .acts button[aria-current]::before{background:var(--line)}.film .acts button[aria-current]::after{content:"";position:absolute;left:0;width:100%;height:6px;border-radius:2px;background:#e31e24;transform-origin:0 50%;animation:fill var(--ft,10s) linear both}
+#film .b{display:none}#film[aria-pressed=true] .a{display:none}#film[aria-pressed=true] .b{display:block}
+.mot{font-size:14px;color:var(--mute);line-height:1.5}.mot button{font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.rv{display:grid}.rv>*{grid-area:1/1}.rv .btn{align-self:start}.late{display:grid;gap:inherit;transition:opacity .5s}
+.rv{gap:18px}.wait .late{visibility:hidden;opacity:0}.s:not(.wait) .rv>.btn{display:none}
+.tag.later{background:#586375;color:#fff}
+.sheeted #hud{display:none}
+.chain{display:flex;flex-wrap:wrap;gap:3px 0;font-size:15px;font-weight:600}
+.chain button{color:var(--mute);min-height:30px;display:flex;align-items:center;opacity:.62}
+.chain button+button::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 9px 0 6px;opacity:.7}
+.chain .past{opacity:1;color:var(--ink)}.chain .on{opacity:1;color:var(--red)}
+.sheeted .scrim,.sheeted .scrim.h{opacity:0}
+#tags{position:fixed;inset:0 0 56px;overflow:hidden;pointer-events:none}
+.tag{position:absolute;left:0;top:0;padding:4px 10px;border-radius:7px;background:var(--surface);color:var(--ink);font:600 14px/1.35 "Libre Franklin",sans-serif;white-space:nowrap;box-shadow:0 1px 4px #0b2d5b33;will-change:transform}
+.tag.big{font:600 23px/1.15 Jost,sans-serif;padding:5px 12px}
+.tag.n{width:22px;height:22px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:13px}
+.tag.red,.tag.on{background:#d0181e;color:#fff}.tag.navy{background:#0b2d5b;color:#fff}.tag.green{background:#24764a;color:#fff}
+.deck{position:fixed;inset:0 0 56px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.cap{grid-column:1;grid-row:1;align-self:center;max-height:100%;overflow-y:auto;overscroll-behavior-y:contain;padding:28px 12px 28px max(4vw,20px);display:grid;gap:18px;transition:opacity .35s}
+.view{grid-column:2;grid-row:1}
+.sheeted .cap{opacity:0;pointer-events:none}
+.when{font:600 clamp(18px,1.7vw,24px)/1.1 Jost,sans-serif;color:var(--red)}
+.cap h2{font-size:clamp(30px,3.7vw,58px);line-height:1.04}
+.cap h1{font-size:clamp(32px,3.7vw,60px);line-height:1.04}
+.s.h .cap{align-self:end;padding-bottom:34px}
+.cap p{max-width:33em}
+.fact{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.fact b{font:500 clamp(44px,5.2vw,82px)/.95 Jost,sans-serif;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.fact span{font-size:15px;line-height:1.35;max-width:15em}
+.ftx{font-weight:600;color:var(--ink);min-height:3em}
+.flows{display:grid;gap:12px}
+.flows p{display:grid;gap:2px;align-content:start}
+.flows b{font:500 clamp(25px,2.5vw,38px)/1.1 Jost,sans-serif;color:var(--ink);white-space:nowrap}
+.flows span{font-size:15px}
+.fin .cap{margin:14px 0 14px 14px;padding:24px 26px;gap:14px;border-radius:22px;background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 50px #04102430;align-self:center}
+.fin h1{font-size:clamp(30px,3.4vw,50px)}
+@media(max-width:819px){.fin .cap{margin:0;border-radius:20px 20px 0 0;padding:16px 18px;gap:10px}}
+.s.skip{display:none}
+.flows.f3{grid-template-columns:repeat(3,auto);justify-content:start;column-gap:26px}
+@media(max-width:819px){.flows.f3 b{font-size:24px}.flows.f3{column-gap:16px}}
+#lvar summary{cursor:pointer;font-weight:600;color:var(--ink)}#lvar .vars{display:grid;gap:8px;margin:10px 0}
+#lvar .var{display:grid;gap:3px;padding-bottom:8px;border-bottom:1px dashed var(--line)}#lvar .vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#lvar .vlab{all:unset;cursor:pointer;font-size:14px;color:var(--ink);text-decoration:underline dotted;text-underline-offset:3px}#lvar .var.ch .vlab::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fbb315;margin-right:6px;vertical-align:1px}
+#lvar output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}#lvar input{width:100%;accent-color:#2b7de1}#lvar .hint{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+#lapply.dirty{background:#c27a00;box-shadow:0 0 0 2px #ffb020;animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px #ffb02055}}@media(prefers-reduced-motion:reduce){#lapply.dirty{animation:none}}
+.lrun{align-items:center}
+.labp{grid-column:2;grid-row:1;align-self:end;margin:0 64px 14px 0;display:grid;gap:10px;padding:14px 16px;border-radius:20px;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 20px 50px #04102430;pointer-events:auto;font-family:"Libre Franklin",sans-serif;color:var(--text)}
+.labp small,.lp-h{font:700 10px "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.lp-top{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}.lp-top>p{margin:0;display:grid;align-content:center;padding:6px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lp-pill b{font:600 17px/1.1 Jost,sans-serif;color:var(--ink);letter-spacing:.02em}.lp-pill span,.lp-ck span{font-size:11.5px;color:var(--mute)}
+.labp[data-st="0"] .lp-pill{background:var(--s0)}.labp[data-st="1"] .lp-pill{background:var(--s1)}.labp[data-st="2"] .lp-pill{background:var(--s2)}.labp[data-st="3"] .lp-pill{background:var(--s3)}
+.labp[data-st="0"] .lp-pill *,.labp[data-st="2"] .lp-pill *,.labp[data-st="3"] .lp-pill *{color:#fff}.labp[data-st="1"] .lp-pill *{color:#1a1a1a}
+.lp-ck b,.lp-t b{font:500 19px/1.1 Jost,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.lp-t b[data-l="2"],.lp-t b[data-l="3"]{color:var(--red)}
+.lp-fl{background:none!important;padding:0!important;display:flex!important;flex-wrap:wrap;gap:6px;align-items:center}.lp-fl span{padding:4px 11px;border-radius:99px;font:600 12.5px "Libre Franklin",sans-serif}
+.lp-fl .c{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}.lp-fl .e{background:var(--red);color:#fff}.lp-fl .r{background:var(--s0);color:#fff}
+.lp-body{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px}
+.lp-ch svg{display:block;width:100%;height:84px;cursor:pointer}.lp-ch .gl{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.lp-ch .sa{fill:none;stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke}.lp-ch .sa.dim{opacity:.25}.lp-ch .sbl{fill:none;stroke:var(--s0);stroke-width:2.4;vector-effect:non-scaling-stroke}
+.lp-ch .ph{stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}.lp-ch .sb.s1{fill:var(--s1)}.lp-ch .sb.s2{fill:var(--s2)}.lp-ch .sb.s3{fill:var(--s3)}
+.lp-x{position:relative;height:16px;font-size:11px;color:var(--mute)}.lp-x span{position:absolute;transform:translateX(-50%);white-space:nowrap}.lp-x span:first-child{transform:none}
+.lp-met{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}.lp-met p{margin:0;display:grid;gap:2px}.lp-met b{font:500 18px/1.1 Jost,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}.lp-met b.o{font-size:13px;color:var(--red);text-decoration:line-through;opacity:.8}
+.lp-side{display:grid;align-content:start;gap:6px}.lp-h{margin:0}.lp-cards{display:grid;gap:5px}
+.lp-ac{display:grid;gap:1px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:inset 4px 0 0 var(--sc,var(--red));font-size:12px;line-height:1.3}.lp-ac b{font-weight:600;color:var(--ink)}.lp-ac span{color:var(--mute)}.lp-ac em{font-style:normal;font-weight:600}.lp-ac em.ok{color:var(--s0)}.lp-ac em.run{color:var(--s2)}.lp-no{margin:0;font-size:12px;color:var(--mute)}
+.lp-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.lp-flow p{margin:0;display:grid;padding:5px 7px;border-radius:9px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:11px;color:var(--mute);line-height:1.25}.lp-flow b{font-size:11.5px;color:var(--ink)}.lp-flow p.on{background:color-mix(in srgb,var(--s0) 18%,transparent)}.lp-flow p.on span{color:var(--s0)}
+@media(max-width:819px){.labp{grid-column:1;grid-row:1;margin:0 8px 6px;padding:8px 10px;gap:6px;border-radius:14px}.lp-body{grid-template-columns:minmax(0,1fr)}.lp-side,.lp-met,.lp-pill span,.lp-ck span{display:none}
+ .lp-top{gap:4px;flex-wrap:nowrap;overflow:hidden}.lp-top>p{padding:2px 7px;border-radius:9px}.lp-pill b{font-size:12.5px}.lp-ck,.lp-fl{display:none!important}.lp-t b{font-size:13px}.labp small{font-size:8.5px;letter-spacing:.08em}.lp-ch svg{height:34px}.lp-x{height:13px;font-size:9.5px}}
+.concl{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:c}
+.concl li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:11px;font-size:14.5px;line-height:1.4;color:var(--text)}
+.concl li::before{counter-increment:c;content:counter(c);grid-row:1/3;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:600 14px/1 Jost,sans-serif}
+.concl b{color:var(--ink);font-weight:600}
+@media(max-width:819px){.concl{gap:6px}.concl li{font-size:13px;line-height:1.35}}
+.src{font-size:13px;line-height:1.45;color:var(--mute)}
+.inv{--ink:#fff;--text:#dbe6f7;--mute:#b5c6e2;--red:#ff9a9c;color:var(--text)}
+.btn{min-height:46px;padding:0 20px;border-radius:10px;background:#e31e24;color:#fff;font-weight:600;font-size:16px;justify-self:start}
+.btn:hover{background:#c3161c}
+.btn.alt{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.alt:hover{background:var(--tint)}.inv .btn.alt,.inv .btn.alt:hover{background:#fff;color:#0b2d5b;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips button{min-height:42px;padding:0 14px;border-radius:9px;background:var(--surface);color:var(--ink);font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+.bar{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:12px;padding:6px 14px 6px 6px;max-width:480px;box-shadow:0 2px 10px #0b2d5b22}
+.bar output{font:600 18px/1 Jost,sans-serif;color:var(--ink);white-space:nowrap;min-width:58px;text-align:right}
+.bar>span{padding-left:10px;font-size:14px;white-space:nowrap}
+.play{flex:none;width:44px;height:44px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.play svg,.nav svg,.x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input[type=range]{flex:1;width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;touch-action:pan-y;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#e31e24;border:3px solid var(--surface);box-shadow:0 0 0 1px #e31e24}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#e31e24;border:3px solid var(--surface)}
+.nav{position:fixed;inset:auto 0 0;height:56px;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 max(8px,1vw);z-index:5}
+.nav>button{flex:none;min-width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);font-size:14px;font-weight:600}
+.nav>button.t{padding:0 12px}
+.nav>button:hover,.nav>button[aria-pressed=true]{background:var(--tint)}
+.nav>button:disabled{opacity:.3}
+.acts{flex:1;display:flex;gap:14px;height:100%;padding:0 6px}
+.acts div{flex:var(--n);display:grid;align-content:center;gap:5px;font-size:13px;color:var(--mute)}
+.acts .cur{color:var(--ink);font-weight:600}
+.acts i{display:flex;gap:3px}
+.acts button{flex:1;height:18px;margin:-7px 0;display:flex;align-items:center}
+.acts button::before{content:"";width:100%;height:4px;border-radius:2px;background:var(--line)}
+.acts button.done::before{background:var(--ink)}
+.acts button[aria-current]::before{background:#e31e24;height:6px}
+.acts span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#note{position:fixed;left:50%;translate:-50% 0;bottom:66px;width:min(860px,calc(100% - 20px));max-height:42%;overflow-y:auto;z-index:4;background:var(--surface);border-radius:14px;box-shadow:0 6px 28px #04102455;padding:16px 20px;font-size:17px;line-height:1.55;color:var(--ink)}
+#note small{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+@media(max-width:1080px){.nav .t span{display:none}.nav>button.t{padding:0}}
+@media(max-width:819px){
+body{font-size:16px}
+.s{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(34%,1fr) auto}
+.view{grid-column:1;grid-row:1}
+.cap{grid-column:1;grid-row:2;align-self:end;max-height:100%;padding:24px 18px 16px;gap:12px;background:linear-gradient(transparent,var(--sky) 24px)}
+.scrim{display:none}#hud{top:8px;right:8px;font-size:12px;padding:4px 2px}#hs span{padding:1px 8px}#hs b{font-size:14px}#hs:has(.g){display:grid;grid-template-columns:repeat(4,auto)}#hs .g{grid-column:1/-1;display:flex;gap:6px;align-items:baseline;justify-content:center;margin:3px 4px 0;padding:1px 10px}#tl{height:30px;margin:4px 6px 1px}#tl svg{height:24px}#zoom{right:auto;left:8px;top:8px;bottom:auto}#zoom button{width:44px;height:44px}#zi,#zo{display:none!important}.wait .late{display:none}.wait .rv .btn{margin-bottom:10px}#card{left:8px;right:8px;bottom:64px;width:auto}.rv{gap:12px}.s.h .row .btn{padding:0 14px}.tag.act{font-size:15px;padding:6px 11px}.tag.lev{font-size:12px;padding:6px 8px}.chain{font-size:13px}.chain button{min-height:24px}.chain button+button::before{width:6px;height:6px;margin:0 6px 0 3px}.s.h .cap{padding-bottom:16px}
+.cap h2{font-size:clamp(27px,7.4vw,38px)}.cap h1{font-size:clamp(32px,8.6vw,46px)}
+.when{font-size:18px}.fact b{font-size:46px}.flows{grid-template-columns:repeat(2,minmax(0,1fr))}.flows b{font-size:clamp(17px,5vw,24px)}
+.acts{gap:5px;padding:0 2px}.acts span{display:none}.acts i{gap:2px}.nav{gap:2px;padding:0 4px}#full{display:none}
+.tag{font-size:12px;padding:2px 7px}.tag.big{font-size:17px;padding:3px 9px}.tag.n{width:19px;height:19px;padding:0;font-size:12px}.tag.sm{font-size:11px;padding:1px 5px;border-radius:5px}
+#note{font-size:16px;padding:14px 16px;max-height:50%}
+}
+</style>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="scrim"></div><div class="scrim h"></div>
+<div id="tags" aria-hidden="true"></div>
+<div id="stage"></div><div id="pring" aria-hidden="true"></div>
+<div id="hud" hidden><div id="hs"></div><div id="tl" role="slider" tabindex="0" aria-label="Geser tanggal, 1 sampai 22 Oktober" aria-valuemin="1" aria-valuemax="22"></div></div>
+<main class="deck" id="deck" tabindex="-1">
+
+<style>
+.logos{display:block;width:min(100%,400px);height:auto;background:#fff;border-radius:8px;padding:5px 4px}
+.lead{font-size:clamp(17px,1.35vw,21px);line-height:1.45}
+</style>
+<section class="s h"><div class="cap">
+<img class="logos" alt="Kementerian Pertahanan, Tut Wuri Handayani, BUMN, Danantara Indonesia, Pertamina" width="1100" height="114" src="data:image/webp;base64,@@LOGO@@">
+<h1>Tandanya datang 7&nbsp;hari sebelum krisis. Keputusannya 6&nbsp;hari sesudahnya.</h1>
+<p class="lead">Kisah tiga belas hari di Bali, Oktober 2026, dan strategi supaya kisah itu tidak terulang.</p>
+<div class="row"><button class="btn" data-film>Putar cerita, 4 menit</button><button class="btn alt" data-step="1">Jelajahi sendiri</button></div>
+<p class="src">Protokol Pengendalian Krisis SPBU. Proposal ALP Kelompok 9 untuk pimpinan PT Pertamina Patra Niaga, Desember 2026.</p>
+<p class="mot"><span id="moi"></span> <button id="mot"></button></p>
+</div><div class="view"></div></section>
+
+<section class="s h"><div class="cap">
+<h2>Satu pulau, satu sistem.</h2>
+<p>Kapal, depot, truk, SPBU, warga. Pertamina dan Pemda yang memutuskan. Coba ganggu salah satunya.</p>
+<div class="row chips" id="br"><button data-br="k">Ganggu kapal</button><button data-br="t">Ganggu truk</button><button data-br="w">Sebar kabar "BBM habis"</button><button data-br="">Pulihkan</button></div>
+<p id="brt" class="brt" aria-live="polite"></p>
+<p class="src">Geser, perbesar, atau ketuk bangunan. Peta ilustratif; 1 truk ≈ 500 KL.</p>
+</div><div class="view"></div></section>
+
+<section class="s skip"><div class="cap">
+<div class="chain" data-at="1"></div>
+<p class="when">4 Oktober</p>
+<h2>Sinyal pertama datang seminggu sebelum antrean.</h2>
+<div class="rv"><button class="btn" data-act>Jalankan 4 Oktober</button><div class="late">
+<div class="fact"><b>59%</b><span>BBM masuk dibanding hari normal: 1.785 dari 3.003 KL</span></div>
+<p>Dua dari enam truk tidak lewat. Angkanya tercatat hari itu juga, tetapi belum ada aturan yang mengubahnya menjadi tanda bahaya. Dengan protokol, hari ini sudah berstatus Waspada.</p>
+<p class="src">Data stok harian (ATG) seluruh SPBU Bali. Normal = rata-rata 1–10 Okt.</p>
+</div></div>
+</div><div class="view"></div></section>
+
+<section class="s skip"><div class="cap">
+<div class="chain" data-at="2"></div>
+<p class="when">5 sampai 10 Oktober</p>
+<h2>Seminggu berikutnya, stok tidak pernah benar-benar aman.</h2>
+<div class="rv"><button class="btn" data-act>Putar seminggu</button><div class="late">
+<div class="fact"><b>0,85</b><span>hari stok pada 10 Oktober, turun dari 1,44 hari pada 1 Oktober</span></div>
+<p>Truk sudah lewat lagi, tetapi stok tidak pernah bertahan dua hari berturut-turut di atas 0,90 hari. Tujuh hari untuk bersiap, tetapi belum ada aturan yang menandainya.</p>
+<p class="src">Data stok harian (ATG) seluruh SPBU Bali. Hari stok = sisa stok ÷ penjualan normal 3.027 KL per hari. Pita warna di bawah grafik: tahap yang akan berlaku menurut uji retrospektif.</p>
+</div></div>
+</div><div class="view"></div></section>
+
+<section class="s"><div class="cap">
+<div class="chain" data-at="0"></div>
+<p class="when">11 Oktober</p>
+<h2>Satu kapal terlambat sandar.</h2>
+<div class="rv"><button class="btn" data-act>Tahan kapal ini</button><div class="late">
+<div class="fact"><b>49%</b><span>BBM yang sampai ke SPBU hari itu: 1.471 dari 3.003 KL</span></div>
+<p class="src">Data ATG; penyebab: <a href="https://amp.suara.com/news/2026/10/16/150632/bbm-langka-di-spbu-bali-gubernur-koster-pasang-badan-jamin-sektor-pariwisata-tetap-aman">Suara.com, 16 Okt 2026</a>.</p>
+</div></div>
+</div><div class="view"></div></section>
+
+<section class="s"><div class="cap">
+<div class="chain" data-at="1"></div>
+<p class="when">4 sampai 11 Oktober</p>
+<h2>Tandanya sudah ada sejak 4 Oktober.</h2>
+<div class="rv"><button class="btn" data-act>Putar 4–11 Oktober</button><div class="late">
+<div class="flows f3"><p><b>59%</b><span>kiriman 4 Okt</span></p><p><b>0,85</b><span>hari stok, 10 Okt</span></p><p><b>0,53</b><span>hari stok, 11 Okt</span></p></div>
+<p>Tujuh hari tanda bahaya, tanpa aturan yang membacanya.</p>
+<p class="src">Data ATG seluruh SPBU Bali. Hari stok = sisa stok ÷ penjualan normal 3.027 KL. Pita warna: tahap menurut protokol.</p>
+</div></div>
+</div><div class="view"></div></section>
+
+<section class="s skip"><div class="cap">
+<div class="chain" data-at="3"></div>
+<p class="when">12 Oktober</p>
+<h2>Truk sudah kembali. Rasa khawatir sudah menyebar.</h2>
+<div class="rv"><button class="btn" data-act>Lanjut ke 12 Oktober</button><div class="late">
+<div class="fact"><b>100%</b><span>BBM masuk 2.992 KL, setara hari normal</span></div>
+<p>Pasokan hariannya normal lagi dalam sehari. Namun sejumlah SPBU sempat kosong, dan malam itu antrean mengular sampai ke jalan.</p>
+<p class="src">Data ATG; <a href="https://www.detik.com/bali/bisnis/d-8704008/bali-krisis-bbm-antrean-horor-di-mana-mana">detikBali, 12 Okt 2026</a>.</p>
+</div></div>
+</div><div class="view"></div></section>
+
+<section class="s"><div class="cap">
+<div class="chain" data-at="2"></div>
+<p class="when" id="w4">13 Oktober</p>
+<h2>Semua orang mengisi penuh, untuk berjaga-jaga.</h2>
+<div class="rv"><button class="btn" data-act>Biarkan orang mengisi penuh</button><div class="late">
+<div class="fact"><b>+35%</b><span>penjualan puncak pada 16 Oktober dibanding hari normal</span></div>
+<p class="src">Data ATG; wawancara Retail, Nov 2026; <a href="https://www.detik.com/bali/berita/d-8706012/antrean-bbm-parah-bali-warga-berjam-jam-berburu-bensin-sampai-pingsan">detikBali, 14 Okt</a>; <a href="https://monitorindonesia.com/nusantara/read/2026/10/636667/warga-bali-kecewa-pertamina-janji-pasokan-normal-tapi-bbm-masih-langka">Monitor Indonesia</a>.</p>
+</div></div>
+</div><div class="view"></div></section>
+
+<section class="s"><div class="cap">
+<div class="chain" data-at="3"></div>
+<p class="when">12 sampai 16 Oktober</p>
+<h2>Antrean melahirkan antrean.</h2>
+<p>Kiriman sudah normal sejak 12 Okt. Lingkaran ini tetap berputar sendiri.</p>
+<div class="rv"><button class="btn" data-act>Coba tambah truk</button><div class="late">
+<div class="flows"><p><b>−1.532 KL</b><span>hilang pada 11 Okt</span></p><p><b>+3.809 KL</b><span>kiriman ekstra 12–16 Okt, 2,5 kali lipat</span></p></div>
+<p class="src">Stok 16 Okt 2.040 KL, masih di bawah 10 Okt. Data ATG; diskusi Retail Business Support, 30 Nov 2026.</p>
+</div></div>
+</div><div class="view"></div></section>
+
+<section class="s inv"><div class="cap">
+<div class="chain" data-at="4"></div>
+<h2>Pasokan tipis memulai krisis. Keputusan tanpa pemicu memperpanjangnya.</h2>
+<p class="lead">Datanya ada setiap hari. Yang belum ada: pemicu terukur, siapa memutuskan apa, paling lambat kapan.</p>
+<button class="btn alt" data-sheet="3">Lihat analisis penyebab</button>
+<p class="src">Analisis Kepner-Tregoe kelompok.</p>
+</div><div class="view"></div></section>
+
+<section class="s"><div class="cap">
+<div class="chain" data-at="4"></div>
+<p class="when" id="w9">17 Oktober</p>
+<h2>Satu keputusan memutus lingkarannya.</h2>
+<div class="rv"><button class="btn" data-act>Berlakukan pembatasan</button><div class="late">
+<div class="flows"><p><b>4.074 → 3.523 KL</b><span>terjual 16 → 17 Okt; kiriman tetap</span></p><p><b>+1.022 KL</b><span>stok bertambah 17 Okt; 5.734 KL pada 20 Okt</span></p></div>
+<p>Ganjil-genap dan batas pembelian: permintaan turun, stok pulih.</p>
+<p class="src">Data ATG; <a href="https://radarbali.jawapos.com/bali/2610170004/urai-antrean-panjang-bbm-di-spbu-bali-gubernur-koster-terapkan-sistem-ganjil-genap">Radar Bali</a>; <a href="https://bali.antaranews.com/amp/berita/415821/bali-terapkan-ganjil-genap-pembelian-bbm-mulai-17-19-oktober">ANTARA, 16 Okt 2026</a>.</p>
+</div></div>
+</div><div class="view"></div></section>
+
+<style>
+#lev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:540px}
+#lev button{background:var(--surface);border-radius:12px;padding:9px 12px 10px;display:grid;gap:1px;border:2px solid transparent;align-content:start}
+#lev button:hover{border-color:var(--line)}#lev .ch{border-color:#e31e24}
+#lev span{font-size:14px;color:var(--mute);line-height:1.3}#lev b{font:600 clamp(16px,1.45vw,20px)/1.2 Jost,sans-serif;color:var(--ink)}
+#lev i{display:flex;gap:4px;margin-top:5px}#lev u{width:16px;height:4px;border-radius:2px;background:var(--line)}#lev u.on{background:#e31e24}
+.res{background:var(--surface);border-radius:14px;padding:12px 16px;display:grid;gap:8px;max-width:540px}
+#res{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:12px}#res p{display:grid;align-content:start;gap:1px}
+#res b{font:600 clamp(19px,1.85vw,25px)/1.1 Jost,sans-serif;color:var(--ink);white-space:nowrap}#res .good b{color:light-dark(#1d7a48,#57d491)}#res .bad b{color:var(--red)}
+#res span{font-size:13px;line-height:1.3}#res small{font-size:13px;color:var(--mute)}#vd{font-weight:600;color:var(--ink);line-height:1.35}
+.vr{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:46px}#rst{flex:none;min-height:40px;padding:0 13px;border-radius:9px;background:var(--tint);color:var(--ink);font-weight:600;font-size:14px}#rst:disabled{display:none}
+.brt{display:flex;flex-wrap:wrap;min-height:3em;align-content:start;font-weight:600}.brt span{color:var(--mute);opacity:.45;transition:color .3s,opacity .3s}.brt .on{color:var(--red);opacity:1}.brt span+span::before{content:"→";margin:0 7px}
+@media(max-width:819px){#lev{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}#lev button{padding:6px 11px 8px}#lev span{font-size:13px}#lev b{font-size:17px}#res b{font-size:20px}.res{padding:9px 13px;gap:5px}.vr{min-height:42px;font-size:15px}.cap:has(#lev) h2{font-size:clamp(21px,6.1vw,34px)}.cap:has(#lev){gap:9px}}
+</style>
+<section class="s skip h"><div class="cap">
+<h2>Kini Bapak/Ibu yang memutuskan.</h2>
+<div id="lev"></div>
+<div class="res"><div id="res"></div><div class="vr"><p id="vd" aria-live="polite"></p><button id="rst">Ulang</button></div></div>
+<p class="src">Ilustrasi stok, bukan prediksi. Tanpa perubahan, hasilnya sama dengan data ATG. Tuas mengikuti simulasi kelompok: pesan resmi dan kuota QR masing-masing meredam lonjakan beli 25% mulai 12 Okt (bersama 50%); pesanan tambahan dihitung dari kiriman normal 3.003 KL per hari; pola setelah pembatasan mengikuti 17 Okt. Model ini hanya menghitung stok; waktu tunggu dan biaya ada di simulasi kelompok.</p>
+</div><div class="view"></div></section>
+
+<style>
+.opt{display:grid;gap:8px}
+.opt button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 10px;background:var(--surface);border-radius:12px;padding:12px 16px;border:2px solid transparent;width:100%}
+.opt i{font:500 30px/1 Jost,sans-serif;color:var(--mute);font-style:normal;grid-row:1/3}
+.opt b{color:var(--ink);font-weight:600;font-size:17px}
+.opt span{font-size:15px;line-height:1.4}
+.opt button[aria-pressed=true]{border-color:#e31e24}
+.opt em{font-style:normal;background:#24764a;color:#fff;border-radius:5px;padding:1px 8px;font-size:13px;margin-left:8px;white-space:nowrap}
+</style>
+<section class="s skip"><div class="cap">
+<h2>Di titik mana kita turun tangan?</h2>
+<div class="opt" id="opt">
+<button data-o="0"><i>A</i><b>Tidak di mana-mana</b><span>Tetap seperti Oktober: 13 hari, antrean 4 sampai 8 jam, tanpa tahap dan tanpa kartu aksi.</span></button>
+<button data-o="1"><i>B</i><b>Di jalur truk saja</b><span>Sudah terjadi di Bali: 3.809 KL ekstra, stok belum pulih.</span></button>
+<button data-o="2"><i>C</i><b>Di jalur keputusan<em>Usulan kami</em></b><span>Usulan sampai ke Pemda 12 Okt. Pembatasan bisa berlaku 14 Okt bila Pemda setuju dalam 2 hari, bukan 17. Target krisis paling lama 7 hari.</span></button>
+</div>
+<p class="src">Pilihan C tetap memakai truk: alokasi ulang kiriman adalah aksi pertamanya.</p>
+</div><div class="view"></div></section>
+
+<style>
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-radius:12px;padding:12px 16px;background:var(--sc);color:var(--sf)}
+.now b{font:600 24px/1.1 Jost,sans-serif}.now span{font-size:15px;line-height:1.4;grid-column:1/3}
+.now button{min-height:40px;padding:0 14px;border-radius:9px;background:#fff;color:#0b2d5b;font-weight:600;font-size:14px;white-space:nowrap}
+</style>
+<section class="s"><div class="cap">
+<h2>Tujuh titik pantau, satu pemimpin, satu tenggat.</h2>
+<p>Ketuk indikator: status, pemimpin, dan tenggat langsung menyala.</p>
+<div class="now" aria-live="polite"><b class="nowt"></b><button class="next24">Maju 24 jam</button><span class="nowr"></span></div>
+<div class="row chips pre"><button data-p="0,0,0,0,1,0,0">4 Okt</button><button data-p="0,0,0,0,2,0,0">11 Okt</button><button data-p="0,0,0,0,2,3,3">13 Okt</button><button data-p="0,0,2,0,0,0,0">Satu sinyal publik</button><button data-p="0,0,0,0,0,0,0">Normal</button></div>
+<button class="btn alt" data-sheet="4">Buka tabel tujuh indikator</button>
+<p class="src">Versi 1: indikator 5, 6, 7 dan laporan SPBU. Indikator 1, 2, 4 menyusul.</p>
+</div><div class="view"></div></section>
+
+<style>
+.clock{display:grid;gap:0;list-style:none}
+.clock button{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;padding:9px 12px;border-radius:10px;width:100%;align-items:baseline;opacity:.55}
+.clock b{font:600 20px/1.2 Jost,sans-serif;color:var(--ink);white-space:nowrap}
+.clock button.past{opacity:1}
+.clock button.on{background:var(--surface);opacity:1}
+.clock button.on b{color:var(--red)}
+</style>
+<section class="s"><div class="cap">
+<p class="when">4 Oktober, diulang dengan protokol</p>
+<h2>Tujuh hari itu dipakai untuk mencegah.</h2>
+<ol class="clock" id="clock14"></ol>
+<div class="row"><button class="btn alt replay">Putar lagi</button></div>
+<p class="src">Kartu Waspada: dipimpin SBM, lapor ke SAM ≤ 30 menit.</p>
+</div><div class="view"></div></section>
+
+<section class="s"><div class="cap">
+<p class="when">11 Oktober, diulang dengan protokol</p>
+<h2>Kalau krisis tetap datang, 24 jam pertama sudah terbagi.</h2>
+<ol class="clock" id="clock15"></ol>
+<div class="row"><button class="btn alt replay">Putar lagi</button></div>
+<p class="src">Kartu Krisis: dipimpin SAM. Kuota = wewenang Retail; pembatasan = wewenang Pemda.</p>
+</div><div class="view"></div></section>
+
+<style>
+.tg{display:grid;grid-template-columns:minmax(0,1.25fr) auto auto;gap:0 18px;font-size:16px;max-width:520px}
+.tg>*{padding:8px 0;border-bottom:1px solid var(--line);align-self:stretch;display:flex;align-items:center}
+.tg b{font:600 21px/1.1 Jost,sans-serif;color:var(--ink);white-space:nowrap}.tg i{font-style:normal;color:var(--red);font-weight:600;white-space:nowrap}
+.tg span{flex-wrap:wrap;column-gap:8px}.tg small{color:var(--mute);font-size:13px}.tg .hd{font-size:14px;color:var(--mute);padding-top:0}
+</style>
+<section class="s"><div class="cap">
+<h2>Antrean Bali menelan 3,9 juta jam. Protokol memangkasnya hampir separuh.</h2>
+<p>Pasokan sama. Tiga tuas: pembatasan 14 Okt, lonjakan beli −50%, SPBU 24 jam 11 Okt.</p>
+<div class="row chips" id="prot"><button data-v="0">Simulasi 1 · aktual</button><button data-v="1">Simulasi 2 · protokol</button></div>
+<p class="src">Model kelompok, bukan pengukuran. 214 SPBU, 8 L per transaksi, nilai waktu 50–100% UMP Bali. Biaya sosial ditanggung masyarakat.</p>
+</div><div class="view"></div></section>
+
+<section class="s skip"><div class="cap">
+<h2>Krisis berikutnya bisa dimulai dari satu pesan.</h2>
+<p>Skenario rekaan tim: kota 40 SPBU, pemadaman listrik dan pesan viral "BBM akan habis", padahal stok depot cukup.</p>
+<div class="row chips md"><button data-m="0">Tanpa protokol</button><button data-m="1">Dengan protokol</button></div>
+<div class="bar"><button class="play" id="p4" aria-label="Putar H0 sampai H+6"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button><input type="range" id="hh" min="0" max="6" value="0" aria-label="Hari sejak pesan viral"><output id="hho" for="hh">H0</output></div>
+<p id="ftx" aria-live="polite" class="ftx"></p>
+<div class="flows"><p><b>125% → 90%</b><span>puncak beban layanan SPBU pusat kota</span></p><p><b>±6 → ±3 hari</b><span>lama gangguan</span></p></div>
+<p class="src">Ilustratif, terinspirasi kasus Makassar, diperagakan di pulau yang sama. Titik di sekitar SPBU utama mewakili pusat kota.</p>
+</div><div class="view"></div></section>
+
+<style>
+.qa{display:grid;gap:8px}
+.qa details{background:var(--surface);border-radius:12px}
+.qa summary{cursor:pointer;padding:10px 16px;font-weight:600;color:var(--ink);font-size:17px;line-height:1.35}
+.qa p{padding:0 16px 14px;font-size:16px}
+</style>
+<section class="s"><div class="cap">
+<h2>Enam pertanyaan yang pantas diajukan.</h2>
+<div class="qa">
+<details name="qa" open><summary>Apakah ini sudah terbukti?</summary><p>Belum. Baru indikator 5, ketahanan stok, yang diuji dengan data aktual, dan data itu juga dipakai menyusun ambangnya. Karena itu yang kami minta adalah uji coba bayangan, bukan penerapan penuh.</p></details>
+<details name="qa"><summary>Bagaimana kalau alarmnya keliru?</summary><p>Waspada cukup satu kelompok karena tindakannya hanya pemantauan dan pencegahan, jadi alarm yang meleset murah. Laporan publik saja belum cukup: kelompok A dihitung bila dua dari tiga indikatornya sepakat. Krisis butuh indikator 4 atau 5, atau dua kelompok sekaligus, dan SBM memeriksa lapangan paling lama 30 menit.</p></details>
+<details name="qa"><summary>Bagaimana kalau Pemda menolak?</summary><p>Pembatasan pembelian tetap wewenang Pemda. Yang kami janjikan adalah usulan paling lambat 24 jam. Sambil menunggu, Retail menjalankan kuota per kendaraan lewat QR, yang memang wewenangnya.</p></details>
+<details name="qa"><summary>Berapa biayanya, dan siapa yang menanggung?</summary><p>Hampir nol: protokol memakai data ATG dan QR yang sudah ada, dan jam operasi diperpanjang ditanggung SPBU sesuai kontrak. Operator tambahan saat Darurat dari Pertamina. Bandingkan dengan biaya krisis Oktober: 15 mobil tangki tambahan, kapal tambahan, layanan antar darurat, dan cadangan wajib yang naik dari 11 ke 15 hari (±12 ribu KL yang harus dibiayai terus).</p></details>
+<details name="qa"><summary>Apa yang didapat?</summary><p>Menurut simulasi kelompok: jam tunggu masyarakat turun dari 3,9 menjadi 2,0 juta jam, hari krisis dari 6 menjadi 3, hari-SPBU kosong dari 349 menjadi 229, dan biaya sosial turun Rp23–40 miliar. Ini angka model; uji coba bayangan yang akan mengukurnya.</p></details>
+<details name="qa"><summary>Sudahkah orang Retail menelaahnya?</summary><p>Sudah, dalam sesi mentoring 8 Desember dengan VP Retail Business Support dan Direktur Manajemen Risiko: tidak ada aksi yang ditolak, empat hal ditambah atau diubah. Telaah SBM Fuel Bali masih menunggu.</p></details>
+</div>
+</div><div class="view"></div></section>
+
+<section class="s skip"><div class="cap">
+<h2>Disetujui Desember, diuji pada Maret.</h2>
+<p>Libur Nyepi dan Idulfitri 2027 menyambung sepuluh hari, 6 sampai 15 Maret. Bila bulan pertama adalah Januari, uji coba bayangan di Bali mencakup periode itu. Mundur satu bulan, periode itu terlewat.</p>
+<div class="row chips" id="mon"></div>
+<p id="mond" aria-live="polite" style="font-weight:600;color:var(--ink)"></p>
+<p class="src">Jadwal: usulan tim. Libur: SKB 3 Menteri, <a href="https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027">Setneg</a>, <a href="https://www.antaranews.com/berita/5749784/jadwal-libur-lebaran-2027-ada-potensi-libur-panjang-10-hari">ANTARA</a>; tanggal Idulfitri menunggu keputusan Menteri Agama.</p>
+</div><div class="view"></div></section>
+
+<style>
+.dec{display:grid;gap:8px}
+.dec label{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border-radius:12px;padding:10px 16px;cursor:pointer;border:2px solid transparent;font-weight:600;color:var(--ink);line-height:1.3}
+.dec label:has(:checked){border-color:var(--s0)}
+.dec i{font:300 32px/1 Jost,sans-serif;font-style:normal}
+.dec input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:var(--line);margin:5px 0;position:relative;cursor:pointer;transition:background .2s}
+.dec input::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.dec input:checked{background:var(--s0)}.dec input:checked::after{left:23px}
+</style>
+<section class="s"><div class="cap">
+<h2>Empat keputusan menyalakan jalur itu.</h2>
+<div class="dec" id="dec">
+<label for="k1"><i>1</i>Sahkan protokol sebagai turunan PKD<input type="checkbox" role="switch" id="k1"></label>
+<label for="k2"><i>2</i>Buka data untuk kalibrasi<input type="checkbox" role="switch" id="k2"></label>
+<label for="k3"><i>3</i>Uji bertahap di Bali<input type="checkbox" role="switch" id="k3"></label>
+<label for="k4"><i>4</i>Siapkan kesepakatan sejak masa normal<input type="checkbox" role="switch" id="k4"></label>
+</div>
+<p id="okt" aria-live="polite" style="font-weight:600;color:var(--ink)"></p>
+<p class="src">Bulan 1–2: pengesahan, data, simulasi meja. Bulan 3–4: uji coba bayangan di Bali.</p>
+<button class="btn alt" data-sheet="10">Rincian tiap keputusan</button>
+</div><div class="view"></div></section>
+
+<section class="s"><div class="cap">
+<p class="when">Lab simulasi · satu SPBU rawan</p>
+<h2>Satu SPBU, tujuh belas hari.</h2>
+<p>Jalankan Oktober tanpa protokol, lalu dengan protokol. Perhatikan kapan antrean mulai.</p>
+<div class="row chips" id="lmode"><button data-lm="0">Tanpa protokol</button><button data-lm="1">Dengan protokol</button><button data-lm="2">Bandingkan</button></div>
+<div class="row lrun"><button class="btn" id="lplay">Jalan ▶</button><div class="row chips" id="lsp"><button data-s="1">1×</button><button data-s="3">3×</button></div></div>
+<details id="lvar"><summary>Ubah asumsi</summary><div class="vars"></div><div class="row"><button class="btn" id="lapply">Terapkan ▶</button><button class="btn alt" id="lreset">Kembalikan bawaan</button></div></details>
+<p class="src">Model ilustratif SPBU rekaan, bukan pengukuran: permintaan normal 2.200 kendaraan per hari, kiriman mengikuti rasio harian Bali. Satu SPBU rawan, bukan rata-rata Bali seperti simulasi kelompok.</p>
+</div><div class="view"></div><div class="labp"></div></section>
+
+
+<section class="s h fin"><div class="cap">
+<h1>Datanya sudah ada. Yang kurang, cara membacanya.</h1>
+<ol class="concl"><li><b>Krisis berlarut bukan karena BBM habis.</b></li><li><b>Tanda bahaya terbaca 4 Oktober, tujuh hari sebelum krisis.</b></li><li><b>Dampak turun hampir separuh, dengan biaya hampir nol.</b></li></ol>
+<p class="lead">Kami meminta persetujuan: sahkan protokol versi 1 dan mulai uji coba bayangan di Bali.</p>
+<div class="row"><button class="btn" data-step="20">Kembali ke empat keputusan</button><button class="btn alt" data-sheet="1">Buka lampiran</button></div>
+<p class="src">ALP Kelompok 9. Mentor: Rahman Pramono Wibowo, Direktur Manajemen Risiko. Project owner: Bapak Daniel, VP Retail Business Support.</p>
+</div><div class="view"></div></section>
+</main>
+<div id="zoom"><button id="zi" aria-label="Perbesar peta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="Perkecil peta"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zh" aria-label="Kembali ke bingkai adegan" hidden><svg viewBox="0 0 24 24"><path d="M4 10V4h6M4.5 4.5A9 9 0 1 1 3 13"/></svg></button></div>
+<div id="card" role="region" aria-live="polite" aria-label="Keterangan objek" hidden></div>
+<div id="tip" aria-hidden="true" hidden></div>
+<p id="no3d" role="status" hidden>Peta 3D tidak bisa tampil di peramban ini. Aktifkan akselerasi grafis (WebGL), lalu muat ulang halaman.</p>

@@ -41,7 +41,7 @@ function liveDo(m){if(!m||typeof m!=='object')return;LIVE.mute=1;try{
 const pinHash=async(pin,salt)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
   const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');};
 /* the operator PIN, as a salted PBKDF2 hash (the PIN itself is not in this file); a PIN saved on the page's own store takes precedence */
-const PIN0={salt:'1432727c11e3cd9030538bf9',hash:'fd0c0dadfbff3d35cfad1517c89ff4e0cecd37dfc7c90c4ed389c67dc781e4a8'};
+const PIN0={salt:'a0dc8e42fdad346b2232c649',hash:'3fde251d0ba16e0355204086bc6d002c19c3e5b165e28f878e79f6316523f1f9'};
 let pinTries=0,pinWait=0;
 function pinDialog(){const d=$('#pind');if(!d)return;const st=$('#pins'),f=$('#pinf'),p1=$('#pin1'),p2=$('#pin2'),msg=$('#pinm');
   const setup=LIVE.pinMode==='setup';$('#pint').textContent=setup?'Buat PIN operator':'Masuk sebagai operator';

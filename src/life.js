@@ -20,7 +20,7 @@ const boats=[[[-70,-34],[-40,-30],[-14,-44],[-2,-64],[-30,-62],[-66,-50]],[[62,-
 /* Waves rolling towards the beach */
 const waves=[5.6,4.1,2.7,1.5].map(k=>{const m=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false});plate(grow(coast,k),-1.46+k*-.004,0,m);return m;});
 /* Every station sends out a ring while its stock is below the line */
-const puls=new T.InstancedMesh(new T.RingGeometry(.82,1,40).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),40);puls.frustumCulled=false;puls.renderOrder=3;G0.add(puls);for(let i=0;i<40;i++)puls.setColorAt(i,col.setHex(SCOL[2]));let plc='';
+const puls=new T.InstancedMesh(new T.RingGeometry(.82,1,40).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),NST+1);puls.frustumCulled=false;puls.renderOrder=3;G0.add(puls);for(let i=0;i<=NST;i++)puls.setColorAt(i,col.setHex(SCOL[2]));let plc='';
 const Z0=V(1,0,0),QA=new T.Quaternion(),tg=V(0,0,0),pv=V(0,0,0);
 const put=(I,j,x,y,z,ry,s)=>{OB.position.set(x,y,z);OB.rotation.set(0,ry,0);OB.scale.setScalar(s);OB.updateMatrix();I.forEach(q=>q.setMatrixAt(j,OB.matrix));};
 function life(dt,t,c,half,a){const run=!calm.matches,vw=Wd/px,sm=Wd<820;if(!run)dt=0;
@@ -30,7 +30,7 @@ function life(dt,t,c,half,a){const run=!calm.matches,vw=Wd/px,sm=Wd<820;if(!run)
  boats.forEach((b,i)=>{b.o+=dt*b.v;const p=b.c.getPointAt(b.o%1),d=b.c.getTangentAt(b.o%1);b.g.position.copy(p);b.g.position.y+=run?Math.sin(t*1.6+i)*.08:0;b.g.rotation.set(run?Math.sin(t*1.3+i)*.06:0,Math.atan2(-d.z,d.x),0);b.g.scale.setScalar(1+far*(i===3?.5:1.3));});
  waves.forEach((m,i)=>m.opacity=(isDark()?.1:.3)*(run?Math.max(0,Math.sin(t*.95-i*.85)):.3));
  /* alarm rings */
- const low=cur.pin||0,hot=low>0||cur.load>=70,p=(t*.55)%1;puls.visible=hot&&run;if(puls.visible){const ll=cur.load?(cur.load>=100?3:cur.load>=85?2:1):low,k=ll+','+(cur.load?1:0);if(k!==plc){plc=k;for(let i=0;i<40;i++)puls.setColorAt(i,col.setHex(SCOL[ll]));puls.instanceColor.needsUpdate=true;}for(let i=0;i<40;i++){const w=poles[i],on=!cur.load||i===39||TOWN.includes(i),s=on?(i===39?3+p*9:1.2+p*(3+far*2.4)):1e-4;OB.position.set(w[0],.16,w[1]);OB.rotation.set(0,0,0);OB.scale.setScalar(s);OB.updateMatrix();puls.setMatrixAt(i,OB.matrix);}puls.instanceMatrix.needsUpdate=true;puls.material.opacity=(1-p)*(ll>1?.85:.55);}
+ const low=cur.pin||0,hot=low>0||cur.load>=70,p=(t*.55)%1;puls.visible=hot&&run;if(puls.visible){const ll=cur.load?(cur.load>=100?3:cur.load>=85?2:1):low,k=ll+','+(cur.load?1:0);if(k!==plc){plc=k;for(let i=0;i<=NST;i++)puls.setColorAt(i,col.setHex(SCOL[ll]));puls.instanceColor.needsUpdate=true;}for(let i=0;i<=NST;i++){const w=poles[i],on=!cur.load||i===NST||TOWN.includes(i),s=on?(i===NST?3+p*9:1.2+p*(3+far*2.4)):1e-4;OB.position.set(w[0],.16,w[1]);OB.rotation.set(0,0,0);OB.scale.setScalar(s);OB.updateMatrix();puls.setMatrixAt(i,OB.matrix);}puls.instanceMatrix.needsUpdate=true;puls.material.opacity=(1-p)*(ll>1?.85:.55);}
  pins.position.y=hot&&run?Math.abs(Math.sin(t*3.2))*.28:0;
  /* helicopter */
  const H=heli,hv=[0,1,11,22].includes(S.i),fly=!!fl&&fl.t<.86;H.k+=((hv||fly?1:0)-H.k)*(1-Math.exp(-dt*(hv||fly?2.6:1.5)));H.g.visible=H.s.visible=H.k>.03&&lively();if(!H.g.visible&&!fly)return;

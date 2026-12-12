@@ -156,9 +156,7 @@ a{color:inherit}
 @keyframes lvp{70%{box-shadow:0 0 0 7px transparent}}@media(prefers-reduced-motion:reduce){#live.on i{animation:none}}
 .locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
 .steps button{font-variant-numeric:tabular-nums}
-/* scene 8: the chart on the left, the text, the loop and the truck simulation on the right */
-.s.flip{grid-template-columns:minmax(0,1fr) minmax(0,40%)}.s.flip .cap{grid-column:2;padding:28px max(4vw,20px) 28px 8px}.s.flip .view{grid-column:1}
-@media(max-width:819px){.s.flip{grid-template-columns:minmax(0,1fr)}.s.flip .cap{grid-column:1;padding:24px 18px 16px}.s.flip .view{grid-column:1}}
+/* scene 8: the loop picture and the truck simulation under the text */
 .cyc{width:min(100%,280px);height:auto;overflow:visible}
 .cyc .ca{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 7;animation:cyc 1.2s linear infinite}
 .cyc marker path{fill:var(--red)}
@@ -378,7 +376,7 @@ body{font-size:16px}
 </div></div>
 </div><div class="view"></div></section>
 
-<section class="s flip">
+<section class="s">
 <div class="cap">
 <div class="chain" data-at="2"></div>
 <p class="when">12–16 Oktober</p>
@@ -393,8 +391,8 @@ body{font-size:16px}
 <g class="cn hot"><rect x="4" y="74" width="92" height="28" rx="14"/><text x="50" y="93">Stok habis</text></g>
 </svg>
 <div class="rv"><button class="btn" data-act>Coba tambah truk</button><div class="late">
-<div class="tq"><small>Tambah kiriman truk, 12–16 Okt</small><div class="row chips" id="tqx"><button data-tq="0">Aktual</button><button data-tq="1">+2.000 KL</button><button data-tq="2">+4.000 KL</button><button data-tq="3">+8.000 KL</button></div><p id="tqr" aria-live="polite"></p></div>
-<p class="src">Ilustrasi: tambahan terserap seperti 12–16 Okt. ATG · Retail, Nov 2026</p>
+<div class="tq"><small>Tambah kiriman truk, 13–16 Okt</small><div class="row chips" id="tqx"><button data-tq="0">Aktual</button><button data-tq="1">+2.000 KL</button><button data-tq="2">+4.000 KL</button><button data-tq="3">+8.000 KL</button></div><p id="tqr" aria-live="polite"></p></div>
+<p class="src">Ilustrasi: tambahan terserap seperti 12–16 Okt (kiriman ekstra 3.809 KL, stok naik 427 KL). ATG · Retail, Nov 2026</p>
 </div></div>
 </div><div class="view"></div>
 </section>

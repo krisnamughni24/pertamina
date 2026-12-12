@@ -138,34 +138,43 @@ function loopRoom(){
     const v=STOCK[Math.min(S.day,16)-1],sc=88/4200,y=188-v*sc,ym=188-STOCK[9]*sc;gl.setAttribute('y',y.toFixed(1));gl.setAttribute('height',(v*sc).toFixed(1));gm.setAttribute('transform',`translate(0,${ym.toFixed(1)})`);gmt.setAttribute('y',(ym+5).toFixed(1));gt.textContent=nf(Math.round(v))+' KL';
     if(!run_&&!calm.matches){run_=1;tickOn(loopTick);}else if(calm.matches)loopTick(0);}};}
 
-/* ---------- Room: the queue that more trucks do not clear (scene 8). The October chart zoomed on 9–19 Oct, panic buying
-   12–16 Oct marked. The simulation adds trucks on top of what came: as on the real 12–16 Oct (3,809 KL extra, the stock
-   rose only 427 KL, 11%), most of it is bought straight away, so the stock barely moves and the queue stays. ---------- */
+/* ---------- Room: the queue that more trucks do not clear (scene 8). It opens on the October chart as it was left,
+   cuts away everything outside the panic buying and stretches 13–16 Oct across the frame: just the bars and the line.
+   The simulation adds trucks on top: as on the real 12–16 Oct (3,809 KL extra, the stock rose only 427 KL, 11%), most
+   of it is bought straight away, so the stock barely moves and the queue stays. ---------- */
 const TQ=[0,2000,4000,8000],XTRA=IN.slice(11,16).reduce((a,b)=>a+b,0)-5*NIN,KEPT=(STOCK[15]-STOCK[10])/XTRA;
 function queueRoom(){
-  const el=el_('div','env e-q');el.innerHTML=`<svg class="svq" role="img" aria-label="Stok, sales in dan sales out 9–19 Oktober, dengan simulasi tambahan kiriman truk"></svg>`;
-  const sv=$('.svq',el);let sz='',kq=-1;const f1=v=>v.toFixed(1),D0=9,D1=19,ND=D1-D0+1;
+  const el=el_('div','env e-q');el.innerHTML=`<svg class="svq" role="img" aria-label="Panic buying 13–16 Oktober: BBM masuk, terjual dan stok, dengan simulasi tambahan kiriman truk"></svg>`;
+  const sv=$('.svq',el),f1=v=>v.toFixed(1),Z0=13,Z1=16;let sz='',kq=-1,dom=[1,22],zr=0,g=null;
+  try{new ResizeObserver(()=>{sz='';poke();}).observe(sv);}catch(e){}
   function build(){
-    const W=Math.max(280,sv.clientWidth),H=Math.max(240,sv.clientHeight),sm=W<430;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
-    const L=sm?38:50,R=sm?12:22,pw=W-L-R,ph=Math.min(H-(sm?70:90),pw*.62),T=Math.max(sm?34:46,(H-ph-24)/2),P=T+ph,cw=pw/ND,X=d=>L+(d-D0+.5)*cw,xL=d=>L+(d-D0)*cw,Y=v=>T+ph*(1-v/7000),bw=Math.max(4,cw*.32),hh=v=>Math.max(0,Y(0)-Y(v));
+    const W=sv.clientWidth,H=sv.clientHeight,sm=W<430;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const L=sm?40:56,R=sm?10:22,pw=W-L-R,ph=Math.min(H-(sm?64:84),pw*.7),T=Math.max(sm?34:46,(H-ph-26)/2),P=T+ph,Y=v=>T+ph*(1-v/7000);
     const grid=[0,2000,4000,6000].map(v=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/><text class="yl" x="${L-6}" y="${f1(Y(v)+4)}">${v?(v/1000)+'.000':'0'}</text>`).join('');
-    const xl=Array.from({length:ND},(_,k)=>`<text class="xl" x="${f1(X(D0+k))}" y="${f1(P+17)}">${D0+k}</text>`).join('')+`<text class="xl u" x="${f1(W-R)}" y="${f1(P+32)}">Oktober</text>`;
-    const band=`<rect class="pbz" x="${f1(xL(13))}" y="${T}" width="${f1(cw*4)}" height="${f1(ph)}"/><text class="pbt" x="${f1(xL(13)+cw*2)}" y="${T+16}">Panic buying</text>`;
-    let bars='';for(let d=D0;d<=D1;d++){const i=d-1,x=X(d);bars+=`<g class="qd" style="--k:${d-D0}"><rect class="bi" x="${f1(x-bw-1)}" y="${f1(Y(IN[i]))}" width="${f1(bw)}" height="${f1(hh(IN[i]))}" rx="2"/><rect class="bo" x="${f1(x+1)}" y="${f1(Y(OUT[i]))}" width="${f1(bw)}" height="${f1(hh(OUT[i]))}" rx="2"/>`+
-      (d>=12&&d<=16?`<rect class="xi" data-d="${d}" x="${f1(x-bw-1)}" width="${f1(bw)}" rx="2"/><rect class="xo" data-d="${d}" x="${f1(x+1)}" width="${f1(bw)}" rx="2"/>`:'')+`</g>`;}
-    const pts=a=>a.map((v,k)=>`${f1(X(D0+k))},${f1(Y(v))}`).join('L'),act=STOCK.slice(D0-1,D1);
-    sv.innerHTML=`${grid}<text class="yl u" x="${L-6}" y="${T-12}">KL/hari</text>${band}${xl}<g class="bars">${bars}</g>
-      <path class="ln" d="M${pts(act)}"/><path class="ls" d="M${pts(act)}"/><g class="lsd"></g><text class="lst" x="${f1(X(16)+8)}"></text>
+    let bars='';for(let d=1;d<=22;d++){const i=d-1;bars+=`<g class="qd" data-d="${d}"><rect class="bi" y="${f1(Y(IN[i]))}" height="${f1(Y(0)-Y(IN[i]))}" rx="2"/><rect class="bo" y="${f1(Y(OUT[i]))}" height="${f1(Y(0)-Y(OUT[i]))}" rx="2"/>`+
+      (d>=Z0&&d<=Z1?`<rect class="xi" rx="2"/><rect class="xo" rx="2"/>`:'')+`<text class="xl" y="${f1(P+19)}">${d}</text></g>`;}
+    sv.innerHTML=`<defs><clipPath id="qclip"><rect x="${L}" y="0" width="${f1(pw)}" height="${f1(H)}"/></clipPath></defs>${grid}<text class="yl u" x="${L-6}" y="${T-12}">KL/hari</text>
+      <g clip-path="url(#qclip)"><g class="bars">${bars}</g><path class="ln"/><path class="ls"/><g class="dts">${STOCK.map((v,k)=>`<circle class="dt" data-d="${k+1}" cy="${f1(Y(v))}" r="${sm?4:5}"/>`).join('')}</g></g>
+      <text class="lst"></text><text class="xl u" x="${f1(W-R)}" y="${f1(P+36)}">Oktober</text>
       <g class="lg"><rect class="lgi" x="${L}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+14}" y="${T-21}">masuk</text><rect class="lgo" x="${L+(sm?58:66)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?72:80)}" y="${T-21}">terjual</text>
       <rect class="lgx" x="${L+(sm?120:136)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?134:150)}" y="${T-21}">tambahan truk</text></g>`;
-    el._g={X,Y,T,P,act,bw};kq=-1;}
-  return{el,sync(){const k=[sv.clientWidth,sv.clientHeight].join();if(k!==sz){sz=k;build();}
-    const q=S.tq||0;if(q===kq||!el._g)return;kq=q;const{X,Y,act}=el._g,x=TQ[q],per=x/5,kept=per*KEPT;el.dataset.tq=q;
-    $$('.xi',el).forEach(r=>{const i=+r.dataset.d-1;r.setAttribute('y',f1(Y(IN[i]+per)));r.setAttribute('height',f1(Math.max(0,Y(IN[i])-Y(IN[i]+per))));});
-    $$('.xo',el).forEach(r=>{const i=+r.dataset.d-1,a=per-kept;r.setAttribute('y',f1(Y(OUT[i]+a)));r.setAttribute('height',f1(Math.max(0,Y(OUT[i])-Y(OUT[i]+a))));});
-    const sim=act.map((v,j)=>{const d=D0+j;return v+kept*Math.max(0,Math.min(5,d-11));});
-    $('.ls',el).setAttribute('d','M'+sim.map((v,j)=>`${f1(X(D0+j))},${f1(Y(v))}`).join('L'));
-    const t=$('.lst',el);t.setAttribute('y',f1(Y(sim[16-D0])-10));t.textContent=x?`stok +${nf(Math.round(kept*5))} KL`:'';}};}
+    g={L,pw,P,Y,sm};kq=-1;lay();}
+  /* place everything for the visible day range [a,b] (the zoom) and the simulated extra (q) */
+  function lay(){if(!g)return;const[a,b]=dom,n=b-a+1,cw=g.pw/n,X=d=>g.L+(d-a+.5)*cw,bw=Math.max(3,Math.min(cw*.3,60)),q=S.tq||0,x=TQ[q],per=x/(Z1-Z0+1),kept=per*KEPT,Y=g.Y;
+    $$('.qd',sv).forEach(gd=>{const d=+gd.dataset.d,i=d-1,cx=X(d),r=gd.children;r[0].setAttribute('x',f1(cx-bw-1));r[0].setAttribute('width',f1(bw));r[1].setAttribute('x',f1(cx+1));r[1].setAttribute('width',f1(bw));
+      if(d>=Z0&&d<=Z1){const xi=r[2],xo=r[3],a2=per-kept;xi.setAttribute('x',f1(cx-bw-1));xi.setAttribute('width',f1(bw));xi.setAttribute('y',f1(Y(IN[i]+per)));xi.setAttribute('height',f1(Math.max(0,Y(IN[i])-Y(IN[i]+per))));
+        xo.setAttribute('x',f1(cx+1));xo.setAttribute('width',f1(bw));xo.setAttribute('y',f1(Y(OUT[i]+a2)));xo.setAttribute('height',f1(Math.max(0,Y(OUT[i])-Y(OUT[i]+a2))));}
+      const t=gd.lastChild;t.setAttribute('x',f1(cx));t.style.opacity=d<a-.01||d>b+.01?0:1;});
+    $$('.dt',sv).forEach(c=>c.setAttribute('cx',f1(X(+c.dataset.d))));
+    const ln=STOCK.map((v,k)=>`${f1(X(k+1))},${f1(Y(v))}`).join('L');$('.ln',sv).setAttribute('d','M'+ln);
+    const sim=STOCK.map((v,k)=>v+kept*Math.max(0,Math.min(Z1-Z0+1,k+1-(Z0-1))));$('.ls',sv).setAttribute('d','M'+sim.map((v,k)=>`${f1(X(k+1))},${f1(Y(v))}`).join('L'));
+    const t=$('.lst',sv);t.setAttribute('x',f1(X(Z1)-(g.sm?4:10)));t.setAttribute('y',f1(Y(sim[Z1-1])-14));t.textContent=x&&zr>=1?`stok +${nf(Math.round(kept*(Z1-Z0+1)))} KL`:'';el.dataset.tq=q;}
+  /* the cut and stretch: from the whole month to the four panic-buying days */
+  let za=0;function zoom(){cancelAnimationFrame(za);const t0=performance.now(),D=1300,dl=calm.matches?0:650;if(calm.matches){dom=[Z0-.5+.5,Z1];zr=1;lay();return;}
+    zr=0;dom=[1,22];lay();el.classList.remove('zd');
+    const f=now=>{const u=Math.max(0,Math.min(1,(now-t0-dl)/D)),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;dom=[1+(Z0-1)*e,22+(Z1-22)*e];lay();if(u<1)za=requestAnimationFrame(f);else{zr=1;el.classList.add('zd');lay();}};za=requestAnimationFrame(f);}
+  return{el,enter(){kq=-1;if(g)zoom();else zr=-1;},sync(){const w=sv.clientWidth,h=sv.clientHeight;if(!w||!h)return;const k=w+','+h;if(k!==sz){sz=k;build();if(zr===-1||zr===0&&!za)zoom();}
+    const q=S.tq||0;if(q!==kq){kq=q;lay();}}};}
 
 /* ---------- Room: two timelines of the same October ---------- */
 function timeRoom(){
@@ -308,6 +317,9 @@ function ktRoom(){
   return{el,sync(){const all=[0,1,2,3].every(ktOn),sq=Array.isArray(S.ktSeq)?S.ktSeq:[];el.style.setProperty('--qd',(Math.max(0,sq.length-1)*.3+.75).toFixed(2)+'s');el.classList.toggle('all',all);
     $$('.ktc',el).forEach((c,q)=>{const on=ktOn(q),n=sq.indexOf(q);$('.ktin',c).style.setProperty('--d',(n>0?n*.3:0)+'s');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);$('.ktf',c).setAttribute('aria-hidden',on);const b=$('.ktb',c);b.setAttribute('aria-hidden',!on);$('.go2',b).tabIndex=on?0:-1;});}};}
 
+/* draws a line in from its start, using its measured length (no pathLength, which some engines ignore) */
+function drawIn(p){if(!p||calm.matches)return;let n=0;try{n=p.getTotalLength();}catch(e){}if(!n)return;p.style.transition='none';p.style.strokeDasharray=n+' '+n;p.style.strokeDashoffset=n;p.getBoundingClientRect();
+  p.style.transition='stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) .25s';p.style.strokeDashoffset='0';clearTimeout(p._dt);p._dt=setTimeout(()=>{p.style.transition=p.style.strokeDasharray=p.style.strokeDashoffset='';},2000);}
 /* ---------- Room: October in one chart (scene 24). The chart never changes scale; six steps only add or fade layers:
    0 the stock line alone; 1 the panic-buying days; 2 the 17 Oct restriction point; 3 sales in and out appear, the stock
    line steps back, the panic band goes; 4 the 59% and 49% deliveries and the seven Waspada days without action;
@@ -315,13 +327,14 @@ function ktRoom(){
 function lineRoom(){
   const el=el_('div','env e-line');
   el.innerHTML=`<svg class="sv1" role="img" aria-label="Stok, sales in dan sales out SPBU Bali 1–22 Oktober"></svg>`;
-  const s1=$('.sv1',el);let hov=0,sz='',hl='',gs_=-1,geo=null;
+  const s1=$('.sv1',el);let hov=0,sz='',hl='',gs_=-1,geo=null,drw=1;
+  try{new ResizeObserver(()=>{sz='';poke();}).observe(s1);}catch(e){}
   const day=e=>{if(!geo)return 0;const r=s1.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*geo.W;return clip(Math.ceil((x-geo.L)/geo.cw),1,22);};
   s1.addEventListener('pointermove',e=>{if(e.clientY-s1.getBoundingClientRect().top>(geo?geo.P*s1.getBoundingClientRect().height/geo.H:0)){if(hov){hov=0;poke();}return;}const d=day(e);if(d!==hov){hov=d;poke();}});
   s1.addEventListener('pointerleave',()=>{hov=0;poke();});
   const f1=v=>v.toFixed(1);
   function build(){
-    const W=Math.max(280,s1.clientWidth),H=Math.max(260,s1.clientHeight),sm=W<430;s1.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const W=s1.clientWidth,H=s1.clientHeight,sm=W<430;s1.setAttribute('viewBox',`0 0 ${W} ${H}`);
     /* the plot keeps a calm proportion, centred in the room */
     const L=sm?38:50,R=sm?10:18,ph0=Math.min(H-(sm?60:80),(W-L-R)*.58),T=Math.max(sm?30:40,(H-ph0-22)/2),ph=ph0,P=T+ph,pw=W-L-R,cw=pw/22,X=d=>L+(d-.5)*cw,xL=d=>L+(d-1)*cw,Y=v=>T+ph*(1-v/6000),bw=Math.max(2.5,cw*.36),bh=v=>Math.max(0,Y(0)-Y(v));
     geo={W,H,L,cw,P};
@@ -337,12 +350,14 @@ function lineRoom(){
     const hi=`<g class="hi"><text class="call" x="${f1(X(4)-bw-3)}" y="${f1(Y(IN[3])-6)}">59%</text><text class="call" x="${f1(X(11)-bw-3)}" y="${f1(Y(IN[10])-6)}">49%</text></g>`;
     s1.innerHTML=`<g class="pl">${grid}<text class="yl u" x="${L-6}" y="${T-10}">KL/hari</text>${xl}
       ${band(13,16,'y pb','Panic buying',sm?'':'penjualan s.d. +35%')}${band(4,10,'y wa','7 hari Waspada',sm?'tanpa tindakan':'tanpa tindakan')}${band(11,17,'r mk','Minggu keputusan',sm?'akar masalah':'akar masalah, bukan panic buying')}
-      <g class="bars">${bars}</g>${thr}${hi}<path class="ln" pathLength="100" d="M${pts}"/><g class="dts">${dots}</g>${pt}
+      <g class="bars">${bars}</g>${thr}${hi}<path class="ln" d="M${pts}"/><g class="dts">${dots}</g>${pt}
       <g class="lg"><rect class="i" x="${L}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+14}" y="${T-13}">sales in</text><rect class="o" x="${L+(sm?62:72)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?76:86)}" y="${T-13}">sales out</text></g>
       <line class="l-cur" y1="${T}" y2="${f1(P)}"/><text class="rd" x="${W-R}" y="${T-10}"></text></g>`;
     el._X=X;}
-  return{el,enter(){hov=0;gs_=-1;},sync(){
-    const k=[s1.clientWidth,s1.clientHeight].join();if(k!==sz){sz=k;build();hl='';gs_=-1;}
+  return{el,enter(){hov=0;gs_=-1;drw=1;},sync(){
+    const cw0=s1.clientWidth,ch0=s1.clientHeight;if(!cw0||!ch0)return;   /* not laid out yet: the observer calls back once it is */
+    const k=cw0+','+ch0;if(k!==sz){sz=k;build();hl='';gs_=-1;}
+    if(drw){drw=0;drawIn($('.ln',s1));}
     const g=S.gs||0;if(g!==gs_){gs_=g;el.dataset.gs=g;hl='';}
     const h=[hov,g].join('|');if(h===hl)return;hl=h;
     el.classList.toggle('hl',!!hov);$$('[data-d]',el).forEach(e=>e.classList.toggle('sel',+e.dataset.d===hov));

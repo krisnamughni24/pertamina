@@ -86,19 +86,20 @@ palm(b,-16.2,2.6,1,1);palm(b,14.8,-11.6,1.15,1);palm(b,11,-6.2,1,3);palm(b,14.6,
 man(b,2.6,4.6,K.red,0,1.2);man(b,9.2,-.4,K.red,0,1.2);b.at(8.4,.1,.9,0,1.05,car(K.white));b.at(4,.1,.9,0,1.05,car(K.mid));b.mesh(hero);halo(hero,5.4,1,20,14,.2);}
 const TH0=6.6,tr=3,tx=-8.5,tz=-9,liq=dyn(gCyl(tr-.1,tr-.1,1,40),K.red,hero),glass=new T.Mesh(gCyl(tr,tr,TH0,40),new T.MeshLambertMaterial({color:0xbfd9f2,transparent:true,opacity:.34,depthWrite:false}));
 liq.position.set(tx,.45,tz);glass.position.copy(liq.position);hero.add(glass);{const ring=L(K.mid);for(let i=1;i<=6;i++){const q=new T.Mesh(new T.TorusGeometry(tr+.02,i===6?.1:.035,6,48).rotateX(Math.PI/2),ring);q.position.set(tx,.45+i*TH0/6,tz);hero.add(q);}}
-/* other stations: 39 of them, plus the main one */
+/* other stations: a handful spread over the island, plus the main one (fewer, so the map stays readable) */
+const NST=14;
 const keep=[[...HP,17],[...WP,12],[...KP,8],[...PP,5],[...DP,8],[...TP,3],[...BP,3],[61,17,14],[42,30,10],[-8,30,11],[-45,24,9],[-60,30,9]],free=(e,n,g=0)=>keep.every(k=>Math.hypot(e-k[0],n-k[1])>k[2]+g);
-const ST39=[];const add=(e,n,g)=>{if(ST39.length<39&&inside(e,n)&&shore(e,n)>2.2&&free(e,n)&&ST39.every(p=>Math.hypot(p[0]-e,p[1]-n)>g))ST39.push([e,n]);};
+const ST39=[];const add=(e,n,g)=>{if(ST39.length<NST&&inside(e,n)&&shore(e,n)>2.2&&free(e,n)&&ST39.every(p=>Math.hypot(p[0]-e,p[1]-n)>g))ST39.push([e,n]);};
 /* stations stand beside the roads, alternating sides; never in an open field */
 {const side=(r,i,d)=>{const a=r[Math.max(0,i-1)],b=r[Math.min(r.length-1,i+1)],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return[r[i][0]-y/l*d,r[i][1]+x/l*d];};
  [5,2,4,7,3,0,1,6].forEach(k=>{const r=ROADS[k],w=RW[k].w;for(let i=4;i<r.length-4;i+=3){const q=side(r,i,(i%2?1:-1)*(w/2+2.1));add(q[0],q[1],7.5);}});
- const near=(e,n)=>ROADS.some((r,k)=>RW[k].c&&r.some(p=>Math.hypot(p[0]-e,p[1]-n)<RW[k].w/2+2.6));for(let i=0;i<4000&&ST39.length<39;i++){const e=-95+rnd()*185,n=-52+rnd()*110;if(near(e,n)&&!ROADS.some(r=>r.some(p=>Math.hypot(p[0]-e,p[1]-n)<1.6)))add(e,n,7);}}
-const TOWN=ST39.map((p,i)=>[Math.hypot(p[0]-HP[0],p[1]-HP[1]),i]).sort((a,b)=>a[0]-b[0]).slice(0,11).map(p=>p[1]);
+ const near=(e,n)=>ROADS.some((r,k)=>RW[k].c&&r.some(p=>Math.hypot(p[0]-e,p[1]-n)<RW[k].w/2+2.6));for(let i=0;i<4000&&ST39.length<NST;i++){const e=-95+rnd()*185,n=-52+rnd()*110;if(near(e,n)&&!ROADS.some(r=>r.some(p=>Math.hypot(p[0]-e,p[1]-n)<1.6)))add(e,n,16);}}
+const TOWN=ST39.map((p,i)=>[Math.hypot(p[0]-HP[0],p[1]-HP[1]),i]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(p=>p[1]);
 function inst(f,list,s){const q=batch();f(q);const m=q.mesh(),O=new T.Object3D();return m.children.map(c=>{const I=new T.InstancedMesh(c.geometry,c.material,list.length);list.forEach((p,i)=>{O.position.set(p[0],p[3]||0,p[1]);O.rotation.y=p[2]||0;O.scale.setScalar((p[4]||1)*s);O.updateMatrix();I.setMatrixAt(i,O.matrix);});I.castShadow=I.receiveShadow=true;I.frustumCulled=false;I.userData=c.userData;if(c.userData.n){glows.splice(glows.indexOf(c),1);glows.push(I);}G0.add(I);return I;});}
 inst(b=>{b.box(2.5,.1,2,0,0,0,0xf4f6f9,.2);for(const x of[-.75,.75])b.box(.16,1.2,.16,x,.1,0,K.white);b.box(.4,.6,.4,0,.1,0,K.white).box(2.3,.4,1.8,0,1.25,0,K.red,.2);},ST39.map(p=>{const w=E(...p);return[w.x,w.z];}),1);
-const poles=ST39.concat([HP]).map((p,i)=>{const w=i<39?E(...p):hw(5.4,0,.8);return[w.x,w.z,0,i<39?1.6:2.9];});
+const poles=ST39.concat([HP]).map((p,i)=>{const w=i<NST?E(...p):hw(5.4,0,.8);return[w.x,w.z,0,i<NST?1.6:2.9];});
 inst(b=>b.cyl(.07,1.5,0,0,0,K.dark,.07,6),poles,1);
-const pins=new T.InstancedMesh(new T.SphereGeometry(.62,14,10),new T.MeshBasicMaterial({color:0xffffff}),40);{const O=new T.Object3D();poles.forEach((p,i)=>{O.position.set(p[0],p[3]+1.8,p[1]);O.scale.setScalar(i===39?1.25:1);O.updateMatrix();pins.setMatrixAt(i,O.matrix);pins.setColorAt(i,new T.Color(SCOL[0]));});pins.frustumCulled=false;G0.add(pins);}
+const pins=new T.InstancedMesh(new T.SphereGeometry(.62,14,10),new T.MeshBasicMaterial({color:0xffffff}),NST+1);{const O=new T.Object3D();poles.forEach((p,i)=>{O.position.set(p[0],p[3]+1.8,p[1]);O.scale.setScalar(i===NST?1.25:1);O.updateMatrix();pins.setMatrixAt(i,O.matrix);pins.setColorAt(i,new T.Color(SCOL[0]));});pins.frustumCulled=false;G0.add(pins);}
 /* vegetation */
 {const nearRoad=(e,n)=>ROADS.some(r=>r.some((p,i)=>i%2===0&&Math.hypot(p[0]-e,p[1]-n)<2.2))||HWY.some(p=>Math.hypot(p[0]-e,p[1]-n)<2.6),A=[],B=[];for(let i=0;i<5200&&(A.length<190||B.length<60);i++){const e=-97+rnd()*188,n=-57+rnd()*116;if(!inside(e,n)||!free(e,n,-2)||nearRoad(e,n)||ST39.some(p=>Math.hypot(p[0]-e,p[1]-n)<3))continue;const d=shore(e,n),w=E(e,n),s=.8+rnd()*.5;if(d<4&&d>1.2&&B.length<60)B.push([w.x,w.z,rnd()*6,0,s*.8]);else if(d>3&&A.length<190&&(rnd()<.35||e<-40))A.push([w.x,w.z,0,0,s]);}
 const ico=new T.IcosahedronGeometry(.8,1),ig=ico.index?ico.toNonIndexed():ico;inst(b=>b.cyl(.12,.7,0,0,0,K.trunk,.1,6).g(ig,0,1.25,0,0x6fb07d),A,1);
@@ -210,7 +211,7 @@ const OBJ={
  warga:['Warga',()=>(dk_()?`${day_()}membeli ${nf(Math.round(outt()))} KL, ${sg(pct(outt(),NOUT)-100)} dari hari normal. `:'')+(v.worry>3?'Khawatir SPBU kosong, banyak yang mengisi penuh.':'Membeli seperti biasa.'),['spbu'],()=>E(...WP),26],
  hq:['Pertamina',()=>cur.prop?'Usulan pembatasan sudah dikirim ke Pemda.':cur.data?'Membaca titik pantau dan memimpin tahap krisis.':'Menerima data stok setiap hari, tetapi belum punya pemicu untuk mengusulkan pembatasan.',['pemda'],()=>E(37,6.5),24],
  pemda:['Pemda',()=>cur.bar?'Ganjil-genap dan batas pembelian berlaku.':cur.prop?'Menerima usulan pembatasan beserta data wilayah.':'Berwenang membatasi pembelian. Belum ada usulan yang masuk.',['spbu'],()=>E(...PP),18],
- pos:['Titik SPBU',()=>`Salah satu dari 40 titik pada peta. Warnanya mengikuti rata-rata stok Bali: ${cv_()}.`,[],()=>E(...ST39[S.pos||0]),16]};
+ pos:['Titik SPBU',()=>`Salah satu titik SPBU pada peta. Warnanya mengikuti rata-rata stok Bali: ${cv_()}.`,[],()=>E(...ST39[S.pos||0]),16]};
 const LVO={ship:'ship',truck:'extra',depot:'extra',spbu:'quota',warga:'rumor',hq:'msg',pemda:'R'},FOC={warga:0,hq:1,pemda:2,spbu:3};
 const tap=(id,p)=>()=>{if(S.i===21&&id in FOC)return focus(FOC[id]);if(S.i===11&&id in LVO)return pull(LVO[id]);if(waiting()&&HOT[S.i]&&HOT[S.i][0]===id)return doAct();S.pos=p;select(id);},any=()=>true;
 const hShip=hit(V(),13,7,5,tap('ship'),any,'Kapal',1);[[E(57,-3.5),11,4,10,'depot'],[E(...WP),21,5,20,'warga'],[E(...KP),15,8,8,'hq'],[E(...TP),3,7,3,'hq'],[E(...PP),7,5,6,'pemda'],[hw(0,0,0),23,5,18,'spbu']].forEach(([p,w,h,d,id])=>hit(p,w,h,d,tap(id),any,OBJ[id][0]));
@@ -255,7 +256,7 @@ function tick(dt,t){const a=cur=target(),sp=calm.matches?1e3:3.2;let m=false;
  for(let j=0;j<24;j++){const e=Math.max(0,Math.min(1,v.worry-j)),h=BUB[j];if(h&&e>.02){OB.position.set(h[0],2.3+(calm.matches?0:Math.sin(t*2+j)*.16),h[1]);OB.rotation.y=Math.PI/4;OB.scale.setScalar(e*.95);OB.updateMatrix();bub.forEach(I=>I.setMatrixAt(j,OB.matrix));}else bub.forEach(I=>I.setMatrixAt(j,Mz));}bub.forEach(I=>I.instanceMatrix.needsUpdate=true);
  for(let j=0;j<10;j++){const e=Math.max(0,Math.min(1,v.worry/2.2-j)),d=((j/10+(calm.matches?0:t*.045))%1)*(BUY.length-1.01),i=Math.floor(d),A=BUY[i],B=BUY[i+1];if(e>.02){OB.position.lerpVectors(A,B,d-i);OB.position.y=.08;OB.rotation.y=Math.atan2(-(B.z-A.z),B.x-A.x);OB.scale.setScalar(e);OB.updateMatrix();riders.forEach(I=>I.setMatrixAt(j,OB.matrix));}else riders.forEach(I=>I.setMatrixAt(j,Mz));}riders.forEach(I=>I.instanceMatrix.needsUpdate=true);
  /* pins: average stock on every station; service load in town for the rumour scenario; empty stations for indicator 7 */
- const ll=a.load>=100?3:a.load>=85?2:a.load>=70?1:0,key=[low,a.load?ll:-1,a.out||0].join();if(key!==pinKey){pinKey=key;for(let i=0;i<40;i++){let c=SCOL[low];if(a.load)c=SCOL[i===39||TOWN.includes(i)?ll:0];else if(a.out&&i<[0,2,6,12][a.out])c=SCOL[3];pins.setColorAt(i,col.setHex(c));}pins.instanceColor.needsUpdate=true;m=true;}
+ const ll=a.load>=100?3:a.load>=85?2:a.load>=70?1:0,key=[low,a.load?ll:-1,a.out||0].join();if(key!==pinKey){pinKey=key;for(let i=0;i<=NST;i++){let c=SCOL[low];if(a.load)c=SCOL[i===NST||TOWN.includes(i)?ll:0];else if(a.out&&i<[0,1,2,4][a.out])c=SCOL[3];pins.setColorAt(i,col.setHex(c));}pins.instanceColor.needsUpdate=true;m=true;}
  /* links */
  const dim=S.i===0?.35:1,weak=a.truck<5&&S.i!==22;setLink(LK.sea,a.ship?0x2f6db5:0xd0181e,.75*dim,a.ship?.5:.12,dt);setLink(LK.road,weak?0xd0181e:0x2f6db5,.8*dim,weak?.35:.9,dt);
  const R0=v.worry>5;setLink(LK.fear,R0?0xd0181e:S.i===1?0x2f6db5:0x8b9ab0,(R0?.95:S.i===1?.85:.4)*dim,R0?1:.35,dt);setLink(LK.buy,R0?0xd0181e:S.i===1?0x2f6db5:0x8b9ab0,(R0?.95:S.i===1?.85:.4)*dim,R0?1:.2,dt);

@@ -314,7 +314,7 @@ function ktRoom(){
     <div class="ktf"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Dugaan</small><strong>${esc(r[2])}</strong>${r[3]?`<em>${esc(r[3])}</em>`:''}</div>
     <div class="ktb"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Kenyataan <s>${esc(r[2])}</s></small><strong>${esc(r[4])}</strong><em>${esc(r[5])}</em><button class="go2" data-step="${r[6]}" aria-label="Lihat buktinya: ${esc(r[4])}">›</button></div>
    </div></li>`).join('')}</ul>
-  <p class="ktq"><b>Pasokan pulih sejak 12 Oktober.</b> Mengapa warga masih mengantre?</p>`;
+  <p class="ktq"><b>Kalau bukan karena BBM habis,</b> lalu apa?</p>`;
   $$('.ktc',el).forEach(c=>{c.onclick=e=>{if(e.target.closest('.go2'))return;ktFlip(+c.dataset.q);};c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ktFlip(+c.dataset.q);}};});
   return{el,sync(){const all=[0,1,2,3].every(ktOn),sq=Array.isArray(S.ktSeq)?S.ktSeq:[];el.style.setProperty('--qd',(Math.max(0,sq.length-1)*.3+.75).toFixed(2)+'s');el.classList.toggle('all',all);
     $$('.ktc',el).forEach((c,q)=>{const on=ktOn(q),n=sq.indexOf(q);$('.ktin',c).style.setProperty('--d',(n>0?n*.3:0)+'s');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);$('.ktf',c).setAttribute('aria-hidden',on);const b=$('.ktb',c);b.setAttribute('aria-hidden',!on);$('.go2',b).tabIndex=on?0:-1;});}};}

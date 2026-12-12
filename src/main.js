@@ -32,7 +32,7 @@ document.querySelectorAll('.deck>.s').forEach((s,k)=>{s.classList.toggle('skip',
 const snap=i=>KEEP.reduce((b,k)=>Math.abs(k-i)<Math.abs(b-i)?k:b,KEEP[0]),step=(i,d)=>KEEP[Math.max(0,Math.min(NV-1,POS[snap(i)]+d))];
 /* Speaker script: [seconds, text] */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const S={i:0,kpi:1,day:10,lv:[0,0,0,0,2,0,0],stage:2,d4:12,h:0,mode:0,focus:-1,ok:[0,0,0,0],opt:2,dd:17,step:0,mon:2,sheet:0,prot:1,last:-1,qa:0,safe:0,done:0,sel:null,L:null,br:'',bs:0};
+const S={sh:0,i:0,kpi:1,day:10,lv:[0,0,0,0,2,0,0],stage:2,d4:12,h:0,mode:0,focus:-1,ok:[0,0,0,0],opt:2,dd:17,step:0,mon:2,sheet:0,prot:1,last:-1,qa:0,safe:0,done:0,sel:null,L:null,br:'',bs:0};
 const bukti=i=>i===7;
 let wake=()=>poke();const api={home(){},card(){},fly(){},sun(){}};
 
@@ -74,7 +74,7 @@ const SIM0=simRun(LV0),sim=L=>simRun(L,SIM0);
 const LEV={ship:['Kapal',['tepat waktu','telat 1 hari','telat 2 hari'],10],rumor:['Kabar "BBM habis"',['tidak ada','viral 11 Okt'],10],extra:['Pesanan tambahan saat Waspada',['tidak ada','+10%, 7–10 Okt','+20%, 7–10 Okt'],6],quota:['Kuota QR',['tidak ada','sejak 12 Okt, lonjakan −25%'],11],msg:['Pesan resmi',['tidak ada','sejak 12 Okt, lonjakan −25%'],11],R:['Pembatasan Pemda',['17 Okt','16 Okt','15 Okt','14 Okt','13 Okt'],12]};
 const levI=k=>k==='R'?17-S.L.R:S.L[k],levT=k=>LEV[k][1][levI(k)];
 /* Story events: the presenter or the audience sets each one off */
-const ACT={2:'Jalankan 4 Oktober',3:'Putar seminggu',4:'Tahan kapal ini',5:'Buka SPBU hari itu',6:'Lanjut ke 12 Oktober',7:'Biarkan orang mengisi penuh',8:'Coba tambah truk',9:'Ulang dengan protokol',10:'Berlakukan pembatasan',23:'Ungkap yang terjadi',24:'Lihat sales in dan sales out',26:'Putar contoh Bali',27:'Terapkan protokol'};
+const ACT={2:'Jalankan 4 Oktober',3:'Putar seminggu',4:'Sandarkan kapal',5:'Buka SPBU hari itu',6:'Lanjut ke 12 Oktober',7:'Biarkan orang mengisi penuh',8:'Coba tambah truk',9:'Ulang dengan protokol',10:'Berlakukan pembatasan',23:'Ungkap yang terjadi',24:'Lihat sales in dan sales out',26:'Putar contoh Bali',27:'Terapkan protokol'};
 $$('.cap h1,.cap h2').forEach(h=>{const w=h.innerHTML.trim().split(/ +/);h.innerHTML=w.map((t,i)=>`<span class="w" style="--i:${i}">${t}</span>`).join(' ');});
 $$('.cap').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));$$('.late').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));
 /* Static lists */
@@ -159,8 +159,8 @@ const ro=new ResizeObserver(()=>{draw1();draw2();});ro.observe($('#c1'));ro.obse
 let tm=0;const halt=()=>{clearInterval(tm);tm=0;};
 const play=(ms,f)=>{halt();tm=setInterval(()=>{if(!f())halt();},ms);};
 const run=(from,to,ms)=>{S.day=calm.matches?to:from;showDay();if(!calm.matches&&from<to)play(ms,()=>{S.day++;showDay();return S.day<to;});};
-const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>run(11,11),5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>run(13,16,1300),9:()=>{},10:()=>run(17,20,1500),23:()=>{S.kt=[1,1,1,1];S.ktSeq=1;poke();},24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
-const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<3:!S.done);
+const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>{halt();S.sh=2;api.fly();},5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>run(13,16,1300),9:()=>{},10:()=>run(17,20,1500),23:()=>ktRest(),24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
+const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<3:S.i===23?!(S.kt&&S.kt.length===4&&S.kt.every(Boolean)):!S.done);
 function showAct(){$$('.s').forEach((e,k)=>e.classList.toggle('wait',k===S.i&&waiting()));$('#nextb').classList.toggle('run',waiting());$('#nextb').setAttribute('aria-label',waiting()?ACT[S.i]:'Adegan berikutnya');}
 /* Numbers run up to their value when they appear */
 const cnts=new Map();
@@ -179,10 +179,10 @@ function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').
   const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=3;press('#gsx button',e=>+e.dataset.gs===g);}
 function gsGo(g){g=Math.max(0,Math.min(3,g));S.gs=g;S.lk=-1;S.done=g>=3?1:0;halt();if(g===2)run(3,11,600);else S.day=g>2?22:16;gsShow();showAct();wake();}
 const next=()=>waiting()?doAct():go(step(S.i,1));
-const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>S.day=10,5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
+const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;showStage();},14:()=>{S.day=4;S.ks=1;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
  18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;},21:()=>{LS.play=0;LS.sync&&LS.sync();},22:()=>S.day=11,
- 23:()=>{S.day=11;S.kt=[0,0,0,0];S.ktSeq=0;},24:()=>{S.day=16;S.gs=0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;},26:()=>{S.day=4;S.ce=-1;S.cy=-1;},27:()=>{S.day=16;S.rk=0;S.uv=0;}};
+ 23:()=>{S.day=11;S.kt=[0,0,0,0];S.ktSeq=null;},24:()=>{S.day=16;S.gs=0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;},26:()=>{S.day=4;S.ce=-1;S.cy=-1;},27:()=>{S.day=16;S.rk=0;S.uv=0;}};
 /* Six steps (scene 26): the Bali example, one event of the deck's timeline per turn of the loop */
 function runCycle(from){S.ce=from;S.cy=-1;wake();if(calm.matches){S.ce=5;wake();return;}play(2900,()=>{S.ce++;wake();return S.ce<5;});}
 function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(1900,()=>{S.step++;showClock();return S.step<n;});}
@@ -192,9 +192,9 @@ function runH(){show4();play(1500,()=>{S.h++;show4();return S.h<6;});}
 let film=0,ft=[];const tap_=s=>()=>{const e=$(s);if(!e)return;if(typeof e.click==='function')e.click();else e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));},later=(ms,f)=>ft.push(setTimeout(f,ms));
 const DEMO={1:[7800,'#br [data-br="k"]'],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2500,'.pre button:nth-child(1)',5500,'.pre button:nth-child(2)',8500,'.pre button:nth-child(3)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
  24:[5600,'.e-line [data-lk="1"]',8600,()=>doAct(),12600,'.e-line [data-lk="0"]',15600,()=>doAct(),19600,'.e-line [data-lk="1"]'],14:[6200,'#ksx [data-ks="2"]',12600,'#ksx [data-ks="3"]'],25:[2400,'.e-hmw [data-hm="0"]',7400,'.e-hmw [data-hm="1"]'],26:[18600,'.e-cycle [data-cs="1"]'],27:[6200,'.e-risk [data-uv="100"]',9200,'.e-risk [data-uv="50"]']},
- LEN_={1:17,4:11,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:19,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:24,25:13,26:21,27:15};
+ LEN_={1:17,4:14,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:19,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:24,25:13,26:21,27:15};
 function plan(){ft.forEach(clearTimeout);ft=[];if(!film)return;const i=S.i,d=DEMO[i]||[];let t=(LEN_[i]||Math.min(13,5+$$('.s')[i].querySelector('.cap').textContent.split(/\s+/).length/7))*1000;
-  if(ACT[i])later(2600,doAct);if(i===20)$$('#dec input').forEach(c=>c.checked&&c.click());
+  if(ACT[i])later(i===4?7600:2600,doAct);if(i===20)$$('#dec input').forEach(c=>c.checked&&c.click());
   for(let k=0;k<d.length;k+=2)later(d[k],typeof d[k+1]==='string'?tap_(d[k+1]):d[k+1]);
   root.style.setProperty('--ft',t+'ms');later(t,()=>POS[i]<NV-1?go(step(i,1)):setFilm(0));}
 {const t=KEEP.slice(1).reduce((a,i)=>a+(LEN_[i]||Math.min(13,5+$$('.s')[i].querySelector('.cap').textContent.split(/\s+/).length/7)),0);$$('.cap [data-film]').forEach(b=>b.textContent=`Putar cerita, ${Math.round(t/60)} menit`);}
@@ -205,7 +205,25 @@ function setMotion(v,save){MO=v;root.dataset.motion=v;if(save)try{localStorage.s
 function showMo(){$('#mot').textContent=MO==='full'?'Matikan animasi':'Nyalakan animasi penuh';$('#moi').textContent=MO==='soft'?'Perangkat ini meminta animasi dikurangi, jadi penerbangan kamera dimatikan.':'';}
 /* Navigation */
 const deck=$('#deck');let quiet=0;
-function go(i,jump){i=snap(Math.max(0,Math.min(N-1,i)));quiet=performance.now()+250;const ch=i!==S.i,rv=S.i===0&&i===1;deck.scrollTo({left:POS[i]*deck.clientWidth,behavior:'auto'});mark(i);
+/* cover <-> "Satu pulau": the road camera climbs into cloud, the worlds swap behind it, and the island comes out of it.
+   Taken over by a timeline (not the deck scroll) so it keeps its pace whatever the browser's scroll does. */
+const CL=$('#cloud'),CB=$$('#cloud i'),SS=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+const CBR=CB.map((b,k)=>{const a=k*2.399+.4,r=k<3?.06+k*.05:.2+((k*37)%10)/22,x=Math.cos(a)*r,y=Math.sin(a)*r*.7,l=Math.hypot(x,y)||1;return{b,x,y,dx:x/l,dy:y/l,s:k<3?1.25:.8+((k*53)%10)/20};});
+function cloud(c,out){if(!CL)return;CL.hidden=c<=.002;if(CL.hidden)return;CL.style.setProperty('--v',(out?SS((c-.45)/.55):SS((c-.45)/.5)).toFixed(3));
+  for(const q of CBR){const d=out?(1-c)*75:(1-c)*58,sc=q.s*(out?1.15+.9*(1-c):.5+.65*c),o=out?c:Math.min(1,c*1.7);
+   q.b.style.transform=`translate(calc(-50% + ${(q.x*100+q.dx*d).toFixed(2)}vmax),calc(-50% + ${(q.y*100+q.dy*d).toFixed(2)}vmax)) scale(${sc.toFixed(3)})`;q.b.style.opacity=o.toFixed(3);}}
+let cin=null;
+function cine(j){const fw=j===1,K=window.__cs||1,IN=(fw?850:700)*K,OUT=(fw?1500:1300)*K,t0=performance.now();cin={to:j,raf:0,sw:0};document.body.classList.add('cine');
+  const f=now=>{if(!cin)return;const t=now-t0;
+   if(t<IN){const c=SS(t/IN);cloud(c,0);if(fw)api.road&&api.road.dive(c);}
+   else{if(!cin.sw){cin.sw=1;cloud(1,0);if(!fw)api.road&&api.road.dive(1);go0(j);setTimeout(()=>document.body.classList.remove('cine'),260);}
+    const u=Math.min(1,(t-IN)/OUT);cloud(1-SS(u),1);if(!fw)api.road&&api.road.dive(1-SS(u*1.08));if(u>=1){cineStop();return;}}
+   cin.raf=requestAnimationFrame(f);};
+  cin.raf=requestAnimationFrame(f);}
+function cineStop(){if(!cin)return;cancelAnimationFrame(cin.raf);const sw=cin.sw,to=cin.to;cin=null;cloud(0,1);document.body.classList.remove('cine');api.road&&api.road.dive(0);if(!sw)go0(to);}
+function go(i,jump){const j=snap(Math.max(0,Math.min(N-1,i)));if(cin){if(cin.to===j)return;cineStop();}
+  if(!jump&&lively()&&CL&&(S.i===0&&j===1||S.i===1&&j===0)){cine(j);return;}go0(i,jump);}
+function go0(i,jump){i=snap(Math.max(0,Math.min(N-1,i)));quiet=performance.now()+250;const ch=i!==S.i,rv=S.i===0&&i===1;deck.scrollTo({left:POS[i]*deck.clientWidth,behavior:'auto'});mark(i);
   if(ch||first0){first0=0;$$('.s').forEach((s,k)=>s.classList.toggle('fresh',k===i));if(ch&&!rv)api.fly();counts();}}
 let first0=1;
 let first=true;
@@ -219,7 +237,7 @@ function mark(i){
   sky();try{history.replaceState(null,'',i?'#adegan-'+(POS[i]+1):location.pathname+location.search);}catch(e){}
   wake();
 }
-deck.addEventListener('scroll',()=>{wake();if(performance.now()>quiet){const i=KEEP[Math.max(0,Math.min(NV-1,Math.round(deck.scrollLeft/deck.clientWidth)))];if(i!==S.i){sheet(0);mark(i);}}},{passive:true});
+deck.addEventListener('scroll',()=>{wake();if(!cin&&CL){const t=deck.scrollLeft/deck.clientWidth;if(t>0&&t<1&&S.i<=1&&lively()){cloud(Math.pow(Math.sin(Math.PI*t),1.3),t>.5?1:0);api.road&&api.road.dive(SS(t*1.8));}else if(!CL.hidden){cloud(0,1);api.road&&api.road.dive(0);}}if(performance.now()>quiet){const i=KEEP[Math.max(0,Math.min(NV-1,Math.round(deck.scrollLeft/deck.clientWidth)))];if(i!==S.i){sheet(0);mark(i);}}},{passive:true});
 addEventListener('resize',()=>go(S.i,1));
 const fromHash=()=>{const m=/^#adegan-(\d+)$/.exec(location.hash);return m?KEEP[Math.max(0,Math.min(NV-1,m[1]-1))]:0;};
 addEventListener('hashchange',()=>{const i=fromHash();if(i!==S.i)go(i,1);});

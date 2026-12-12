@@ -107,6 +107,30 @@ inst(b=>{for(let i=0;i<3;i++)b.cyl(.12,.9,i*i*.06,i*.85,0,K.trunk,.1,6);for(let 
 const ship=(()=>{const q=batch();q.box(9.6,1.1,2.3,0,-.1,0,K.navy,1.05).box(9.7,.28,2.4,0,-.3,0,0xb5121a,1.1).box(9.2,.12,2,0,1,0,0xc9825d,.9);q.box(1.5,1.9,1.8,-3.6,1.1,0,K.white,.2).box(1.7,.3,2,-3.6,2.5,0,K.white,.1).lit(.1,.35,1.5,-2.82,2.1,0,0x3c5575,K.lamp).cyl(.28,.9,-4.1,2.8,0,K.red,.28,12);q.box(6,.14,.16,.8,1.3,0,K.grey).box(6,.1,.1,.8,1.25,.5,K.grey).box(6,.1,.1,.8,1.25,-.5,K.grey);for(let i=0;i<4;i++)q.cyl(.3,.26,-1.4+i*1.5,1.1,0,K.white,.3,12);q.box(.12,1.5,.12,4.2,1,0,K.dark);const g=q.mesh(G0);g.rotation.y=Math.PI;return g;})();
 const BERTH=V(J0.x+14.6,-1.5,J0.z+2.6),FAR=V(J0.x+31,-1.5,J0.z+6);
 const wake0=new T.Mesh(new T.PlaneGeometry(7,1.8).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.35,depthWrite:false}));G0.add(wake0);
+/* 11 October (scene 4): the berth stands empty, a blinking dashed hull where the tanker should be, while the tanker
+   waits out high waves further out to sea. Sources: due to berth 06.30 WITA, berthed about 22.00 WITA (Suara.com,
+   16 Oct); high waves at the jetty kept the ship from berthing (ESDM, 14 Oct). */
+const FLASH=new T.Color(0xf4f6ff),STORM=BERTH.clone().add(FAR.clone().sub(BERTH).multiplyScalar(2.25)),farNow=FAR.clone();
+const ghost=(()=>{const g=new T.Group(),m=new T.MeshBasicMaterial({color:0xd0181e,transparent:true,opacity:0,depthWrite:false}),Lh=10,Wh=2.7,
+  pts=[[Lh/2,-Wh/2],[-Lh/2+1.5,-Wh/2],[-Lh/2,0],[-Lh/2+1.5,Wh/2],[Lh/2,Wh/2],[Lh/2,-Wh/2]],dash=.75,gap=.5;
+  for(let k=0;k<pts.length-1;k++){const [x0,z0]=pts[k],[x1,z1]=pts[k+1],len=Math.hypot(x1-x0,z1-z0),ang=Math.atan2(z1-z0,x1-x0);
+   for(let u=0;u<len-.1;u+=dash+gap){const l=Math.min(dash,len-u),q=new T.Mesh(new T.PlaneGeometry(l,.32).rotateX(-Math.PI/2),m);const c=u+l/2;
+    q.position.set(x0+Math.cos(ang)*c,0,z0+Math.sin(ang)*c);q.rotation.y=-ang;q.renderOrder=3;g.add(q);}}
+  const fill=new T.Mesh(new T.PlaneGeometry(Lh-.6,Wh-.4).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xd0181e,transparent:true,opacity:0,depthWrite:false}));fill.renderOrder=2;g.add(fill);
+  g.position.copy(BERTH).setY(-1.2);g.visible=false;G0.add(g);return{g,m,fill};})();
+const storm=(()=>{const g=new T.Group();g.visible=false;G0.add(g);
+  const cm=new T.MeshLambertMaterial({color:0x4d5866,transparent:true,opacity:0,depthWrite:false});
+  [[0,0,0,5.2],[4.4,-.6,1.5,4],[-4.6,-.4,-1,4.3],[1.5,.8,-3.4,3.6],[-1.8,.4,3.4,3.4],[7.6,-1.2,-1.4,2.8]].forEach(([x,y,z,r])=>{const c=new T.Mesh(new T.IcosahedronGeometry(r,1),cm);c.position.set(x,15+y,z);c.scale.y=.55;g.add(c);});
+  const N=150,pos=new Float32Array(N*6),sp=[];for(let k=0;k<N;k++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*10;sp.push([Math.cos(a)*r,Math.random()*16-2,Math.sin(a)*r,9+Math.random()*5]);}
+  const rg=new T.BufferGeometry();rg.setAttribute('position',new T.BufferAttribute(pos,3));const rm=new T.LineBasicMaterial({color:0x8ea3b8,transparent:true,opacity:0,depthWrite:false});const rain=new T.LineSegments(rg,rm);rain.frustumCulled=false;g.add(rain);
+  const gc=document.createElement('canvas');gc.width=gc.height=128;{const x=gc.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.55,'rgba(255,255,255,.75)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);}
+  const dm=new T.MeshBasicMaterial({color:0x123a5c,alphaMap:new T.CanvasTexture(gc),transparent:true,opacity:0,depthWrite:false}),dark=new T.Mesh(new T.PlaneGeometry(34,34).rotateX(-Math.PI/2),dm);dark.position.y=-1.42;dark.renderOrder=1;g.add(dark);
+  const caps=[],rings=[];for(let k=0;k<22;k++){const m=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),a=k/22*Math.PI*2+Math.random()*.4,r=3.2+Math.random()*10;
+   const q=new T.Mesh(new T.PlaneGeometry(2.6,.42).rotateX(-Math.PI/2),m);q.position.set(Math.cos(a)*r,-1.3,Math.sin(a)*r);q.rotation.y=-a+Math.PI/2;q.renderOrder=3;g.add(q);caps.push([q,m,Math.random()*6.3]);}
+  for(let k=0;k<3;k++){const m=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),q=new T.Mesh(new T.RingGeometry(.92,1,48).rotateX(-Math.PI/2),m);q.position.y=-1.32;q.renderOrder=3;g.add(q);rings.push([q,m,k/3]);}
+  g.position.copy(STORM).setY(0);
+  return{g,cm,rm,rain,pos,sp,dm,caps,rings,flash:0,next:2.2};})();
+api.shipSea=()=>{v.ship=0;farNow.copy(STORM);};
 /* causal links */
 const chev=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(255,255,255,.42)';x.fillRect(0,12,64,40);x.strokeStyle='#fff';x.lineWidth=11;x.lineJoin='round';x.lineCap='round';x.beginPath();x.moveTo(20,14);x.lineTo(42,32);x.lineTo(20,50);x.stroke();return c;})();
 const links=[];function link(pts,w,y,n=80){const t=new T.CanvasTexture(chev);t.wrapS=T.RepeatWrapping;t.anisotropy=8;const m=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,side:T.DoubleSide,opacity:.5,polygonOffset:true,polygonOffsetFactor:-2});const o={m,t,mesh:ribbon(smooth(pts,n),w,y,m,false,.5),c:new T.Color(0xffffff),o:.5,v:0};o.mesh.receiveShadow=false;o.mesh.renderOrder=2;links.push(o);return o;}
@@ -154,6 +178,7 @@ function brState(){if(S.mt>0){const a=actual(3,17),k=S.mt;   /* the reveal from 
  const a=actual(3,17),o={k:['s','t','c','w','q'],t:['t','c','w','q'],w:['w','q','c']}[S.br]||[],on=x=>o.indexOf(x)>=0&&o.indexOf(x)<=S.bs+(S.br==='w'?-1:0)+(S.br==='w'&&x==='w'?1:0);
  if(on('s'))a.ship=0;if(on('t')){a.truck=3;a.ghost=true;}if(on('c')){a.stock=.5;a.pin=2;}if(on('w'))a.worry=16;if(on('q'))a.queue=30;return a;}
 function target(){const i=S.i,d=S.day;let a=i===11?simState(d):i===1?brState():i===21?labState():actual(d,17);
+ if(i===4){a.ship=S.sh>=2?1:0;a.storm=S.sh>=2?0:1;}   /* 11 Oct: tanker held at sea, then rushed in */
  if(i===5&&!S.done){a.stock=STOCK[9]/NOUT;a.pin=1;a.queue=3;}
  if(i===12&&S.opt===2){a=actual(16,14);a.stage=1;a.data=a.prop=a.dec=1;}
  if(i===13){const l=S.lv;a=Object.assign(actual(3,17),{stock:[1.1,.86,.6,.26][l[4]],pin:l[4],queue:[2,12,28,45][Math.max(l[3],l[5],l[1])],worry:[0,7,15,24][l[2]],stage:S.stage,sens:1,data:1,prop:S.stage>1?1:0,dec:0,lv:l,out:l[6]});}
@@ -170,7 +195,8 @@ function target(){const i=S.i,d=S.day;let a=i===11?simState(d):i===1?brState():i
 const sysL=()=>S.i===1||(S.i===12&&S.opt===0)||(S.i===20&&S.last<0&&!S.ok.every(Boolean))||(S.i===21&&S.focus<0),kmOff=()=>!small()||S.i!==1;
 const t_=(p,txt,cls,on,dx)=>tag(p,txt,cls,on,dx);
 const tShip=t_(V(),'Kapal','',()=>sysL()&&!(S.i===1&&S.br==='k')||S.i===14&&S.step===1),tDep=t_(E(57,-2,4.6),'Depot BBM','',()=>sysL()||S.i===4||(S.i===15&&S.step===2)||(S.i===14&&S.step===1)),tTrk=t_(E(44,-12,2.2),'Truk','',()=>sysL()),tSpb=t_(hw(5.4,9.4,.8),'SPBU','',()=>sysL()||[8,10].includes(S.i)),tWrg=t_(E(-12,9,5),'Warga','',()=>sysL()||[6,8].includes(S.i)),tKan=t_(E(39,8,7.2),'Pertamina','',()=>sysL()||[9,10].includes(S.i)||(S.i===12&&S.opt===2)),tPem=t_(E(27,-23,4.6),'Pemda','',()=>sysL()||[9,10].includes(S.i)||(S.i===12&&S.opt===2)||(S.i===15&&S.step===4)||(S.i===18&&S.qa===2));
-const tStk=t_(hw(tx,TH0+2,tz),'','big red',()=>[3,5,7,8,10].includes(S.i)||(S.i===18&&S.qa===0)),tQ=t_(hw(-19.7,2.6,11),'Antrean 4–8 jam','big red',()=>S.i===7&&S.done),tK1=t_(E(0,16.6,.5),'Antrean terlihat, warga khawatir','red',()=>S.i===8&&cur.worry>5),tK2=t_(E(-10,-10.6,.5),'Warga mengisi penuh','red',()=>S.i===8&&cur.worry>5),tJ=t_(E(43.5,-2.2,.8),'Belum ada jalur usulan','',()=>S.i===9),t5=t_(E(33.5,-15.5,1),'12 ke 17 Okt: 5 hari','big',()=>S.i===9),tG=t_(hw(-3.4,4.8,11),'Ganjil-genap berlaku','big green',()=>S.i===10&&S.day>16),tLate=t_(V(),'Kapal terlambat','big red',()=>S.i===4&&S.day===11||S.i===22||S.i===1&&S.br==='k');
+const tStk=t_(hw(tx,TH0+2,tz),'','big red',()=>[3,5,7,8,10].includes(S.i)||(S.i===18&&S.qa===0)),tQ=t_(hw(-19.7,2.6,11),'Antrean 4–8 jam','big red',()=>S.i===7&&S.done),tK1=t_(E(0,16.6,.5),'Antrean terlihat, warga khawatir','red',()=>S.i===8&&cur.worry>5),tK2=t_(E(-10,-10.6,.5),'Warga mengisi penuh','red',()=>S.i===8&&cur.worry>5),tJ=t_(E(43.5,-2.2,.8),'Belum ada jalur usulan','',()=>S.i===9),t5=t_(E(33.5,-15.5,1),'12 ke 17 Okt: 5 hari','big',()=>S.i===9),tG=t_(hw(-3.4,4.8,11),'Ganjil-genap berlaku','big green',()=>S.i===10&&S.day>16),tLate=t_(V(),'Kapal terlambat','big red',()=>S.i===22||S.i===1&&S.br==='k');
+const tGh=t_(BERTH.clone().setY(2.4),'Jadwal sandar 06.30 WITA','red',()=>S.i===4&&v.ship<.5),tSea=t_(V(),'Gelombang tinggi · belum bisa sandar','big red',()=>S.i===4&&S.sh===1&&v.ship<.3),t49=t_(V(),'49%','big red',()=>S.i===4&&S.sh>=2);
 const tExtra=t_(E(38,-8.5,2.5),'Kiriman 154% normal','big navy',()=>S.i===12&&S.opt===1),tJal=t_(E(40.5,-8,1),'Jalur keputusan','big green',()=>S.i===12&&S.opt===2||S.i===22||(S.i===20&&S.ok.every(Boolean)&&S.last<0)),tTow=t_(E(TP[0],TP[1],7.2),'','big',()=>[13,16,17].includes(S.i)&&cur.stage>=0||S.i===15&&S.step<2||S.i===14&&S.step===0||(S.i===18&&S.qa===1)||(S.i===20&&S.last===0));
 const tSBM=t_(E(35.4,11.6,4),'SBM','',()=>S.i===18&&S.qa===5||(S.i===15&&S.step<2)||(S.i===14&&S.step===0)),tSAM=t_(E(38.6,8.4,5),'SAM','',()=>S.i===18&&S.qa===5||(S.i===15&&S.step<2)||(S.i===14&&S.step===0)),tEGM=t_(E(42.2,4.8,7.4),'EGM Regional','',()=>S.i===18&&S.qa===5||(S.i===15&&S.step<2)||(S.i===14&&S.step===0)),tPw=t_(hw(5.4,9.4,.8),'Pengawas SPBU','',()=>S.i===13);
 const tBd=t_(E(BP[0],BP[1],3.4),'Pesan resmi','green',()=>S.i===14&&S.step===3),tKuo=t_(hw(5.4,10.2,.8),'Kuota QR, buka 24 jam','big navy',()=>S.i===15&&S.step===3),tPy1=t_(E(ST39[0][0],ST39[0][1],3.4),'SPBU penyangga','green',()=>S.i===14&&S.step===2),tPy2=t_(E(ST39[1][0],ST39[1][1],3.4),'SPBU penyangga','green',()=>S.i===14&&S.step===2),tRdy=t_(hw(5.4,9.4,.8),'Siap 24 jam?','',()=>S.i===14&&S.step===2),tLoad=t_(hw(5.4,10.5,.8),'','big',()=>S.i===17),tMsg=t_(E(-12,12.6,5),'"BBM akan habis"','red',()=>S.i===17&&S.h<2),tHol=t_(hw(0,7,13),'Libur 6–15 Maret','big red',()=>S.i===19&&S.mon===2),tFar1=t_(E(-124,20,2),'Jawa','',()=>S.i===19&&S.mon===4),tFar2=t_(E(146,6,2),'Lombok','',()=>S.i===19&&S.mon===4),tBal=t_(E(-30,20,9),'Uji coba bayangan di seluruh Bali','big green',()=>S.i===20&&S.last===2);
@@ -199,14 +225,22 @@ const LT={ship:[()=>ship.position.clone().add(V(0,5.6,0))],extra:[E(44,-12,2.2)]
 const lvT=Object.keys(LT).map(k=>{const t=t_(V(),'','lev',()=>S.i===11);t.k=k;t.fn=()=>pull(k);return t;});
 const SHORT={ship:['Tepat waktu','Telat 1 hari','Telat 2 hari'],extra:['Tanpa tambahan','+10% pesanan','+20% pesanan'],quota:['Tanpa kuota','Kuota QR −25%'],rumor:['Tanpa kabar','"BBM habis"'],msg:['Tanpa pesan','Pesan resmi −25%'],R:['17 Okt','16 Okt','15 Okt','14 Okt','13 Okt']},LNG={ship:'Kapal: ',extra:'Pesanan: ',R:'Pembatasan: '};
 /* Apply state each frame: values glide, nothing is rebuilt */
-let cur={stage:-1},v={stock:1.4,queue:2,worry:0,ship:1,bar:0,sens:0,board:0,penjor:0,busy:0},flow=0,tflow=0,ph=0,pinKey='';
+let cur={stage:-1},v={stock:1.4,queue:2,worry:0,ship:1,storm:0,bar:0,sens:0,board:0,penjor:0,busy:0},flow=0,tflow=0,ph=0,pinKey='';
 const Mz=new T.Matrix4().makeScale(1e-4,1e-4,1e-4),OB=new T.Object3D(),col=new T.Color();
 function setLink(l,c,o,sp,dt){l.o=ease(l.o,o,dt,4);l.m.opacity=l.o;l.m.color.lerp(col.setHex(c),1-Math.exp(-dt*5));if(!calm.matches)l.t.offset.x-=sp*dt;l.mesh.visible=l.o>.02;}
 function tick(dt,t){const a=cur=target(),sp=calm.matches?1e3:3.2;let m=false;
- for(const k of Object.keys(v)){const to=a[k]||0,n=ease(v[k],to,dt,k==='ship'?(calm.matches?1e3:1.1):sp);if(n!==v[k])m=true;v[k]=n;}
+ for(const k of Object.keys(v)){const to=a[k]||0,n=ease(v[k],to,dt,k==='ship'?(calm.matches?1e3:S.i===4&&S.sh>=2?1.7:1.1):sp);if(n!==v[k])m=true;v[k]=n;}
  liq.scale.y=Math.max(.01,Math.min(1,v.stock*NOUT/6000)*TH0);const low=a.pin;tStk.e.style.background=`var(--s${low})`;tStk.e.style.color=SF[low];tStk.set(S.i===18?`${a.stock.toFixed(2).replace('.',',')} hari`:'Sisa stok '+nf(Math.round(a.stock*NOUT/1)===0?0:S.i<11&&S.i!==5?STOCK[S.day-1]:Math.round(a.stock*NOUT))+' KL');
  /* ship */
- ship.position.lerpVectors(FAR,BERTH,v.ship);ship.position.y=-1.5+(calm.matches?0:Math.sin(t*1.2)*.06);wake0.position.set(ship.position.x+7.6,-1.34,ship.position.z);wake0.visible=v.ship<.98;tShip.p.copy(ship.position).add(V(0,5,0));tLate.p.copy(ship.position).add(V(0,5.4,0));tShip.set('Kapal');hShip.m.position.copy(ship.position);hShip.m.updateMatrixWorld();
+ farNow.lerp(S.i===4?STORM:FAR,1-Math.exp(-dt*1.5));ship.position.lerpVectors(farNow,BERTH,v.ship);
+ {const st=v.storm||0,cm=calm.matches?0:1;ship.position.y=-1.5+cm*(Math.sin(t*1.2)*.06+st*Math.sin(t*1.6)*.28);ship.rotation.z=cm*st*Math.sin(t*1.4)*.08;ship.rotation.x=cm*st*Math.sin(t*1.1+1)*.06;
+  storm.g.visible=st>.01;if(storm.g.visible){storm.cm.opacity=.93*st;storm.dm.opacity=.32*st;storm.rm.opacity=.6*st;
+   const P=storm.pos;storm.sp.forEach((r,k)=>{if(cm)r[1]-=r[3]*dt;if(r[1]<-1.4)r[1]+=16;P[k*6]=r[0];P[k*6+1]=r[1];P[k*6+2]=r[2];P[k*6+3]=r[0]+.35;P[k*6+4]=r[1]-1.5;P[k*6+5]=r[2]+.12;});storm.rain.geometry.attributes.position.needsUpdate=true;
+   storm.caps.forEach(([q,m,ph])=>{const w=Math.max(0,Math.sin(t*(cm?2.2:0)+ph));m.opacity=.9*st*w*w;q.scale.x=.6+w*.9;});
+   storm.rings.forEach(([q,m,ph])=>{const u=((cm?t*.45:0)+ph)%1;q.position.x=ship.position.x-STORM.x;q.position.z=ship.position.z-STORM.z;q.scale.setScalar(5+u*9);m.opacity=.55*st*(1-u)*(u<.08?u/.08:1);});
+   if(cm){storm.next-=dt;if(storm.next<0){storm.flash=1;storm.next=2.6+Math.random()*2.4;}storm.flash=Math.max(0,storm.flash-dt*5);}storm.cm.color.setHex(0x4d5866).lerp(FLASH,storm.flash*.85);m=true;}
+  tSea.p.copy(ship.position).add(V(0,-5.2,0));t49.p.copy(ship.position).add(V(0,6.2,0));if(S.i===4&&S.sh>=2){t49.set(v.ship>.97?'Baru sandar ±22.00 · BBM sampai 49%':Math.round(49*Math.min(1,v.ship/.97))+'%');m=true;}
+  const gh=S.i===4?Math.max(0,1-v.ship*1.6):0;ghost.g.visible=gh>.01;if(ghost.g.visible){const b=cm?.5+.5*Math.sin(t*6):1;ghost.m.opacity=gh*(.25+.75*b);ghost.fill.material.opacity=gh*.1*b;m=true;}}wake0.position.set(ship.position.x+7.6,-1.34,ship.position.z);wake0.visible=v.ship<.98;tShip.p.copy(ship.position).add(V(0,5,0));tLate.p.copy(ship.position).add(V(0,5.4,0));tShip.set('Kapal');hShip.m.position.copy(ship.position);hShip.m.updateMatrixWorld();
  {const H=waiting()&&HOT[S.i],pu=calm.matches?.4:(t*.7)%1;[ringA,ringB].forEach((q,j)=>{q.visible=!!H;if(H){const p=j?1:pu;q.position.copy(OBJ[H[0]][3]()).setY(.2);q.scale.setScalar(H[1]*(j?1:.6+.75*p));q.material.opacity=j?.85:1-p;}});
  if(H){tAct.p.copy(OBJ[H[0]][3]()).add(V(0,H[0]==='truck'?3.6:8,0));tAct.set(ACT[S.i]);m=true;}
  ringS.visible=!!S.sel;if(S.sel){ringS.position.copy(OBJ[S.sel][3]()).setY(.22);ringS.scale.setScalar(RAD[S.sel]*(1+(calm.matches?0:Math.sin(t*3)*.03)));}
@@ -242,7 +276,7 @@ const ISO=35.264,C=(e,n,w,d,h=5,p=ISO,k=1)=>({e,n,w,d,h,p,k});
 const HELI=C(-4,2,200,116,4,56,.8),SYS=C(27,-9,116,66,6,50,.84);
 /* the cover now shows its own road; under it the island waits close on the main station, ready for the reveal */
 const CLOSE=C(14.5,-8.5,15,10,4,30,.8);
-const CAMS=[CLOSE,SYS,C(42,-10,25,14,4),C(19,-7,40,26,6,42),C(71,-20,42,32,8),C(13,-6,20,16,6),C(-3,2,42,30,5),C(13.5,-8.5,34,30,6),C(2.5,0,48,42,6,42),C(31,-7,40,46,8,42),C(23,-11,48,42,7,42),C(12,-4,146,96,4,55,.82),
+const CAMS=[CLOSE,SYS,C(42,-10,25,14,4),C(19,-7,40,26,6,42),()=>[C(69,-21,26,18,6),C(86,-47,36,27,13),C(64,-15,36,27,7)][S.sh||0],C(13,-6,20,16,6),C(-3,2,42,30,5),C(13.5,-8.5,34,30,6),C(2.5,0,48,42,6,42),C(31,-7,40,46,8,42),C(23,-11,48,42,7,42),C(12,-4,146,96,4,55,.82),
 ()=>[SYS,C(38,-8,34,20,5),C(28,-8,44,46,7,42)][S.opt],C(15.5,1,68,46,7,42),()=>[C(35,8,21,14,8),C(64,-13,34,26,7),C(14,-9,34,28,6),C(-2,7,28,19,5)][S.step],()=>[C(36,6.5,22,15,8),C(38,7,20,14,8),C(56,-5,26,16,5),C(14,-8,30,24,6),C(28,-22,20,14,6)][S.step],C(14,-3,68,50,7,44),C(-1,0,64,46,7,46),
 ()=>[C(13,-6,20,16,6),C(34,5,20,12,8),C(28,-22,20,14,6),C(13,-9,26,20,6),C(13.5,-8.5,34,30,6),C(37.5,7,22,14,8)][S.qa],()=>[C(37,6,24,16,8),C(26,-1,50,30,7,42),C(13,-9,32,26,7),C(33,4,18,10,8),C(0,4,330,170,4,60,.62)][S.mon],()=>S.last<0?SYS:[C(35,5.5,22,15,8),C(6,1,50,38,7,42),HELI,C(33,-9,36,40,7,42)][S.last],C(9,-5,30,24,6),C(8,-4,176,104,4,54,.74)];
 /* rooms added later (23 Kepner-Tregoe, 24 stock line, 25 How Might We, 26 six steps, 27 risk): the field behind them during the portal */

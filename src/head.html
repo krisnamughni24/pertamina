@@ -40,6 +40,14 @@ a{color:inherit}
 @keyframes word{from{opacity:0;translate:0 .7em;rotate:3deg}}
 @keyframes soft{from{opacity:0}}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* the cloud the camera passes through between the cover and the island */
+#cloud{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;--v:0}
+#cloud b{position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 45%,#fff 0,#f8fafd 55%,#e9eef6 100%);opacity:var(--v)}
+#cloud i{position:absolute;left:50%;top:50%;width:78vmax;height:56vmax;border-radius:50%;opacity:0;will-change:transform,opacity;
+ background:radial-gradient(closest-side at 50% 44%,#fff 0,rgba(255,255,255,.97) 40%,rgba(234,240,248,.82) 63%,rgba(212,222,236,.32) 84%,rgba(212,222,236,0) 100%)}
+#cloud i:nth-of-type(3n){background:radial-gradient(closest-side at 50% 40%,rgba(250,252,255,.98) 0,rgba(238,243,250,.9) 44%,rgba(218,227,240,.62) 70%,rgba(200,213,231,0) 100%)}
+#cloud i:nth-of-type(4n+1){width:64vmax;height:44vmax}
+.cine .s .cap,.cine #tags,.cine #mtg{opacity:0!important;transition:opacity .25s}
 </style>
 </head>
 <body>
@@ -240,6 +248,7 @@ body{font-size:16px}
 <canvas id="road" aria-hidden="true"></canvas>
 <div class="scrim"></div><div class="scrim h"></div>
 <div id="tags" aria-hidden="true"></div><div id="mtg" aria-hidden="true" hidden></div>
+<div id="cloud" aria-hidden="true" hidden><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="stage"></div><div id="pring" aria-hidden="true"></div>
 <div id="hud" hidden><div id="hs"></div><div id="tl" role="slider" tabindex="0" aria-label="Geser tanggal, 1 sampai 22 Oktober" aria-valuemin="1" aria-valuemax="22"></div></div>
 <main class="deck" id="deck" tabindex="-1">
@@ -311,9 +320,9 @@ body{font-size:16px}
 <div class="chain" data-at="0"></div>
 <p class="when">11 Oktober</p>
 <h2>Satu kapal terlambat sandar.</h2>
-<div class="rv"><button class="btn" data-act>Tahan kapal ini</button><div class="late">
+<div class="rv"><button class="btn" data-act>Sandarkan kapal</button><div class="late">
 <div class="fact"><b>49%</b><span>BBM sampai ke SPBU</span></div>
-<p class="src">ATG · <a href="https://amp.suara.com/news/2026/10/16/150632/bbm-langka-di-spbu-bali-gubernur-koster-pasang-badan-jamin-sektor-pariwisata-tetap-aman">Suara.com, 16 Okt</a></p>
+<p class="src">Jadwal sandar 06.30, baru sandar ±22.00 WITA (<a href="https://amp.suara.com/news/2026/10/16/150632/bbm-langka-di-spbu-bali-gubernur-koster-pasang-badan-jamin-sektor-pariwisata-tetap-aman">Suara.com, 16 Okt</a>). Gelombang tinggi di dermaga (<a href="https://www.bloombergtechnoz.com/detail-news/124576/esdm-buka-suara-soal-antrean-bbm-stok-masih-18-20-hari/2">ESDM, 14 Okt</a>). Kiriman: ATG.</p>
 </div></div>
 </div><div class="view"></div>
 </section>

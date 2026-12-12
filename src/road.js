@@ -27,7 +27,11 @@ const PTS=[[131.4,0,102.3],[131.4,0,83.7],[130.2,.7,62],[125.2,2.9,38.4],[122.8,
 const CRV=new T.CatmullRomCurve3(PTS,true,'centripetal'),LEN=CRV.getLength(),NS=Math.ceil(LEN/2),DS=LEN/NS,SP=CRV.getSpacedPoints(NS);
 const wr=s=>((s%LEN)+LEN)%LEN;
 const TAN=SP.map((p,k)=>SP[(k+1)%NS].clone().sub(SP[(k-1+NS)%NS]).normalize()),LFT=TAN.map(t=>v3(t.z,0,-t.x).normalize());
-const at=(s,o={p:v3(),t:v3(),l:v3()})=>{const f=Math.min(NS-1e-6,wr(s)/DS),k=Math.floor(f),u=f-k;o.p.copy(SP[k]).lerp(SP[k+1],u);o.t.copy(TAN[k]).lerp(TAN[k+1],u).normalize();o.l.copy(LFT[k]).lerp(LFT[k+1],u).normalize();return o;};
+/* cubic Hermite between the spaced points, so position and heading both change smoothly (no kink every 2 m) */
+const at=(s,o={p:v3(),t:v3(),l:v3()})=>{const f=Math.min(NS-1e-6,wr(s)/DS),k=Math.floor(f),u=f-k,u2=u*u,u3=u2*u,P0=SP[k],P1=SP[k+1],T0=TAN[k],T1=TAN[k+1];
+  const a=2*u3-3*u2+1,b=(u3-2*u2+u)*DS,c=3*u2-2*u3,d=(u3-u2)*DS,da=6*u2-6*u,db=(3*u2-4*u+1)*DS,dd=(3*u2-2*u)*DS;
+  o.p.set(a*P0.x+b*T0.x+c*P1.x+d*T1.x,a*P0.y+b*T0.y+c*P1.y+d*T1.y,a*P0.z+b*T0.z+c*P1.z+d*T1.z);
+  o.t.set(da*(P0.x-P1.x)+db*T0.x+dd*T1.x,da*(P0.y-P1.y)+db*T0.y+dd*T1.y,da*(P0.z-P1.z)+db*T0.z+dd*T1.z).normalize();o.l.set(o.t.z,0,-o.t.x).normalize();return o;};
 const AQ=[0,1,2,3,4,5,6,7].map(()=>({p:v3(),t:v3(),l:v3()}));
 const sNear=(x,z)=>{let b=0,bd=1e18;for(let k=0;k<NS;k++){const p=SP[k],d=(p.x-x)**2+(p.z-z)**2;if(d<bd){bd=d;b=k;}}return b*DS;};
 const sGate=sNear(127,46),sSw=sNear(123,20),sHA=sNear(134,-44),sHB=sNear(90,-10),sClimb=sNear(70,-50),sB0=sNear(3,-96),sB1=sNear(-34,-96),sMud0=sNear(-111,-32),sMud1=sNear(-121,26),
@@ -160,6 +164,7 @@ const car=(b,o,col)=>{b.rel(o,'box',col,0,.75,0,4.2,.8,1.8);b.rel(o,'box',col,-.
    if(rnd()<.4)person(W,{x:p.x-a.l.x*sd*5,y:2.6,z:p.z-a.l.z*sd*5,r},SHIRT[Math.floor(rnd()*8)]);}
  for(let s=sTown0;s<sStop+20;s+=22){const a=at(s);for(const sd of[1,-1]){const p=a.p.clone().addScaledVector(a.l,sd*7.4);W.add('box',0x8b9ab0,p.x,p.y+3.9,p.z,.2,7.8,.2);}}}
 /* the station on the truck's side (left), its queue along the left shoulder */
+const QV=[],QP=[];
 const OST=(()=>{const a=at(sStop);return{x:a.p.x,y:a.p.y,z:a.p.z,r:Math.atan2(-a.t.z,a.t.x)};})();
 {const O=OST,y0=O.y;
  W.rel(O,'box',0xf4f6f9,1,6.9,-17,22,1,13);W.rel(O,'box',0xe31e24,1,6.6,-17,22.3,.6,13.3);W.rel(O,'box',0x2f6db5,1,6.15,-17,22.35,.18,13.35);Lm.rel(O,'box',0xe4e9ef,1,6.35,-17,21,.06,12,0,0,0,0xfff6dc);
@@ -168,14 +173,22 @@ const OST=(()=>{const a=at(sStop);return{x:a.p.x,y:a.p.y,z:a.p.z,r:Math.atan2(-a
  W.rel(O,'box',0xf4f6f9,0,2,-31,15,4,6.5);W.rel(O,'box',0x2f6db5,0,4.2,-31,15.4,.5,6.9);W.rel(O,'box',0xe31e24,0,4.55,-31,15.4,.2,6.9);Lm.rel(O,'box',0x3c5575,0,2,-27.7,11,2,.06,0,0,0,0xffe7a8);
  W.rel(O,'box',0x8b9ab0,-16,6,-9,.55,12,.55);W.rel(O,'box',0xe31e24,-16,12.4,-9,.45,4.2,3.4);Lm.rel(O,'box',0xf4f6f9,-15.75,11.5,-9,.06,1.5,2.6,0,0,0,0xffffff);W.rel(O,'box',0x1f9d5a,-15.75,13.7,-9,.06,.4,2.6);W.rel(O,'box',0x2f6db5,-15.75,13.2,-9,.06,.4,2.6);
  for(const x of[-2,0,2])W.rel(O,'cyl',0x1f9d5a,x,.2,-6.4,.8,.25,.8);
- for(let s=sStop-72,n=0;s<sStop-11;s+=2.6,n++){const a=at(s),p=a.p.clone().addScaledVector(a.l,7.2+(rnd()-.5)*.5),r=Math.atan2(-a.t.z,a.t.x);
-   if(n%6===5){car(W,{x:p.x+a.l.x*.8,y:a.p.y,z:p.z+a.l.z*.8,r},[0xf4f6f9,0x8b9ab0,0xd0181e,0x23272f][Math.floor(rnd()*4)]);s+=2.2;}else scooter(W,{x:p.x,y:a.p.y,z:p.z,r},SHIRT[Math.floor(rnd()*8)],1);
-   if(rnd()<.3)person(W,{x:p.x+a.l.x*1.6,y:a.p.y,z:p.z+a.l.z*1.6,r:r+1.4},SHIRT[Math.floor(rnd()*8)]);}
+ for(let s=sStop-72,n=0;s<sStop-11;s+=2.6,n++){const off=7.2+(rnd()-.5)*.5,b=new Bld();
+   if(n%6===5){car(b,{x:0,y:0,z:-.8,r:0},[0xf4f6f9,0x8b9ab0,0xd0181e,0x23272f][Math.floor(rnd()*4)]);QV.push({b,s0:s,off});s+=2.2;}else{scooter(b,{x:0,y:0,z:0,r:0},SHIRT[Math.floor(rnd()*8)],1);QV.push({b,s0:s,off});}
+   if(rnd()<.3){const q=new Bld();person(q,{x:0,y:0,z:0,r:1.4},SHIRT[Math.floor(rnd()*8)]);QP.push({b:q,s0:s,off:off+1.6});}}
  for(let i=0;i<8;i++)person(W,{x:O.x+Math.cos(O.r)*(rnd()*16-8)+Math.sin(O.r)*(-12-rnd()*8),y:y0,z:O.z-Math.sin(O.r)*(rnd()*16-8)+Math.cos(O.r)*(-12-rnd()*8),r:rnd()*6},SHIRT[i%8]);}
 /* a car stuck in the mud, and boats off the coast */
 {const a=at((sMud0+sMud1)/2),p=a.p.clone().addScaledVector(a.l,-7.5);car(W,{x:p.x,y:a.p.y-.6,z:p.z,r:Math.atan2(-a.t.z,a.t.x)+.4},0xe4e9ef);}
 for(const[x,z,r]of[[-30,150,.3],[40,162,-.2],[110,150,.8]]){const O={x,y:.3,z,r};W.rel(O,'box',0xf4f6f9,0,.4,0,6,.7,1.1);W.rel(O,'box',0x2f6db5,0,.85,0,6.2,.18,1.15);W.rel(O,'box',0xe31e24,1.8,1.4,0,.12,1.4,.12);for(const sd of[1,-1])W.rel(O,'box',0x8a6e55,0,.35,sd*2.2,5,.15,.15);for(const lx of[-1.6,1.6])W.rel(O,'box',0x8a6e55,lx,.5,0,.1,.1,4.4);}
 SCN.add(W.mesh(LAM,true));SCN.add(Lm.mesh(GLW));SCN.add(PUD.mesh(PUDM));
+for(const q of[...QV,...QP]){q.m=q.b.mesh(LAM);q.m.matrixAutoUpdate=true;q.b=null;SCN.add(q.m);}
+/* the queue waits along the shoulder; once the truck has delivered it flows into the station and is gone,
+   and it is back in place when the lap starts again at the refinery, far from the town */
+function queue(c){const tq=(((c%TOT)+TOT)%TOT)-(TS[kStop]+.15),A=22,VM=28,ta=VM/A,D=tq<=0?0:tq<ta?.5*A*tq*tq:.5*VM*ta+VM*(tq-ta);
+  for(const q of QV){const s=q.s0+D,k=cl((s-(sStop-13))/11,0,1),sc=1-ss(.45,1,k),a=at(s,AQ[5]);q.m.visible=sc>.01;if(!q.m.visible)continue;
+   q.m.position.copy(a.p).addScaledVector(a.l,q.off+7*k*k);q.m.rotation.y=Math.atan2(-a.t.z,a.t.x)+.7*k;q.m.scale.setScalar(sc);}
+  for(const q of QP){const f=cl((tq-.1-(sStop-q.s0)*.008)/.3,0,1),sc=1-f*f;q.m.visible=sc>.01;if(!q.m.visible)continue;const a=at(q.s0,AQ[5]);
+   q.m.position.copy(a.p).addScaledVector(a.l,q.off);q.m.rotation.y=Math.atan2(-a.t.z,a.t.x);q.m.scale.setScalar(sc);}}
 const TRAF=[];for(let i=0;i<4;i++){const b=new Bld();scooter(b,{x:0,y:0,z:0,r:0},SHIRT[(i*3)%8],1);const m=b.mesh(LAM);m.matrixAutoUpdate=true;SCN.add(m);TRAF.push(m);}
 
 /* ---- the truck: white tank, red-green-blue bands, white cab with a blue stripe ---- */
@@ -218,11 +231,11 @@ function paint(rain){const k=Math.round(rain*40);if(k===palK)return;palK=k;rain=
 
 /* ---- time: one lap of the loop with speeds that suit each stretch, a short stop to deliver ---- */
 const VK=[[0,8],[14,22],[sGate+10,34],[sSw-6,34],[sSw+14,25],[sClimb-6,25],[sClimb+10,33],[sB0-22,30],[sB1+10,30],[sB1+34,40],[sMud0-10,38],[sMud0+6,23],[sMud1,23],[sTown0+10,26],
- [sStop-16,13],[sStop-5,4.5],[sStop,2.2],[sStop+5,6],[sStop+16,24],[sCoast+24,64],[LEN-52,64],[LEN-20,26],[LEN-6,10]].map(k=>[wr(k[0]),k[1]]).sort((a,b)=>a[0]-b[0]);
+ [sStop-20,13],[sStop-8,6.5],[sStop-2.5,2.8],[sStop,1.1],[sStop+2.5,2.8],[sStop+8,6.5],[sStop+22,15],[sCoast+24,64],[LEN-52,64],[LEN-20,26],[LEN-6,10]].map(k=>[wr(k[0]),k[1]]).sort((a,b)=>a[0]-b[0]);
 const seg=(K,s)=>{let i=K.length-1;for(let j=0;j<K.length;j++)if(K[j][0]<=s)i=j;const A=K[i],B=K[(i+1)%K.length];let e=B[0];if(e<=A[0])e+=LEN;const x=s<A[0]?s+LEN:s;return[A,B,ss(0,1,(x-A[0])/(e-A[0]))];};
 const vAt=s=>{const[A,B,u]=seg(VK,s);return A[1]+(B[1]-A[1])*u;};
-const DW=.9,NT=Math.ceil(LEN/.5),dS=LEN/NT,TS=new Float32Array(NT+1),kStop=Math.floor(sStop/dS);
-for(let i=1;i<=NT;i++)TS[i]=TS[i-1]+dS/Math.max(1.5,vAt((i-.5)*dS))+(i-1===kStop?DW:0);
+const DW=2.6,NT=Math.ceil(LEN/.5),dS=LEN/NT,TS=new Float32Array(NT+1),kStop=Math.floor(sStop/dS);
+for(let i=1;i<=NT;i++)TS[i]=TS[i-1]+dS/Math.max(1,vAt((i-.5)*dS))+(i-1===kStop?DW:0);
 const TOT=TS[NT];
 function sOfT(t){t=((t%TOT)+TOT)%TOT;let lo=0,hi=NT;while(hi-lo>1){const m=(lo+hi)>>1;if(TS[m]<=t)lo=m;else hi=m;}let t0=TS[lo];if(lo===kStop){if(t-t0<DW)return lo*dS;t0+=DW;}return(lo+(t-t0)/Math.max(1e-6,TS[lo+1]-t0))*dS;}
 
@@ -230,12 +243,20 @@ function sOfT(t){t=((t%TOT)+TOT)%TOT;let lo=0,hi=NT;while(hi-lo>1){const m=(lo+h
    Each key: [s, a: along the road from the truck, b: to the side (+ left), c: height, ah: look ahead, h: look height] ---- */
 const CK=[[0,3,16,4.6,10,4.5],[sGate+12,-15,0,6.5,14,0],[sSw-4,-14,-4,10,10,0],[sSw+22,-17,-6,22,5,0],[sClimb-12,-17,-6,22,5,0],[sClimb+12,-15,-1,6.5,14,0],
  [sB0-16,-6,-22,9,6,0],[sB0+10,0,-32,9.5,3,-2.5],[sB1+6,-4,-28,10,8,-1],[sB1+28,-15,0,7,14,0],[sMud0+4,-11,1.4,3.2,12,0],[sMud1-6,-11,1.4,3.2,12,0],[sTown0+16,-15,-2,6.5,14,0],
- [sStop-26,-7,-10,8,8,0],[sStop-3,15,-11,6.8,-2,0],[sStop+12,10,-13,9,4,0],[sCoast+34,-26,-10,22,20,-1],[LEN-62,-26,-10,22,20,-1],[LEN-26,-12,12,6,10,2],[LEN-8,-2,16,4.8,10,4]].map(k=>[wr(k[0]),...k.slice(1)]).sort((a,b)=>a[0]-b[0]);
+ [sStop-34,-12,-6,9,6,0],[sStop-18,0,-16,13,0,0],[sStop-6,13,-12,14,-9,-1],[sStop,15,-14,16,-20,-2],[sStop+4,15,-14,16,-20,-2],[sStop+19,0,-14,16,0,0],[sStop+40,-14,-12,17,10,0],[sCoast+44,-26,-10,22,20,-1],[LEN-62,-26,-10,22,20,-1],[LEN-26,-12,12,6,10,2],[LEN-8,-2,16,4.8,10,4]].map(k=>[wr(k[0]),...k.slice(1)]).sort((a,b)=>a[0]-b[0]);
 const KQ=[0,0,0,0,0];
-function camKey(s){const[A,B,u]=seg(CK,s);for(let j=0;j<5;j++)KQ[j]=A[j+1]+(B[j+1]-A[j+1])*u;return KQ;}
+function camKey(s){const n=CK.length;let i=n-1;for(let j=0;j<n;j++)if(CK[j][0]<=s)i=j;
+  const K=d=>{const q=((i+d)%n+n)%n,w=Math.floor((i+d)/n);return[CK[q][0]+w*LEN,CK[q]];},[sP,P]=K(-1),[sA,A]=K(0),[sB,B]=K(1),[sN,N]=K(2),x=s<sA?s+LEN:s,h=sB-sA,u=Math.max(0,Math.min(1,(x-sA)/h)),u2=u*u,u3=u2*u;
+  for(let j=1;j<6;j++){const d0=(A[j]-P[j])/(sA-sP),d1=(B[j]-A[j])/h,d2=(N[j]-B[j])/(sN-sB),m=(a,b)=>a*b<=0?0:Math.sign(a)*Math.min(Math.abs(a+b)/2,3*Math.min(Math.abs(a),Math.abs(b)));
+   KQ[j-1]=(2*u3-3*u2+1)*A[j]+(u3-2*u2+u)*h*m(d0,d1)+(3*u2-2*u3)*B[j]+(u3-u2)*h*m(d1,d2);}return KQ;}
 const camP=v3(),camL=v3(),tp=v3(),FWD=v3(),off=v3(),tmpV=v3(),velV=v3();
 function frame_(s,o){const k=camKey(s),a=at(s+k[0],AQ[1]),b=at(s+k[3],AQ[2]);o.p.copy(a.p).addScaledVector(a.l,2+k[1]).setY(a.p.y+k[2]);o.l.copy(b.p).addScaledVector(b.l,2).setY(b.p.y+1.4+k[4]);return o;}
-const SH={p:v3(),l:v3()};
+const SH={p:v3(),l:v3()},SHt={p:v3(),l:v3()};
+/* the camera is the framing averaged over a short window of the lap clock: hairpins and orbits read as one smooth move,
+   and since the clock wraps, a lap still ends exactly where it began */
+const GW=[-.8,-.64,-.48,-.32,-.16,0,.16,.32,.48,.64,.8].map(x=>[x,Math.exp(-x*x/(2*.34*.34))]),GWS=GW.reduce((a,b)=>a+b[1],0);
+function camAtT(c,o){o.p.set(0,0,0);o.l.set(0,0,0);for(const[x,w]of GW){frame_(sOfT(c+x),SHt);o.p.addScaledVector(SHt.p,w/GWS);o.l.addScaledVector(SHt.l,w/GWS);}
+  const g=hAt(o.p.x,o.p.z)+2.2;if(o.p.y<g)o.p.y=g;return o;}
 
 
 /* ---- draw one moment ---- */
@@ -247,13 +268,17 @@ function draw(c,dt){const s=sOfT(c),a=at(s,AQ[0]),md=mudAt(s);paint(md);
   BODY.position.y=amp*(.05*Math.sin(c*9)+.03*Math.sin(c*15+1));BODY.rotation.x=amp*.03*Math.sin(c*6);BODY.rotation.z=amp*.018*Math.sin(c*7.5+2);
   let ds_=lastS<0?0:s-lastS;if(ds_<-LEN/2)ds_+=LEN;if(ds_>LEN/2)ds_-=LEN;lastS=s;spin-=ds_/.56;WHEELS.forEach(w=>w.rotation.z=spin);TRK.updateMatrixWorld(true);
   /* camera: a pure function of where the truck is, so a lap ends exactly where it began */
-  const sh=CAMO?(SH.p.set(...CAMO[0]),SH.l.set(...CAMO[1]),SH):frame_(s,SH);if(PL&&!CAMO){sh.l.lerp(tp,.5);sh.p.sub(sh.l).multiplyScalar(1.65).add(sh.l);}   /* upright phones: pull back so the truck fits the strip above the text */
+  const sh=CAMO?(SH.p.set(...CAMO[0]),SH.l.set(...CAMO[1]),SH):camAtT(c,SH);if(PL&&!CAMO){const z=Math.max(ss(LEN-34,LEN-6,s),1-ss(18,sGate+8,s));sh.l.lerp(tp,.5);sh.p.sub(sh.l).multiplyScalar(1.65-.5*z).add(sh.l);sh.p.y+=5*z;}   /* in the refinery the pull-back is shorter and higher, clear of the plant */   /* upright phones: pull back so the truck fits the strip above the text */
   camP.copy(sh.p);camL.copy(sh.l);
   /* leaving the cover: push in on the truck while the road fades to the island */
-  const zf=ss(0,1,1-vis());if(zf>0||zl){camP.lerp(tp,zf*.6);CAM.fov=FOV0*(1-.32*zf);CAM.updateProjectionMatrix();zl=zf>0;}
+  const zf=ss(0,1,1-vis());if(zf>0)camP.lerp(tp,zf*.6);
+  /* climbing into the cloud on the way to the island (and dropping out of it on the way back) */
+  if(dive>0){const e=dive;camL.lerp(tp,Math.min(1,e*1.4));camP.lerp(tp,.22*e);camP.y+=38*e*e;}
+  {const fv=FOV0*(1-.32*zf)*(1-.16*dive);if(Math.abs(fv-CAM.fov)>1e-4){CAM.fov=fv;CAM.updateProjectionMatrix();}}
   CAM.position.copy(camP);CAM.lookAt(camL);SKY_.position.copy(camP);
   SUN.position.copy(tp).add(off.set(-40,70,30));SUN.target.position.copy(tp);
   /* moving bits */
+  queue(c);
   FLAME.scale.set(1+.08*Math.sin(c*9),1+.22*Math.sin(c*13)+.12*Math.sin(c*31),1);FLAME.rotation.z=.08*Math.sin(c*3);
   STEAM.forEach((m,i)=>{const f=(c*.09+i/STEAM.length)%1;m.position.set(182+f*20,38+f*18,50-f*6);m.scale.setScalar(2+f*7.5);m.material.opacity=.55*(1-f);});
   TRAF.forEach((m,i)=>{const b=at(sCoast+150-((i*47+c*11)%230),AQ[3]);m.position.copy(b.p).addScaledVector(b.l,-2).setY(b.p.y+.1);m.rotation.y=Math.atan2(-b.t.z,b.t.x)+Math.PI;});
@@ -266,7 +291,7 @@ function draw(c,dt){const s=sOfT(c),a=at(s,AQ[0]),md=mudAt(s);paint(md);
   RR.render(SCN,CAM);}
 
 /* ---- size, framing, loop ---- */
-let Wd=0,Hd=0,PL=false,FOV0=42,zl=false;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
+let Wd=0,Hd=0,PL=false,FOV0=42,dive=0;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
   const pl=PL=layW()<820;CAM.fov=FOV0=pl?58:42;if(pl)CAM.setViewOffset(w,h,0,h*.31,w,h);else CAM.setViewOffset(w,h,-w*.15,0,w,h);CAM.updateProjectionMatrix();}
 let ready=0,fin=0,raf_=0,lastT=0,lastO=-1,lastK='';
 const vis=()=>{const t=deck.scrollLeft/Math.max(1,deck.clientWidth);return cl(1-t*1.35,0,1);};
@@ -281,7 +306,7 @@ function step(now){raf_=0;const real=Math.min(.1,(now-lastT)/1000||.016);lastT=n
 const kick=()=>{if(!raf_)raf_=requestAnimationFrame(step);};
 deck.addEventListener('scroll',kick,{passive:true});setInterval(kick,400);document.addEventListener('visibilitychange',kick);
 addEventListener('resize',()=>{Wd=0;kick();});
-api.road={cam:(p,l)=>{CAMO=p?[p,l]:null;},play:(c)=>{const d=Math.max(0,Math.min(.25,c-clock));clock=c;draw(c,d);},info:()=>[RR.info.render.triangles,RR.info.render.calls,TOT,LEN],
+api.road={dive:v=>{dive=v;kick();},keys:()=>({sGate,sSw,sHA,sHB,sClimb,sB0,sB1,sMud0,sMud1,sTown0,sStop,sCoast,LEN,TOT,tStop:TS[kStop]}),probe:(c)=>{const s=sOfT(c),o=camAtT(c,{p:v3(),l:v3()}),a=at(s,AQ[4]);return[s,...o.p.toArray(),...o.l.toArray(),...a.p.toArray()];},cam:(p,l)=>{CAMO=p?[p,l]:null;},play:(c)=>{const d=Math.max(0,Math.min(.25,c-clock));clock=c;draw(c,d);},info:()=>[RR.info.render.triangles,RR.info.render.calls,TOT,LEN],
   at:(c)=>{clock=c;lastS=-1;draw(c,0);},restart:()=>{clock=0;lastS=-1;},dbg:()=>[TRK.position.toArray().map(Math.round),camP.toArray().map(Math.round),camL.toArray().map(Math.round),Math.round(sOfT(clock))]};
 if(window.__world)window.__world.road=api.road;
 fit();ready=1;kick();

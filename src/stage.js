@@ -264,7 +264,9 @@ const KT=[['what','Apa','BBM kurang','masuk hingga 154%','Antrean bertahan','sto
  ['how','Sejauh apa','SPBU siap','','13 hari','antre 4–8 jam',16]];
 /* each card flips on its own; the reveal button flips the rest in sequence. Flipping all four counts as the reveal */
 const ktOn=q=>!!(S.kt&&S.kt[q]);
-function ktFlip(q){const k=(S.kt||[0,0,0,0]).slice();k[q]=k[q]?0:1;S.kt=k;S.ktSeq=0;if(k.every(Boolean)&&!S.done){S.done=1;showAct();counts();}poke();wake();}
+function ktFlip(q){const k=(S.kt||[0,0,0,0]).slice();k[q]=k[q]?0:1;S.kt=k;S.ktSeq=null;S.done=k.every(Boolean)?1:0;showAct();counts();poke();wake();}
+/* Next (or the reveal button) opens only the cards still closed, one after another */
+function ktRest(){const k=(S.kt||[0,0,0,0]).slice(),o=[];k.forEach((v,q)=>{if(!v){o.push(q);k[q]=1;}});S.ktSeq=o;S.kt=k;poke();}
 const FLIP='<svg class="ktr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>';
 function ktRoom(){
   const el=el_('div','env e-kt');
@@ -274,8 +276,8 @@ function ktRoom(){
    </div></li>`).join('')}</ul>
   <p class="ktq"><b>Pasokan normal sejak 12 Okt.</b> Kenapa stok tetap kosong?</p>`;
   $$('.ktc',el).forEach(c=>{c.onclick=e=>{if(e.target.closest('.go2'))return;ktFlip(+c.dataset.q);};c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ktFlip(+c.dataset.q);}};});
-  return{el,sync(){const all=[0,1,2,3].every(ktOn);el.classList.toggle('seq',!!S.ktSeq);el.classList.toggle('all',all);
-    $$('.ktc',el).forEach((c,q)=>{const on=ktOn(q);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);$('.ktf',c).setAttribute('aria-hidden',on);const b=$('.ktb',c);b.setAttribute('aria-hidden',!on);$('.go2',b).tabIndex=on?0:-1;});}};}
+  return{el,sync(){const all=[0,1,2,3].every(ktOn),sq=Array.isArray(S.ktSeq)?S.ktSeq:[];el.style.setProperty('--qd',(Math.max(0,sq.length-1)*.3+.75).toFixed(2)+'s');el.classList.toggle('all',all);
+    $$('.ktc',el).forEach((c,q)=>{const on=ktOn(q),n=sq.indexOf(q);$('.ktin',c).style.setProperty('--d',(n>0?n*.3:0)+'s');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);$('.ktf',c).setAttribute('aria-hidden',on);const b=$('.ktb',c);b.setAttribute('aria-hidden',!on);$('.go2',b).tabIndex=on?0:-1;});}};}
 
 /* ---------- Room: one chart, four steps (scene 24). The stock line seems to point at 17 October; sales in and out show
    panic buying; the same stock in days turns yellow from 4 October; the decision timeline closes it. ---------- */

@@ -23,6 +23,7 @@ api.fly=intro=>{if(!lively()){G=null;fl=null;wake();return;}const g=camOf(S.i);i
   const d=G.f.distanceTo(g.f)*Math.exp(Math.min(G.s,g.s))/Math.max(Wd,400);fl={a:{f:G.f.clone(),s:G.s,x:G.x,y:G.y,p:G.p},z:G.a||0,t:0,d:intro?4.6:clip(1.25+d*.5+Math.abs(G.s-g.s)*.35,1.3,3),up:intro?0:Math.min(1,d*.55),b:intro?0:clip((g.f.x-G.f.x-(g.f.z-G.f.z))*.006,-.3,.3)};wake();};
 /* From the cover: start close on the main station, then pull back over the whole island, turning as it goes */
 api.reveal=()=>{if(!lively()){G=null;fl=null;wake();return;}const a=camOf(0);G={f:a.f.clone(),s:a.s,x:a.x,y:a.y,p:a.p,a:.85};fl={a:{f:a.f.clone(),s:a.s,x:a.x,y:a.y,p:a.p},z:.85,t:0,d:5.4,up:.3,b:0};wake();};
+api.flying=()=>!!fl;
 api.sun=()=>{if(MO!=='off'){sunP=0;sunA=tm?.22:.36;}};
 /* Slow graphics: give up sharpness before giving up motion */
 function pace(d){if(window.__Q===0||lq>2)return;rawT+=(d-rawT)*.08;slow=rawT>.048?slow+d:0;if(slow>1.6){slow=0;rawT=.03;lq++;R.setPixelRatio(Math.min(fpr(),[1,1,.8,.6][lq]));R.setSize(Wd,Hd,false);}}

@@ -169,8 +169,8 @@ html.fx #frame{position:fixed;width:1280px;height:720px;transform-origin:0 0;ove
 .locked #live{pointer-events:auto;background:var(--surface);box-shadow:0 4px 18px #04102433}
 /* backgrounds and the map fill the screen; scenes, data rooms and captions end above the pill */
 .locked #world,.locked .scrim,.locked #tags,.locked #stage,.locked #sheet{bottom:0}.locked .deck{bottom:46px}.locked #world{height:100%}
-.locked #zoom{display:none}.locked #card{bottom:14px}.locked #note{bottom:10px}
-@media(max-width:819px){.locked #card,.locked #note{bottom:52px}}
+.locked #zoom{display:none}.locked #card{bottom:14px}
+@media(max-width:819px){.locked #card{bottom:52px}}
 #live svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}#live.view:not(.on){cursor:pointer}
 .pind{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:color-mix(in srgb,#04102a 45%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.pind[hidden]{display:none}
 .pinc{width:min(360px,calc(100vw - 32px));display:grid;gap:12px;padding:22px 22px 18px;border-radius:20px;background:var(--surface);box-shadow:0 24px 60px #04102a55;color:var(--text);font-family:"Libre Franklin",sans-serif}
@@ -220,8 +220,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .acts button.done::before{background:var(--ink)}
 .acts button[aria-current]::before{background:#e31e24;height:6px}
 .acts span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#note{position:fixed;left:50%;translate:-50% 0;bottom:66px;width:min(860px,calc(100% - 20px));max-height:42%;overflow-y:auto;z-index:4;background:var(--surface);border-radius:14px;box-shadow:0 6px 28px #04102455;padding:16px 20px;font-size:17px;line-height:1.55;color:var(--ink)}
-#note small{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 @media(max-width:1080px){.nav .t span{display:none}.nav>button.t{padding:0}}
 @media(max-width:819px){
 body{font-size:16px}
@@ -233,7 +231,7 @@ body{font-size:16px}
 .when{font-size:18px}.fact b{font-size:46px}.flows{grid-template-columns:repeat(2,minmax(0,1fr))}.flows b{font-size:clamp(17px,5vw,24px)}
 .acts{gap:5px;padding:0 2px}.acts span{display:none}.acts i{gap:2px}.nav{gap:2px;padding:0 4px}#full{display:none}
 .tag{font-size:12px;padding:2px 7px}.tag.big{font-size:17px;padding:3px 9px}.tag.n{width:19px;height:19px;padding:0;font-size:12px}.tag.sm{font-size:11px;padding:1px 5px;border-radius:5px}
-#note{font-size:16px;padding:14px 16px;max-height:50%}
+
 }
 </style>
 <canvas id="world" aria-hidden="true"></canvas>
@@ -246,13 +244,16 @@ body{font-size:16px}
 <style>
 .logos{display:block;width:min(100%,400px);height:auto;background:#fff;border-radius:8px;padding:5px 4px}
 .lead{font-size:clamp(17px,1.35vw,21px);line-height:1.45}
+.stg{display:flex;gap:6px;margin:0}.stg i{width:38px;height:4px;border-radius:2px;background:var(--s0)}.stg i:nth-child(2){background:var(--s1)}.stg i:nth-child(3){background:var(--s2)}.stg i:nth-child(4){background:var(--s3)}
 </style>
 <section class="s h">
 <div class="cap">
 <img class="logos" alt="Kementerian Pertahanan, Tut Wuri Handayani, BUMN, Danantara Indonesia, Pertamina" width="1100" height="114" src="data:image/webp;base64,@@LOGO@@">
+<p class="when">Proposal protokol</p>
 <h1>Protokol Pengendalian <b>Krisis</b> SPBU</h1>
-<p class="lead">Tanda dini. Aksi bertenggat. Bali percontohan.</p>
-<dl class="meta"><div><dt>ALP 9</dt><dd>PT Pertamina Patra Niaga · Des 2026</dd></div><div><dt>Mentor · PO</dt><dd>Rahman Pramono Wibowo · Bapak Daniel</dd></div></dl>
+<p class="lead">Tanda bahaya dini dan tindakan berbatas waktu untuk SPBU. Bali sebagai wilayah percontohan.</p>
+<dl class="meta"><div><dt>BUMN</dt><dd>PT Pertamina Patra Niaga</dd></div><div><dt>Kelompok</dt><dd>ALP Kelompok 9 · Desember 2026</dd></div><div><dt>Mentor</dt><dd>Rahman Pramono Wibowo · Direktur Manajemen Risiko</dd></div><div><dt>Project owner</dt><dd>Bapak Daniel · VP Retail Business Support</dd></div></dl>
+<p class="stg" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
 <div class="row"><button class="btn" data-film>Putar cerita</button><button class="btn alt" data-step="1">Jelajahi</button></div>
 <p class="mot"><span id="moi"></span> <button id="mot"></button></p>
 </div><div class="view"></div>

@@ -52,7 +52,7 @@ function livePath(el){const p=[];while(el&&el!==document.body&&el!==document.doc
   p.unshift(`${el.tagName.toLowerCase()}:nth-child(${[...par.children].indexOf(el)+1})`);el=par;}return 'body>'+p.join('>');}
 function liveFind(p){try{return typeof p==='string'&&p.length<400?document.querySelector(p):null;}catch(e){return null;}}
 /* clicks the operator makes that other hooks already carry (scene moves, events, appendix, lab) or that stay personal */
-const LIVE_SKIP='#live,#live *,#pind,#pind *,#pinmenu,#pinmenu *,#ltoast,#theme,#theme *,#full,#full *,#mot,#film,#film *,#nb,#nb *,#note,#note *,#prev,#prev *,#nextb,#nextb *,#acts,#acts *,[data-act],#lb,#lb *,#sx,[data-sheet],#zoom,#zoom *,#lmode *,#lplay,#lsp *,#lvar *,#lapply,#lreset,.labp,.labp *,canvas';
+const LIVE_SKIP='#live,#live *,#pind,#pind *,#pinmenu,#pinmenu *,#ltoast,#theme,#theme *,#full,#full *,#mot,#film,#film *,#prev,#prev *,#nextb,#nextb *,#acts,#acts *,[data-act],#lb,#lb *,#sx,[data-sheet],#zoom,#zoom *,#lmode *,#lplay,#lsp *,#lvar *,#lapply,#lreset,.labp,.labp *,canvas';
 
 /* receiving: verify the signature, then follow the newest operator session in order */
 function liveRecv(topic,txt,retained){

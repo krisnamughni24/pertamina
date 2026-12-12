@@ -181,7 +181,7 @@ const cnts=new Map();
 function count(el){const s=el.dataset.v||(el.dataset.v=el.textContent);cancelAnimationFrame(cnts.get(el));if(calm.matches){el.textContent=s;return;}
   const p=s.split(/(\d[\d.]*(?:,\d+)?)/),t0=performance.now(),f=n=>{const q=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-q,3);el.textContent=q===1?s:p.map((x,i)=>{if(i%2===0)return x;const d=(x.split(',')[1]||'').length;return(parseFloat(x.replace(/\./g,'').replace(',','.'))*e).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});}).join('');if(q<1)cnts.set(el,requestAnimationFrame(f));};f(t0);}
 const counts=()=>{if(!waiting())$$('.fact b,.flows b',$$('.s')[S.i]).forEach(count);};
-function doAct(){if(!waiting())return;S.done=1;showAct();counts();DO[S.i]();wake();}
+function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});S.done=1;showAct();counts();DO[S.i]();wake();}
 const next=()=>waiting()?doAct():go(step(S.i,1));
 const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>S.day=10,5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;showStage();},14:()=>{S.day=4;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
@@ -209,7 +209,7 @@ let first0=1;
 let first=true;
 function mark(i){
   const ch=first||i!==S.i;first=false;S.i=i;
-  if(ch){halt();S.done=0;S.sel=null;api.home();api.card();ENTER[i]?.();showDay();show4();plan();}
+  if(ch){halt();S.done=0;S.sel=null;api.home();api.card();ENTER[i]?.();showDay();show4();plan();liveTell({k:'go',i});}
   showAct();
   $$('#acts button').forEach((b,k)=>{KEEP[k]===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.classList.toggle('done',KEEP[k]<i);});
   let k=0;const p=POS[i];$$('#acts div').forEach((d,a)=>{d.classList.toggle('cur',p>=k&&p<k+ACTS[a][1]);k+=ACTS[a][1];});
@@ -223,7 +223,7 @@ addEventListener('resize',()=>go(S.i,1));
 const fromHash=()=>{const m=/^#adegan-(\d+)$/.exec(location.hash);return m?KEEP[Math.max(0,Math.min(NV-1,m[1]-1))]:0;};
 addEventListener('hashchange',()=>{const i=fromHash();if(i!==S.i)go(i,1);});
 $('#prev').onclick=()=>{sheet(0);go(step(S.i,-1));};$('#nextb').onclick=()=>{sheet(0);next();};
-function sheet(n){S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
+function sheet(n){if(S.sheet!==n)liveTell({k:'sheet',n});S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
   if(n){$$('#sbody article').forEach((a,k)=>a.hidden=k!==n-1);$$('.tb button').forEach(b=>+b.dataset.sheet===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#sbody').scrollTop=0;{const t=$('.tb'),q=$('.tb [aria-current]');t.scrollLeft=q.offsetLeft-t.offsetLeft-40;}draw1();draw2();}wake();}
 const note=v=>{$('#note').hidden=!v;$('#nb').setAttribute('aria-pressed',v);};
 $('#nb').onclick=()=>note($('#note').hidden);$('#lb').onclick=()=>sheet(S.sheet?0:[1,3,2,2,11,2,11,2,3,3,11,5,4,4,4,4,5,5,6,10,10,7,1][S.i]);$('#sx').onclick=()=>sheet(0);
@@ -232,7 +232,7 @@ document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e
   else if(d.p){S.lv=d.p.split(',').map(Number);S.stage=detect(S.lv);S.safe=0;showStage();}
   else if(d.m){S.mode=+d.m;S.i===17&&!S.sheet?(S.h=0,runH()):show4();}
   else if(t.matches('.next24')){S.safe++;if(S.stage>1||S.safe>1)S.stage=Math.max(detect(S.lv),S.stage-1);showStage();}});
-addEventListener('keydown',e=>{
+addEventListener('keydown',e=>{if(root.classList.contains('locked')||e.target.closest?.('#pind'))return;
   if(e.target.matches('input[type=range],[role=slider]')&&e.key.startsWith('Arrow'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();sheet(0);next();}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);go(step(S.i,-1));}

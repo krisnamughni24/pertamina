@@ -509,6 +509,23 @@ a{color:inherit}
 .lp-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.lp-flow p{margin:0;display:grid;padding:5px 7px;border-radius:9px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:11px;color:var(--mute);line-height:1.25}.lp-flow b{font-size:11.5px;color:var(--ink)}.lp-flow p.on{background:color-mix(in srgb,var(--s0) 18%,transparent)}.lp-flow p.on span{color:var(--s0)}
 @media(max-width:819px){.labp{grid-column:1;grid-row:1;margin:0 8px 6px;padding:8px 10px;gap:6px;border-radius:14px}.lp-body{grid-template-columns:minmax(0,1fr)}.lp-side,.lp-met,.lp-pill span,.lp-ck span{display:none}
  .lp-top{gap:4px;flex-wrap:nowrap;overflow:hidden}.lp-top>p{padding:2px 7px;border-radius:9px}.lp-pill b{font-size:12.5px}.lp-ck,.lp-fl{display:none!important}.lp-t b{font-size:13px}.labp small{font-size:8.5px;letter-spacing:.08em}.lp-ch svg{height:34px}.lp-x{height:13px;font-size:9.5px}}
+#live{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:99px;border:0;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:600 12.5px "Libre Franklin",sans-serif;white-space:nowrap;cursor:default}
+#live[hidden]{display:none}#live i{width:9px;height:9px;border-radius:50%;background:var(--mute)}#live.on i{background:var(--red);box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 60%,transparent);animation:lvp 1.6s infinite}
+#live.view.on i{background:var(--s0);box-shadow:none;animation:none}#live span{font-weight:400;color:var(--mute)}#live.op{cursor:pointer}
+@keyframes lvp{70%{box-shadow:0 0 0 7px transparent}}@media(prefers-reduced-motion:reduce){#live.on i{animation:none}}
+.locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
+.locked #prev,.locked #nextb,.locked #acts,.locked #film,.locked #nb,.locked #lb{pointer-events:none!important;opacity:.35}
+#live svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}#live.view:not(.on){cursor:pointer}
+.pind{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:color-mix(in srgb,#04102a 45%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.pind[hidden]{display:none}
+.pinc{width:min(360px,calc(100vw - 32px));display:grid;gap:12px;padding:22px 22px 18px;border-radius:20px;background:var(--surface);box-shadow:0 24px 60px #04102a55;color:var(--text);font-family:"Libre Franklin",sans-serif}
+.pinc h3{margin:0;font:500 24px/1.15 Jost,sans-serif;color:var(--ink)}.pinc p{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
+.pinc label{display:grid;gap:4px}.pinc label[hidden]{display:none}.pinc label span{font:700 10.5px "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pinc input{font:500 26px/1 Jost,sans-serif;letter-spacing:.4em;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);text-align:center}
+.pinc input:focus{outline:2px solid var(--red);outline-offset:1px}.pinm{color:var(--red)!important;min-height:1em;font-weight:600}
+.pinmenu{position:fixed;z-index:80;right:16px;bottom:64px;display:grid;padding:6px;border-radius:14px;background:var(--surface);box-shadow:0 16px 40px #04102a40}.pinmenu[hidden]{display:none}
+.pinmenu button{all:unset;cursor:pointer;padding:9px 14px;border-radius:9px;font:600 13.5px "Libre Franklin",sans-serif;color:var(--ink)}.pinmenu button:hover,.pinmenu button:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.ltoast{position:fixed;z-index:95;left:50%;bottom:72px;transform:translateX(-50%);max-width:min(440px,calc(100vw - 32px));padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--surface);font:500 13.5px/1.4 "Libre Franklin",sans-serif;box-shadow:0 12px 30px #04102a40}.ltoast[hidden]{display:none}
+@media(max-width:819px){#live span{display:none}#live{padding:0 9px}#live.view:not(.on) b{display:none}}
 .concl{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:c}
 .concl li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:11px;font-size:14.5px;line-height:1.4;color:var(--text)}
 .concl li::before{counter-increment:c;content:counter(c);grid-row:1/3;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:600 14px/1 Jost,sans-serif}
@@ -1209,7 +1226,7 @@ const cnts=new Map();
 function count(el){const s=el.dataset.v||(el.dataset.v=el.textContent);cancelAnimationFrame(cnts.get(el));if(calm.matches){el.textContent=s;return;}
   const p=s.split(/(\d[\d.]*(?:,\d+)?)/),t0=performance.now(),f=n=>{const q=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-q,3);el.textContent=q===1?s:p.map((x,i)=>{if(i%2===0)return x;const d=(x.split(',')[1]||'').length;return(parseFloat(x.replace(/\./g,'').replace(',','.'))*e).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});}).join('');if(q<1)cnts.set(el,requestAnimationFrame(f));};f(t0);}
 const counts=()=>{if(!waiting())$$('.fact b,.flows b',$$('.s')[S.i]).forEach(count);};
-function doAct(){if(!waiting())return;S.done=1;showAct();counts();DO[S.i]();wake();}
+function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});S.done=1;showAct();counts();DO[S.i]();wake();}
 const next=()=>waiting()?doAct():go(step(S.i,1));
 const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>S.day=10,5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;showStage();},14:()=>{S.day=4;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
@@ -1237,7 +1254,7 @@ let first0=1;
 let first=true;
 function mark(i){
   const ch=first||i!==S.i;first=false;S.i=i;
-  if(ch){halt();S.done=0;S.sel=null;api.home();api.card();ENTER[i]?.();showDay();show4();plan();}
+  if(ch){halt();S.done=0;S.sel=null;api.home();api.card();ENTER[i]?.();showDay();show4();plan();liveTell({k:'go',i});}
   showAct();
   $$('#acts button').forEach((b,k)=>{KEEP[k]===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.classList.toggle('done',KEEP[k]<i);});
   let k=0;const p=POS[i];$$('#acts div').forEach((d,a)=>{d.classList.toggle('cur',p>=k&&p<k+ACTS[a][1]);k+=ACTS[a][1];});
@@ -1251,7 +1268,7 @@ addEventListener('resize',()=>go(S.i,1));
 const fromHash=()=>{const m=/^#adegan-(\d+)$/.exec(location.hash);return m?KEEP[Math.max(0,Math.min(NV-1,m[1]-1))]:0;};
 addEventListener('hashchange',()=>{const i=fromHash();if(i!==S.i)go(i,1);});
 $('#prev').onclick=()=>{sheet(0);go(step(S.i,-1));};$('#nextb').onclick=()=>{sheet(0);next();};
-function sheet(n){S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
+function sheet(n){if(S.sheet!==n)liveTell({k:'sheet',n});S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
   if(n){$$('#sbody article').forEach((a,k)=>a.hidden=k!==n-1);$$('.tb button').forEach(b=>+b.dataset.sheet===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#sbody').scrollTop=0;{const t=$('.tb'),q=$('.tb [aria-current]');t.scrollLeft=q.offsetLeft-t.offsetLeft-40;}draw1();draw2();}wake();}
 const note=v=>{$('#note').hidden=!v;$('#nb').setAttribute('aria-pressed',v);};
 $('#nb').onclick=()=>note($('#note').hidden);$('#lb').onclick=()=>sheet(S.sheet?0:[1,3,2,2,11,2,11,2,3,3,11,5,4,4,4,4,5,5,6,10,10,7,1][S.i]);$('#sx').onclick=()=>sheet(0);
@@ -1260,7 +1277,7 @@ document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e
   else if(d.p){S.lv=d.p.split(',').map(Number);S.stage=detect(S.lv);S.safe=0;showStage();}
   else if(d.m){S.mode=+d.m;S.i===17&&!S.sheet?(S.h=0,runH()):show4();}
   else if(t.matches('.next24')){S.safe++;if(S.stage>1||S.safe>1)S.stage=Math.max(detect(S.lv),S.stage-1);showStage();}});
-addEventListener('keydown',e=>{
+addEventListener('keydown',e=>{if(root.classList.contains('locked')||e.target.closest?.('#pind'))return;
   if(e.target.matches('input[type=range],[role=slider]')&&e.key.startsWith('Arrow'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();sheet(0);next();}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);go(step(S.i,-1));}
@@ -1614,7 +1631,7 @@ function labPanel(){const el=$('.labp');if(!el||el.dataset.on)return;el.dataset.
     $('.lp-met',el).innerHTML=cell('Jam antre',jt(a.q),jt(b.q))+cell('Tunggu terlama',wt(a.w),wt(b.w))+cell('Stok habis',a.e+' jam',b.e+' jam')+cell('Nilai waktu hilang',rp(a.q),rp(b.q));
     if(S.i===21){S.day=d;wake();}}
   LS.sync=sync;sync();}
-function labUI(){press('#lmode button',b=>+b.dataset.lm===LS.mode);const p=$('#lplay');if(p){p.textContent=LS.play?'Jeda':LS.t>=LAB.HH-1?'Ulang ▶':'Jalan ▶';}press('#lsp button',b=>+b.dataset.s===LS.sp);
+let lbSent='';function labUI(){if(LIVE&&LIVE.role==='op'){const k=JSON.stringify([LS.mode,LS.play?1:0,LS.sp,LS.play?-1:LS.t,LV]);if(k!==lbSent){lbSent=k;liveTell({k:'lab',LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}});}}press('#lmode button',b=>+b.dataset.lm===LS.mode);const p=$('#lplay');if(p){p.textContent=LS.play?'Jeda':LS.t>=LAB.HH-1?'Ulang ▶':'Jalan ▶';}press('#lsp button',b=>+b.dataset.s===LS.sp);
   $$('#lvar .var').forEach(v=>{const k=v.dataset.k,d=LBV.find(x=>x[0]===k);$('output',v).textContent=d[5](+$('input',v).value);v.classList.toggle('ch',+$('input',v).value!==LVD[k]);});
   const ap=$('#lapply');if(ap)ap.classList.toggle('dirty',!!LS.dirty);}
 let lbT=0,lbLast=0;function labTick(now){lbT=0;if(!LS.play||S.i!==21){LS.play=0;labUI();return;}const dt=Math.min(.1,(now-(lbLast||now))/1000);lbLast=now;
@@ -2112,6 +2129,110 @@ showStage();showSim();showBr();showProt();showOpt();showClock();showMon();show5(
 go(fromHash(),1);
 const no3d=()=>{$('#no3d').hidden=false;$('#zoom').hidden=true;};
 if(!window.THREE)no3d();else{const boot=()=>{try{world();wake();}catch(e){no3d();}};Promise.race([document.fonts?.load('600 96px Jost')??0,new Promise(r=>setTimeout(r,1500))]).then(boot,boot);}
+/* ---------- Live mode. The signed-in editor (normally the owner) is the operator; everyone else follows.
+   Operator actions travel as room events, in order; a db snapshot lets late joiners start in the right place.
+   Without the platform (a plain copy of the file), the page stays fully interactive. ---------- */
+var LIVE=null;
+function liveTell(m){if(!LIVE||LIVE.role!=='op'||!LIVE.on||LIVE.mute)return;m.seq=++LIVE.seq;try{LIVE.room&&LIVE.room.emit('ev',m);}catch(e){}liveSave();}
+function liveSave(){if(!LIVE||!LIVE.db)return;clearTimeout(LIVE.st);LIVE.st=setTimeout(()=>{try{LIVE.db.doc('live/state').set(liveSnap());}catch(e){}},1200);}
+function liveSnap(){const s={};for(const k in S)if(k!=='sim'&&k!=='sel')s[k]=S[k];return{seq:LIVE.seq,i:S.i,S:JSON.parse(JSON.stringify(s)),LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV},at:Date.now()};}
+/* a stable address for an element: from the nearest id, or from the data room it lives in */
+function livePath(el){const p=[];while(el&&el!==document.body&&el!==document.documentElement){if(el.id){p.unshift('#'+CSS.escape(el.id));return p.join('>');}
+  const par=el.parentElement;if(!par)break;if(par.id==='stage'){const c=[...el.classList].find(x=>x.startsWith('e-'));if(c){p.unshift('#stage>.'+c);return p.join('>');}}
+  p.unshift(`${el.tagName.toLowerCase()}:nth-child(${[...par.children].indexOf(el)+1})`);el=par;}return 'body>'+p.join('>');}
+function liveFind(p){try{return typeof p==='string'&&p.length<400?document.querySelector(p):null;}catch(e){return null;}}
+/* clicks the operator makes that other hooks already carry (scene moves, events, appendix, lab) or that stay personal */
+const LIVE_SKIP='#live,#live *,#pind,#pind *,#pinmenu,#pinmenu *,#ltoast,#theme,#theme *,#full,#full *,#mot,#film,#film *,#nb,#nb *,#note,#note *,#prev,#prev *,#nextb,#nextb *,#acts,#acts *,[data-act],#lb,#lb *,#sx,[data-sheet],#zoom,#zoom *,#lmode *,#lplay,#lsp *,#lvar *,#lapply,#lreset,.labp,.labp *,canvas';
+function liveRole(r){LIVE.role=r;root.classList.toggle('operator',r==='op');liveLock();liveBadge();}
+/* followers are locked only while an operator is on air; with nobody on air the page can be explored */
+function liveOnAir(){return LIVE.role==='view'&&LIVE.last>0&&!LIVE.away&&Date.now()-LIVE.heard<45000;}
+function liveLock(){root.classList.toggle('locked',!!LIVE&&liveOnAir());}
+function liveBadge(){const b=$('#live');if(!b)return;b.hidden=false;const n=LIVE.peers;
+  if(LIVE.role==='op'){b.className='lv op'+(LIVE.on?' on':'');b.innerHTML=`<i></i><b>${LIVE.on?'Siaran':'Siaran dijeda'}</b><span>${n?n+' penonton':'belum ada penonton'}</span>`;b.title='Anda operator. Ketuk untuk menjeda atau keluar.';}
+  else{const on=liveOnAir();b.className='lv view'+(on?' on':'');b.innerHTML=on?'<i></i><b>Mengikuti operator</b>':'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Masuk operator</b>';b.title=on?'Tampilan ini mengikuti operator.':'Masukkan PIN untuk menjadi operator.';}}
+function liveRefresh(){[showDay,show4,showStage,showSim,showBr,showProt,showOpt,showClock,showMon,show5,show6,showAct,labUI].forEach(f=>{try{f();}catch(e){}});try{LS.sync&&LS.sync();}catch(e){}poke();wake();}
+function liveLab(m){const v=m.LV||{},ch=Object.keys(LVD).some(k=>typeof v[k]==='number'&&v[k]!==LV[k]);
+  Object.keys(LVD).forEach(k=>{if(typeof v[k]==='number')LV[k]=v[k];});if(ch){labCalc();$$('#lvar .var').forEach(e=>{const i=$('input',e);if(i)i.value=LV[e.dataset.k];});}
+  const L=m.LS||{};if([0,1,2].includes(L.mode))LS.mode=L.mode;if([1,3].includes(L.sp))LS.sp=L.sp;if(typeof L.t==='number')LS.t=Math.max(0,Math.min(LAB.HH-1,L.t|0));
+  LS.play=0;labUI();LS.sync&&LS.sync();if(L.play)labPlay(1);}
+function liveApply(s){if(!s||typeof s!=='object'||typeof s.i!=='number')return;LIVE.mute=1;
+  try{if(s.i!==S.i)go(s.i,1);const v=s.S||{};for(const k in v)if(k in S&&k!=='i'&&k!=='sim'&&k!=='sel')S[k]=v[k];if(S.L)S.sim=sim(S.L);sheet(S.sheet||0);liveLab(s);liveRefresh();}catch(e){}
+  LIVE.last=Math.max(LIVE.last,s.seq||0);LIVE.mute=0;liveBadge();}
+function liveDo(m){if(!m||typeof m!=='object')return;LIVE.mute=1;try{
+  if(m.k==='go'&&typeof m.i==='number'){if(m.i!==S.i)go(m.i);}
+  else if(m.k==='act'){if(m.i===S.i&&waiting())doAct();}
+  else if(m.k==='sheet'&&typeof m.n==='number')sheet(m.n);
+  else if(m.k==='lab')liveLab(m);
+  else if(m.k==='snap')liveApply(m.s);
+  else if(m.k==='away'){LIVE.away=m.v?1:0;}
+  else if(m.k==='click'||m.k==='in'){let n=0;const run=()=>{const el=liveFind(m.p);if(!el){if(++n<8)setTimeout(run,150);return;}LIVE.mute=1;try{
+      if(m.k==='in'){if('checked' in m)el.checked=!!m.checked;if(typeof m.v==='string')el.value=m.v;el.dispatchEvent(new Event(m.t==='change'?'change':'input',{bubbles:true}));}
+      else{const r=el.getBoundingClientRect(),x=r.left+r.width*(+m.fx||.5),y=r.top+r.height*(+m.fy||.5);el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:x,clientY:y}));}}catch(e){}LIVE.mute=0;};run();}
+  }catch(e){}LIVE.mute=0;liveBadge();}
+const pinHash=async(pin,salt)=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');};
+/* the operator PIN, as a salted PBKDF2 hash (the PIN itself is not in this file); a PIN saved on the page's own store takes precedence */
+const PIN0={salt:'1432727c11e3cd9030538bf9',hash:'fd0c0dadfbff3d35cfad1517c89ff4e0cecd37dfc7c90c4ed389c67dc781e4a8'};
+let pinTries=0,pinWait=0;
+function pinDialog(){const d=$('#pind');if(!d)return;const st=$('#pins'),f=$('#pinf'),p1=$('#pin1'),p2=$('#pin2'),msg=$('#pinm');
+  const setup=LIVE.pinMode==='setup';$('#pint').textContent=setup?'Buat PIN operator':'Masuk sebagai operator';
+  st.textContent=setup?'Belum ada PIN. Buat 4–6 angka; PIN ini disimpan teracak, bukan sebagai angka.':'Masukkan PIN operator. Penonton lain akan mengikuti tampilan Anda.';
+  $('#pin2w').hidden=!setup;p1.value=p2.value='';msg.textContent='';d.hidden=false;setTimeout(()=>p1.focus(),30);}
+async function pinOpen(){if(LIVE.role==='op'){pinMenu();return;}
+  if(!LIVE.canOp){liveToast(LIVE.user?'Akun ini hanya bisa menonton. Operator harus pemilik atau editor halaman ini.':'Masuk ke akun Claude terlebih dahulu untuk menjadi operator.');return;}
+  let doc=null;try{const g=await LIVE.db.doc('ops/pin').get();doc=g&&g.exists?g.data():null;}catch(e){}doc=doc||PIN0;
+  if(!doc&&!LIVE.canEdit){liveToast('PIN operator belum dibuat oleh pemilik halaman.');return;}
+  LIVE.pin=doc;LIVE.pinMode=doc?'enter':'setup';pinDialog();}
+async function pinSubmit(e){e.preventDefault();const p1=$('#pin1').value.trim(),p2=$('#pin2').value.trim(),msg=$('#pinm');
+  if(!/^\d{4,6}$/.test(p1)){msg.textContent='PIN berupa 4–6 angka.';return;}
+  if(LIVE.pinMode==='setup'){if(p1!==p2){msg.textContent='Kedua PIN tidak sama.';return;}
+    const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    try{await LIVE.db.doc('ops/pin').set({salt,hash:await pinHash(p1,salt),at:Date.now()});}catch(err){msg.textContent='PIN gagal disimpan. Coba lagi.';return;}
+    liveToast('PIN operator dibuat.');}
+  else{if(Date.now()<pinWait){msg.textContent='Terlalu banyak percobaan. Tunggu sebentar.';return;}
+    const ok=LIVE.pin&&await pinHash(p1,String(LIVE.pin.salt||''))===LIVE.pin.hash;
+    if(!ok){pinTries++;if(pinTries>=5){pinWait=Date.now()+30000;pinTries=0;}msg.textContent='PIN salah.';return;}}
+  $('#pind').hidden=true;try{sessionStorage.setItem('protokol-op','1');}catch(e){}liveBecomeOp();}
+function pinMenu(){const m=$('#pinmenu');m.hidden=!m.hidden;$('#pmon').textContent=LIVE.on?'Jeda siaran':'Lanjutkan siaran';}
+function liveToast(t){const e=$('#ltoast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,4200);}
+function liveBecomeOp(){const room=LIVE.room;liveRole('op');LIVE.on=1;try{room.presence({role:'op'});}catch(e){}
+  if(!LIVE.capOn){LIVE.capOn=1;
+    document.addEventListener('click',e=>{if(LIVE.role!=='op'||!LIVE.on||LIVE.mute)return;const t=e.target;if(!(t instanceof Element)||t.closest(LIVE_SKIP))return;
+      const lb=t.closest('label');if(lb&&lb.control&&t!==lb.control)return;
+      const r=t.getBoundingClientRect();liveTell({k:'click',p:livePath(t),fx:r.width?+((e.clientX-r.left)/r.width).toFixed(4):.5,fy:r.height?+((e.clientY-r.top)/r.height).toFixed(4):.5});},true);
+    ['input','change'].forEach(tp=>document.addEventListener(tp,e=>{if(LIVE.role!=='op'||!LIVE.on||LIVE.mute)return;const t=e.target;if(!(t instanceof Element)||t.closest(LIVE_SKIP)||t.type==='checkbox'||t.type==='radio')return;
+      liveTell({k:'in',t:tp,p:livePath(t),v:String(t.value)});},true));
+    setInterval(()=>{if(LIVE.role==='op'&&LIVE.on)liveTell({k:'snap',s:liveSnap()});},15000);}
+  LIVE.seq=Math.max(LIVE.seq,LIVE.last);liveTell({k:'snap',s:liveSnap()});}
+function liveLeave(){try{LIVE.room&&LIVE.room.emit('ev',{seq:++LIVE.seq,k:'away',v:1});}catch(e){}try{sessionStorage.removeItem('protokol-op');LIVE.room&&LIVE.room.presence({role:'view'});}catch(e){}
+  LIVE.last=LIVE.seq;LIVE.away=1;liveRole('view');$('#pinmenu').hidden=true;}
+async function liveStart(){
+  if(!window.claude||typeof window.claude.use!=='function')return;
+  LIVE={role:'view',on:1,seq:0,last:0,heard:0,peers:0,room:null,db:null,mute:0,away:0,canOp:false,canEdit:false,user:null};
+  const bd=document.createElement('button');bd.id='live';bd.hidden=true;bd.type='button';const f=$('#film');f&&f.parentNode.insertBefore(bd,f);bd.onclick=pinOpen;
+  const ui=document.createElement('div');ui.innerHTML=`<div id="pind" class="pind" role="dialog" aria-modal="true" aria-labelledby="pint" hidden><form id="pinf" class="pinc" autocomplete="off"><h3 id="pint"></h3><p id="pins"></p>
+   <label><span>PIN</span><input id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label><label id="pin2w"><span>Ulangi PIN</span><input id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
+   <p id="pinm" class="pinm" role="alert"></p><div class="row"><button class="btn" type="submit">Masuk</button><button class="btn alt" type="button" id="pinx">Batal</button></div></form></div>
+   <div id="pinmenu" class="pinmenu" hidden><button type="button" id="pmon"></button><button type="button" id="pmout">Keluar dari operator</button></div><div id="ltoast" class="ltoast" role="status" hidden></div>`;
+  [...ui.children].forEach(c=>document.body.appendChild(c));
+  $('#pinf').onsubmit=pinSubmit;$('#pinx').onclick=()=>$('#pind').hidden=true;$('#pind').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();$('#pind').hidden=true;}});
+  $('#pmon').onclick=()=>{LIVE.on=!LIVE.on;try{LIVE.room&&LIVE.room.emit('ev',{seq:++LIVE.seq,k:'away',v:LIVE.on?0:1});}catch(e){}if(LIVE.on)liveTell({k:'snap',s:liveSnap()});$('#pinmenu').hidden=true;liveBadge();};
+  $('#pmout').onclick=liveLeave;
+  let user=null,room=null,db=null;try{[user,room,db]=await Promise.all(['user','room','db'].map(n=>window.claude.use(n).catch(()=>null)));}catch(e){}
+  LIVE.room=room;LIVE.db=db;LIVE.user=user;
+  try{LIVE.canEdit=!!(user&&await user.canEdit());LIVE.canOp=!!(room&&db&&LIVE.canEdit);}catch(e){}
+  if(!room&&!db){bd.remove();return;}
+  liveRole('view');try{room&&room.presence({role:'view'});room&&room.onPeers(ps=>{LIVE.peers=(Array.isArray(ps)?ps:Object.values(ps||{})).filter(p=>!p.you&&!((p.state||p.presence||{}).role==='op')).length;liveBadge();});}catch(e){}
+  try{room&&room.on('ev',m=>{if(LIVE.role==='op'||!m||typeof m!=='object'||typeof m.seq!=='number')return;if(m.seq<=LIVE.last&&m.k!=='snap')return;LIVE.last=Math.max(LIVE.last,m.seq);LIVE.heard=Date.now();if(m.k!=='away')LIVE.away=0;liveDo(m);liveLock();liveBadge();});}catch(e){}
+  setInterval(()=>{if(LIVE.role==='view'){liveLock();liveBadge();}},5000);
+  /* late joiners: the operator's last snapshot, if it is recent */
+  if(db){try{const d=db.doc('live/state'),g=await d.get();const s=g&&g.exists?g.data():null;if(s&&Date.now()-(+s.at||0)<45000){LIVE.heard=+s.at;liveApply(s);}
+    d.onSnapshot(sn=>{if(LIVE.role==='op'||!sn||!sn.exists)return;const s=sn.data();if(s&&s.seq>LIVE.last+2&&Date.now()-(+s.at||0)<45000){LIVE.heard=Date.now();liveApply(s);}});}catch(e){}}
+  /* a reload keeps an operator who already entered the PIN in this tab */
+  try{if(LIVE.canOp&&sessionStorage.getItem('protokol-op')==='1')liveBecomeOp();}catch(e){}
+  liveLock();liveBadge();}
+setTimeout(liveStart,0);
+
 }
 </script>
 </body>

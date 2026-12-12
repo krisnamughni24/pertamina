@@ -76,7 +76,7 @@ function labPanel(){const el=$('.labp');if(!el||el.dataset.on)return;el.dataset.
     $('.lp-met',el).innerHTML=cell('Jam antre',jt(a.q),jt(b.q))+cell('Tunggu terlama',wt(a.w),wt(b.w))+cell('Stok habis',a.e+' jam',b.e+' jam')+cell('Nilai waktu hilang',rp(a.q),rp(b.q));
     if(S.i===21){S.day=d;wake();}}
   LS.sync=sync;sync();}
-function labUI(){press('#lmode button',b=>+b.dataset.lm===LS.mode);const p=$('#lplay');if(p){p.textContent=LS.play?'Jeda':LS.t>=LAB.HH-1?'Ulang ▶':'Jalan ▶';}press('#lsp button',b=>+b.dataset.s===LS.sp);
+let lbSent='';function labUI(){if(LIVE&&LIVE.role==='op'){const k=JSON.stringify([LS.mode,LS.play?1:0,LS.sp,LS.play?-1:LS.t,LV]);if(k!==lbSent){lbSent=k;liveTell({k:'lab',LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}});}}press('#lmode button',b=>+b.dataset.lm===LS.mode);const p=$('#lplay');if(p){p.textContent=LS.play?'Jeda':LS.t>=LAB.HH-1?'Ulang ▶':'Jalan ▶';}press('#lsp button',b=>+b.dataset.s===LS.sp);
   $$('#lvar .var').forEach(v=>{const k=v.dataset.k,d=LBV.find(x=>x[0]===k);$('output',v).textContent=d[5](+$('input',v).value);v.classList.toggle('ch',+$('input',v).value!==LVD[k]);});
   const ap=$('#lapply');if(ap)ap.classList.toggle('dirty',!!LS.dirty);}
 let lbT=0,lbLast=0;function labTick(now){lbT=0;if(!LS.play||S.i!==21){LS.play=0;labUI();return;}const dt=Math.min(.1,(now-(lbLast||now))/1000);lbLast=now;

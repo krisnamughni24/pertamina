@@ -159,7 +159,7 @@ const ro=new ResizeObserver(()=>{draw1();draw2();});ro.observe($('#c1'));ro.obse
 let tm=0;const halt=()=>{clearInterval(tm);tm=0;};
 const play=(ms,f)=>{halt();tm=setInterval(()=>{if(!f())halt();},ms);};
 const run=(from,to,ms)=>{S.day=calm.matches?to:from;showDay();if(!calm.matches&&from<to)play(ms,()=>{S.day++;showDay();return S.day<to;});};
-const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>run(11,11),5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>run(13,16,1300),9:()=>{},10:()=>run(17,20,1500),23:()=>{},24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
+const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>run(11,11),5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>run(13,16,1300),9:()=>{},10:()=>run(17,20,1500),23:()=>{S.kt=[1,1,1,1];S.ktSeq=1;poke();},24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
 const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<3:!S.done);
 function showAct(){$$('.s').forEach((e,k)=>e.classList.toggle('wait',k===S.i&&waiting()));$('#nextb').classList.toggle('run',waiting());$('#nextb').setAttribute('aria-label',waiting()?ACT[S.i]:'Adegan berikutnya');}
 /* Numbers run up to their value when they appear */
@@ -182,7 +182,7 @@ const next=()=>waiting()?doAct():go(step(S.i,1));
 const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>S.day=10,5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;showStage();},14:()=>{S.day=4;S.ks=1;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
  18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;},21:()=>{LS.play=0;LS.sync&&LS.sync();},22:()=>S.day=11,
- 23:()=>S.day=11,24:()=>{S.day=16;S.gs=0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;},26:()=>{S.day=4;S.ce=-1;S.cy=-1;},27:()=>{S.day=16;S.rk=0;S.uv=0;}};
+ 23:()=>{S.day=11;S.kt=[0,0,0,0];S.ktSeq=0;},24:()=>{S.day=16;S.gs=0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;},26:()=>{S.day=4;S.ce=-1;S.cy=-1;},27:()=>{S.day=16;S.rk=0;S.uv=0;}};
 /* Six steps (scene 26): the Bali example, one event of the deck's timeline per turn of the loop */
 function runCycle(from){S.ce=from;S.cy=-1;wake();if(calm.matches){S.ce=5;wake();return;}play(2900,()=>{S.ce++;wake();return S.ce<5;});}
 function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(1900,()=>{S.step++;showClock();return S.step<n;});}

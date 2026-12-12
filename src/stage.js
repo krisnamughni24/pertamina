@@ -262,14 +262,20 @@ const KT=[['what','Apa','BBM kurang','masuk hingga 154%','Antrean bertahan','sto
  ['where','Di mana','Lonjakan terjadwal','Lebaran, Nataru','Gangguan mendadak','belum ada pedoman',4],
  ['when','Kapan','Setelah 17 Okt','','13–17 Okt','puncak 14–15 Okt',8],
  ['how','Sejauh apa','SPBU siap','','13 hari','antre 4–8 jam',16]];
+/* each card flips on its own; the reveal button flips the rest in sequence. Flipping all four counts as the reveal */
+const ktOn=q=>!!(S.kt&&S.kt[q]);
+function ktFlip(q){const k=(S.kt||[0,0,0,0]).slice();k[q]=k[q]?0:1;S.kt=k;S.ktSeq=0;if(k.every(Boolean)&&!S.done){S.done=1;showAct();counts();}poke();wake();}
+const FLIP='<svg class="ktr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>';
 function ktRoom(){
   const el=el_('div','env e-kt');
-  el.innerHTML=`<ul class="ktg" aria-label="Kepner-Tregoe: bukan ini, tapi ini">${KT.map((r,q)=>`<li class="ktc" style="--q:${q}"><div class="ktin">
-    <div class="ktf"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span><small>Bukan</small><strong>${esc(r[2])}</strong>${r[3]?`<em>${esc(r[3])}</em>`:''}</div>
-    <div class="ktb"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span><small>Tapi <s>${esc(r[2])}</s></small><strong>${esc(r[4])}</strong><em>${esc(r[5])}</em><button class="go2" data-step="${r[6]}" aria-label="Lihat buktinya: ${esc(r[4])}">›</button></div>
+  el.innerHTML=`<ul class="ktg" aria-label="Kepner-Tregoe: bukan ini, tapi ini">${KT.map((r,q)=>`<li class="ktc" style="--q:${q}" data-q="${q}" role="button" tabindex="0" aria-pressed="false" aria-label="${r[1]}: balik kartu"><div class="ktin">
+    <div class="ktf"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Bukan</small><strong>${esc(r[2])}</strong>${r[3]?`<em>${esc(r[3])}</em>`:''}</div>
+    <div class="ktb"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Tapi <s>${esc(r[2])}</s></small><strong>${esc(r[4])}</strong><em>${esc(r[5])}</em><button class="go2" data-step="${r[6]}" aria-label="Lihat buktinya: ${esc(r[4])}">›</button></div>
    </div></li>`).join('')}</ul>
   <p class="ktq"><b>Pasokan normal sejak 12 Okt.</b> Kenapa stok tetap kosong?</p>`;
-  return{el,sync(){const on=!!S.done;el.classList.toggle('go',on);$$('.ktf',el).forEach(f=>f.setAttribute('aria-hidden',on));$$('.ktb',el).forEach(b=>{b.setAttribute('aria-hidden',!on);b.inert=!on;});}};}
+  $$('.ktc',el).forEach(c=>{c.onclick=e=>{if(e.target.closest('.go2'))return;ktFlip(+c.dataset.q);};c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ktFlip(+c.dataset.q);}};});
+  return{el,sync(){const all=[0,1,2,3].every(ktOn);el.classList.toggle('seq',!!S.ktSeq);el.classList.toggle('all',all);
+    $$('.ktc',el).forEach((c,q)=>{const on=ktOn(q);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);$('.ktf',c).setAttribute('aria-hidden',on);const b=$('.ktb',c);b.setAttribute('aria-hidden',!on);$('.go2',b).tabIndex=on?0:-1;});}};}
 
 /* ---------- Room: one chart, four steps (scene 24). The stock line seems to point at 17 October; sales in and out show
    panic buying; the same stock in days turns yellow from 4 October; the decision timeline closes it. ---------- */

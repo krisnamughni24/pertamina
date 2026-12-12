@@ -457,12 +457,16 @@ a{color:inherit}
 /* ---------- Kepner-Tregoe (scene 23): four flip cards, "bukan" on the front, "tapi" on the back ---------- */
 #stage .e-kt{align-content:center;gap:clamp(10px,2.4cqh,20px)}
 #stage .ktg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6cqw,14px)}
-#stage .ktc{perspective:900px;min-height:clamp(118px,28cqh,196px);animation:up .55s cubic-bezier(.2,.75,.2,1) calc(.15s + var(--q)*.1s) backwards}
-#stage .ktin{position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1) calc(var(--q)*.34s)}
+#stage .ktc{perspective:900px;cursor:pointer;border-radius:16px;outline-offset:3px;min-height:clamp(118px,28cqh,196px);animation:up .55s cubic-bezier(.2,.75,.2,1) calc(.15s + var(--q)*.1s) backwards}
+#stage .ktin{position:relative;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1),translate .25s}
+#stage .e-kt.seq .ktin{transition-delay:calc(var(--q)*.34s)}
+#stage .ktc:hover .ktin{translate:0 -3px}
 #stage .ktf,#stage .ktb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:clamp(10px,2cqh,16px) clamp(12px,2cqw,20px);display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden}
 #stage .ktf{background:color-mix(in srgb,var(--surface) 88%,transparent);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
 #stage .ktb{background:var(--navy);color:#fff;transform:rotateY(180deg);box-shadow:0 10px 26px -14px rgba(16,36,77,.55)}
-#stage .e-kt.go .ktin{transform:rotateY(180deg)}
+#stage .ktc.on .ktin{transform:rotateY(180deg)}
+#stage .ktr{position:absolute;top:clamp(8px,1.6cqh,13px);right:clamp(10px,1.8cqw,16px);width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.45;transition:opacity .2s,rotate .4s}
+#stage .ktc:hover .ktr{opacity:.9;rotate:180deg}
 #stage .kth{position:absolute;top:clamp(8px,1.6cqh,13px);left:clamp(12px,2cqw,20px);display:flex;align-items:center;gap:6px;font:600 12.5px "Libre Franklin",sans-serif;letter-spacing:.02em;opacity:.7}
 #stage .kth svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #stage .ktf small,#stage .ktb small{font:700 11.5px "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-top:14px}
@@ -472,11 +476,12 @@ a{color:inherit}
 #stage .ktf strong{color:color-mix(in srgb,var(--ink) 70%,transparent)}
 #stage .ktb strong{font-weight:600}
 #stage .ktf em,#stage .ktb em{font:400 14px/1.3 "Libre Franklin",sans-serif;font-style:normal;opacity:.7}
-#stage .ktb .go2{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:600 18px/1 Jost,sans-serif;display:grid;place-items:center;padding:0 0 2px 1px;transition:background .2s}
+#stage .ktb .go2{position:absolute;right:12px;bottom:12px;cursor:pointer;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:600 18px/1 Jost,sans-serif;display:grid;place-items:center;padding:0 0 2px 1px;transition:background .2s}
 #stage .ktb .go2:hover{background:var(--red)}
-#stage .ktq{margin:0;border-radius:14px;padding:14px 18px;background:var(--red);color:#fff;font:400 clamp(15px,2.2cqw,20px)/1.35 Jost,sans-serif;opacity:0;translate:0 14px;transition:opacity .6s 1.6s,translate .8s cubic-bezier(.2,.75,.2,1) 1.6s}
+#stage .ktq{margin:0;border-radius:14px;padding:14px 18px;background:var(--red);color:#fff;font:400 clamp(15px,2.2cqw,20px)/1.35 Jost,sans-serif;opacity:0;translate:0 14px;transition:opacity .5s .55s,translate .7s cubic-bezier(.2,.75,.2,1) .55s}
+#stage .e-kt.seq .ktq{transition-delay:1.6s}
 #stage .ktq b{font-weight:600}
-#stage .e-kt.go .ktq{opacity:1;translate:0 0}
+#stage .e-kt.all .ktq{opacity:1;translate:0 0}
 #stage .e-kt.sm{gap:8px}#stage .e-kt.sm .ktg{gap:7px}#stage .e-kt.sm .ktc{min-height:104px}
 #stage .e-kt.sm .ktf,#stage .e-kt.sm .ktb{padding:9px 11px;border-radius:13px}#stage .e-kt.sm .kth{top:8px;left:11px;font-size:11px}
 #stage .e-kt.sm .ktf strong,#stage .e-kt.sm .ktb strong{font-size:18px}#stage .e-kt.sm .ktf em,#stage .e-kt.sm .ktb em{font-size:11.5px}
@@ -1617,7 +1622,7 @@ const ro=new ResizeObserver(()=>{draw1();draw2();});ro.observe($('#c1'));ro.obse
 let tm=0;const halt=()=>{clearInterval(tm);tm=0;};
 const play=(ms,f)=>{halt();tm=setInterval(()=>{if(!f())halt();},ms);};
 const run=(from,to,ms)=>{S.day=calm.matches?to:from;showDay();if(!calm.matches&&from<to)play(ms,()=>{S.day++;showDay();return S.day<to;});};
-const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>run(11,11),5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>run(13,16,1300),9:()=>{},10:()=>run(17,20,1500),23:()=>{},24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
+const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>run(11,11),5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>run(13,16,1300),9:()=>{},10:()=>run(17,20,1500),23:()=>{S.kt=[1,1,1,1];S.ktSeq=1;poke();},24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
 const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<3:!S.done);
 function showAct(){$$('.s').forEach((e,k)=>e.classList.toggle('wait',k===S.i&&waiting()));$('#nextb').classList.toggle('run',waiting());$('#nextb').setAttribute('aria-label',waiting()?ACT[S.i]:'Adegan berikutnya');}
 /* Numbers run up to their value when they appear */
@@ -1640,7 +1645,7 @@ const next=()=>waiting()?doAct():go(step(S.i,1));
 const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>S.day=10,5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;showStage();},14:()=>{S.day=4;S.ks=1;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
  18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;},21:()=>{LS.play=0;LS.sync&&LS.sync();},22:()=>S.day=11,
- 23:()=>S.day=11,24:()=>{S.day=16;S.gs=0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;},26:()=>{S.day=4;S.ce=-1;S.cy=-1;},27:()=>{S.day=16;S.rk=0;S.uv=0;}};
+ 23:()=>{S.day=11;S.kt=[0,0,0,0];S.ktSeq=0;},24:()=>{S.day=16;S.gs=0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;},26:()=>{S.day=4;S.ce=-1;S.cy=-1;},27:()=>{S.day=16;S.rk=0;S.uv=0;}};
 /* Six steps (scene 26): the Bali example, one event of the deck's timeline per turn of the loop */
 function runCycle(from){S.ce=from;S.cy=-1;wake();if(calm.matches){S.ce=5;wake();return;}play(2900,()=>{S.ce++;wake();return S.ce<5;});}
 function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(1900,()=>{S.step++;showClock();return S.step<n;});}
@@ -2000,14 +2005,20 @@ const KT=[['what','Apa','BBM kurang','masuk hingga 154%','Antrean bertahan','sto
  ['where','Di mana','Lonjakan terjadwal','Lebaran, Nataru','Gangguan mendadak','belum ada pedoman',4],
  ['when','Kapan','Setelah 17 Okt','','13–17 Okt','puncak 14–15 Okt',8],
  ['how','Sejauh apa','SPBU siap','','13 hari','antre 4–8 jam',16]];
+/* each card flips on its own; the reveal button flips the rest in sequence. Flipping all four counts as the reveal */
+const ktOn=q=>!!(S.kt&&S.kt[q]);
+function ktFlip(q){const k=(S.kt||[0,0,0,0]).slice();k[q]=k[q]?0:1;S.kt=k;S.ktSeq=0;if(k.every(Boolean)&&!S.done){S.done=1;showAct();counts();}poke();wake();}
+const FLIP='<svg class="ktr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>';
 function ktRoom(){
   const el=el_('div','env e-kt');
-  el.innerHTML=`<ul class="ktg" aria-label="Kepner-Tregoe: bukan ini, tapi ini">${KT.map((r,q)=>`<li class="ktc" style="--q:${q}"><div class="ktin">
-    <div class="ktf"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span><small>Bukan</small><strong>${esc(r[2])}</strong>${r[3]?`<em>${esc(r[3])}</em>`:''}</div>
-    <div class="ktb"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span><small>Tapi <s>${esc(r[2])}</s></small><strong>${esc(r[4])}</strong><em>${esc(r[5])}</em><button class="go2" data-step="${r[6]}" aria-label="Lihat buktinya: ${esc(r[4])}">›</button></div>
+  el.innerHTML=`<ul class="ktg" aria-label="Kepner-Tregoe: bukan ini, tapi ini">${KT.map((r,q)=>`<li class="ktc" style="--q:${q}" data-q="${q}" role="button" tabindex="0" aria-pressed="false" aria-label="${r[1]}: balik kartu"><div class="ktin">
+    <div class="ktf"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Bukan</small><strong>${esc(r[2])}</strong>${r[3]?`<em>${esc(r[3])}</em>`:''}</div>
+    <div class="ktb"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Tapi <s>${esc(r[2])}</s></small><strong>${esc(r[4])}</strong><em>${esc(r[5])}</em><button class="go2" data-step="${r[6]}" aria-label="Lihat buktinya: ${esc(r[4])}">›</button></div>
    </div></li>`).join('')}</ul>
   <p class="ktq"><b>Pasokan normal sejak 12 Okt.</b> Kenapa stok tetap kosong?</p>`;
-  return{el,sync(){const on=!!S.done;el.classList.toggle('go',on);$$('.ktf',el).forEach(f=>f.setAttribute('aria-hidden',on));$$('.ktb',el).forEach(b=>{b.setAttribute('aria-hidden',!on);b.inert=!on;});}};}
+  $$('.ktc',el).forEach(c=>{c.onclick=e=>{if(e.target.closest('.go2'))return;ktFlip(+c.dataset.q);};c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ktFlip(+c.dataset.q);}};});
+  return{el,sync(){const all=[0,1,2,3].every(ktOn);el.classList.toggle('seq',!!S.ktSeq);el.classList.toggle('all',all);
+    $$('.ktc',el).forEach((c,q)=>{const on=ktOn(q);c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);$('.ktf',c).setAttribute('aria-hidden',on);const b=$('.ktb',c);b.setAttribute('aria-hidden',!on);$('.go2',b).tabIndex=on?0:-1;});}};}
 
 /* ---------- Room: one chart, four steps (scene 24). The stock line seems to point at 17 October; sales in and out show
    panic buying; the same stock in days turns yellow from 4 October; the decision timeline closes it. ---------- */

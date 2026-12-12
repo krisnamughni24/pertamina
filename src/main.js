@@ -169,7 +169,7 @@ function showOpt(){press('#opt button',b=>+b.dataset.o===S.opt);wake();}
 function showClock(){press('#ksx button',b=>+b.dataset.ks===(S.ks||0));$$('.clock button').forEach(b=>{const i=+b.dataset.c;b.classList.toggle('on',i===S.step);b.classList.toggle('past',i<S.step);});wake();}
 function showMon(){$('#mond').textContent=MON[S.mon][0]+': '+MON[S.mon][1].toLowerCase().replace('bali','Bali');press('#mon button',b=>+b.dataset.mon===S.mon);wake();}
 function show5(){press('#stk button',b=>+b.dataset.f===S.focus);wake();}
-function show6(){const n=S.ok.filter(Boolean).length;$('#okt').textContent=n===4?'Keempatnya disetujui. Jalur keputusan menyala, uji coba bisa dimulai.':n?`${n} dari 4 disetujui`:'Setiap persetujuan menyalakan satu bagian sistem.';wake();}
+function show6(){const n=S.ok.filter(Boolean).length;$('#okt').textContent='';wake();}
 
 @@CHARTS@@
 const ro=new ResizeObserver(()=>{draw1();draw2();});ro.observe($('#c1'));ro.observe($('#c2'));
@@ -188,11 +188,11 @@ function count(el){const s=el.dataset.v||(el.dataset.v=el.textContent);cancelAni
 const counts=()=>{if(!waiting())$$('.fact b,.flows b',$$('.s')[S.i]).forEach(count);};
 function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});if(S.i===24){gsGo((S.gs||0)+1);return;}S.done=1;showAct();counts();DO[S.i]();wake();}
 /* Chart scene (24): [when, headline, line, numbers] per step, and the button that opens the next step */
-const GSX=[['4–17 Oktober','14 hari stok di bawah rata-rata.','Dugaan pertama: pembatasan 17 Okt yang menolong.',[]],
- ['12–17 Oktober','Pasokan normal. Panic buying menahan stok.','Benarkah masalahnya di tanggal 17?',[['111–154%','sales in, 13–17 Okt'],['+35%','sales out, panic buying']]],
- ['4–11 Oktober','Tandanya sudah ada sejak 4 Oktober.','Batang kuning: 7 hari Waspada, tanpa aturan yang membacanya.',[['59%','kiriman 4 Okt'],['0,85','hari stok, 10 Okt'],['0,53','hari stok, 11 Okt']]],
- ['Timeline keputusan','Tanda 7 hari lebih awal. Keputusan 6 hari terlambat.','Data ada. Pemicu tidak.',[['5 hari','lebih cepat ke Pemda dengan protokol']]]],
- GSB=['Lihat sales in vs sales out','Lihat lagi 4–11 Oktober','Tampilkan timeline keputusan'];
+const GSX=[['4–17 Oktober','14 hari stok di bawah rata-rata.','Dugaan: pembatasan 17 Okt.',[]],
+ ['12–17 Oktober','Pasokan normal. Panic buying menahan stok.','Masalahnya di 17?',[]],
+ ['4–11 Oktober','Tandanya sudah ada sejak 4 Oktober.','7 hari kuning. Tak terbaca.',[]],
+ ['Timeline keputusan','Tanda 7 hari lebih awal. Keputusan 6 hari terlambat.','Data ada. Pemicu tidak.',[]]],
+ GSB=['Sales in vs out','Lihat 4–11 Okt','Timeline keputusan'];
 function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').textContent=x[1];$('#gsp').textContent=x[2];
   const f=$('#gsf');f.className='flows'+(x[3].length>2?' f3':'');f.innerHTML=x[3].map(n=>`<p><b>${n[0]}</b><span>${n[1]}</span></p>`).join('');f.hidden=!x[3].length;$$('b',f).forEach(count);
   const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=3;press('#gsx button',e=>+e.dataset.gs===g);}

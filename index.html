@@ -639,7 +639,7 @@ a{color:inherit}
 #stage .e-risk .cmp dd{margin:0;font-size:12.5px;color:var(--mute)}#stage .e-risk .cmp dd b{color:var(--ink)}
 #stage .e-risk .rr header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
 #stage .e-risk .r-tg{display:flex;gap:4px}
-#stage .e-risk .rw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(70px,1fr) 52px;gap:10px;align-items:center}
+#stage .e-risk .rw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(70px,1fr) 66px;gap:10px;align-items:center}
 #stage .e-risk .rn{font-size:13px;line-height:1.3;color:var(--text)}
 #stage .e-risk .rt{position:relative;height:14px;border-radius:7px;background:var(--tint);overflow:hidden}
 #stage .e-risk .rt i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
@@ -648,7 +648,7 @@ a{color:inherit}
 #stage .e-risk .r-bar{width:calc(var(--v)*100%);transition:width .9s cubic-bezier(.2,.75,.2,1) calc(var(--q)*.08s),background .5s;background:var(--s0)}
 #stage .e-risk .rw[data-l="1"] .r-bar{background:var(--s1)}#stage .e-risk .rw[data-l="2"] .r-bar{background:var(--s2)}#stage .e-risk .rw[data-l="3"] .r-bar{background:var(--s3)}
 #stage .e-risk .rv2{font:600 18px/1 Jost,sans-serif;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-#stage .e-risk .rv2 small{display:block;font:500 10.5px "Libre Franklin",sans-serif;color:var(--mute);margin-top:2px}
+#stage .e-risk .rv2{white-space:nowrap}#stage .e-risk .rv2 small{font:500 12px "Libre Franklin",sans-serif;color:var(--mute);margin-right:3px}
 #stage .e-risk .rp2 ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px;line-height:1.35;color:var(--text)}
 #stage .e-risk .rp2 b{color:var(--ink)}
 #stage .e-risk .rz{background:var(--navy);color:#dbe6f7;font-size:14px;line-height:1.4;align-content:center;transition:box-shadow .5s}
@@ -671,6 +671,10 @@ a{color:inherit}
 #stage .hck .fg{fill:none;stroke:var(--sf);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1s cubic-bezier(.2,.75,.2,1)}
 #stage .hck b{font:600 20px Jost,sans-serif;color:var(--sf);font-variant-numeric:tabular-nums;white-space:nowrap}
 #stage .e-card[data-l="2"]{padding-left:clamp(14px,4cqw,60px)}
+
+/* trimmed copy: the loop gauge keeps no reference line; the stock line title sits alone */
+#stage .e-loop .gm{display:none}
+#stage .e-kt.sm .k-h>span:first-child{display:none}
 </style>
 </head>
 <body>
@@ -870,11 +874,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="s h">
 <div class="cap">
 <img class="logos" alt="Kementerian Pertahanan, Tut Wuri Handayani, BUMN, Danantara Indonesia, Pertamina" width="1100" height="114" src="data:image/webp;base64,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">
-<p class="when">Proposal protokol</p>
 <h1>Protokol Pengendalian <b>Krisis</b> SPBU</h1>
-<p class="lead">Tanda bahaya dini. Tindakan berbatas waktu. Bali percontohan.</p>
-<dl class="meta"><div><dt>BUMN</dt><dd>PT Pertamina Patra Niaga</dd></div><div><dt>Kelompok</dt><dd>ALP Kelompok 9 · Desember 2026</dd></div><div><dt>Mentor</dt><dd>Rahman Pramono Wibowo · Direktur Manajemen Risiko</dd></div><div><dt>Project owner</dt><dd>Bapak Daniel · VP Retail Business Support</dd></div></dl>
-<div class="row"><button class="btn" data-film>Putar cerita</button><button class="btn alt" data-step="1">Jelajahi sendiri</button></div>
+<p class="lead">Tanda dini. Aksi bertenggat. Bali percontohan.</p>
+<dl class="meta"><div><dt>ALP 9</dt><dd>PT Pertamina Patra Niaga · Des 2026</dd></div><div><dt>Mentor · PO</dt><dd>Rahman Pramono Wibowo · Bapak Daniel</dd></div></dl>
+<div class="row"><button class="btn" data-film>Putar cerita</button><button class="btn alt" data-step="1">Jelajahi</button></div>
 <p class="mot"><span id="moi"></span> <button id="mot"></button></p>
 </div><div class="view"></div>
 </section>
@@ -883,7 +886,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div class="cap">
 <h2>Satu pulau, satu sistem.</h2>
 <p>Ganggu satu titik. Seluruh pulau bereaksi.</p>
-<div class="row chips" id="br"><button data-br="k">Ganggu kapal</button><button data-br="t">Ganggu truk</button><button data-br="w">Sebar kabar "BBM habis"</button><button data-br="">Pulihkan</button></div>
+<div class="row chips" id="br"><button data-br="k">Ganggu kapal</button><button data-br="t">Ganggu truk</button><button data-br="w">Kabar "BBM habis"</button><button data-br="">Pulihkan</button></div>
 <p id="brt" class="brt" aria-live="polite"></p>
 <p class="src">Peta ilustratif · 1 truk ≈ 500 KL</p>
 </div><div class="view"></div>
@@ -917,7 +920,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <p class="when">11 Oktober</p>
 <h2>Satu kapal terlambat sandar.</h2>
 <div class="rv"><button class="btn" data-act>Tahan kapal ini</button><div class="late">
-<div class="fact"><b>49%</b><span>BBM sampai ke SPBU · 1.471 dari 3.003 KL</span></div>
+<div class="fact"><b>49%</b><span>BBM sampai ke SPBU</span></div>
 <p class="src">ATG · <a href="https://amp.suara.com/news/2026/10/16/150632/bbm-langka-di-spbu-bali-gubernur-koster-pasang-badan-jamin-sektor-pariwisata-tetap-aman">Suara.com, 16 Okt</a></p>
 </div></div>
 </div><div class="view"></div>
@@ -963,10 +966,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div class="chain" data-at="2"></div>
 <p class="when">12–16 Oktober</p>
 <h2>Truk normal. Antrean tetap.</h2>
-<p>Khawatir → isi penuh → stok turun → antre.</p>
 <div class="rv"><button class="btn" data-act>Coba tambah truk</button><div class="late">
-<div class="flows f3"><p><b>+35%</b><span>penjualan puncak</span></p><p><b>15 → 40 L</b><span>per pengisian</span></p><p><b>+3.809 KL</b><span>kiriman ekstra</span></p></div>
-<p class="src">ATG 12–16 Okt · diskusi Retail, Nov 2026</p>
+<div class="flows f3"><p><b>+35%</b><span>penjualan</span></p><p><b>15 → 40 L</b><span>per isi</span></p><p><b>+3.809 KL</b><span>truk ekstra</span></p></div>
+<p class="src">ATG · Retail, Nov 2026</p>
 </div></div>
 </div><div class="view"></div>
 </section>
@@ -1043,11 +1045,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div class="cap">
 <p class="when">Indikator</p>
 <h2>5 leading. 2 lagging.</h2>
-<p>Ketuk indikator. Status langsung menyala.</p>
+<p>Ketuk. Status menyala.</p>
 <div class="now" aria-live="polite"><b class="nowt"></b><button class="next24">Maju 24 jam</button><span class="nowr"></span></div>
-<div class="row chips pre"><button data-p="0,0,0,0,1,0,0">4 Okt</button><button data-p="0,0,0,0,2,0,0">11 Okt</button><button data-p="0,0,0,0,2,3,3">13 Okt</button><button data-p="0,0,2,0,0,0,0">Satu sinyal publik</button><button data-p="0,0,0,0,0,0,0">Normal</button></div>
-<button class="btn alt" data-sheet="4">Tabel 7 indikator</button>
-<p class="src"><b>Waspada</b> 1 sinyal · <b>Krisis/Darurat</b> indikator 4/5 atau 2 kelompok · <b>Turun</b> 1 tahap per 24 jam aman</p>
+<div class="row chips pre"><button data-p="0,0,0,0,1,0,0">4 Okt</button><button data-p="0,0,0,0,2,0,0">11 Okt</button><button data-p="0,0,0,0,2,3,3">13 Okt</button><button data-p="0,0,2,0,0,0,0">1 sinyal publik</button><button data-p="0,0,0,0,0,0,0">Normal</button></div>
+<button class="btn alt" data-sheet="4">Tabel</button>
+<p class="src"><b>Krisis</b>: indikator 4/5 atau 2 kelompok</p>
 </div><div class="view"></div>
 </section>
 
@@ -1087,9 +1089,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="s">
 <div class="cap">
 <h2>3,9 juta jam antre. Protokol memangkas hampir separuh.</h2>
-<p>Pasokan sama. 3 tuas: pembatasan 14 Okt · lonjakan −50% · SPBU 24 jam.</p>
-<div class="row chips" id="prot"><button data-v="0">Simulasi 1 · aktual</button><button data-v="1">Simulasi 2 · protokol</button></div>
-<p class="src">Model kelompok, bukan pengukuran · 214 SPBU</p>
+<p>Pembatasan 14 Okt · lonjakan −50% · SPBU 24 jam</p>
+<div class="row chips" id="prot"><button data-v="0">Aktual</button><button data-v="1">Dengan protokol</button></div>
+<p class="src">Model kelompok · 214 SPBU</p>
 </div><div class="view"></div>
 </section>
 
@@ -1141,7 +1143,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="s">
 <div class="cap">
 <h2>Empat keputusan menyalakan jalur itu.</h2>
-<div class="dec" id="dec">
+<div class="dec" id="dec" hidden>
 <label for="k1"><i>1</i>Sahkan protokol, turunan PKD<input type="checkbox" role="switch" id="k1"></label>
 <label for="k2"><i>2</i>Buka data untuk kalibrasi<input type="checkbox" role="switch" id="k2"></label>
 <label for="k3"><i>3</i>Uji coba bayangan 3 bulan di Bali<input type="checkbox" role="switch" id="k3"></label>
@@ -1154,13 +1156,12 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 <section class="s">
 <div class="cap">
-<p class="when">Lab simulasi · satu SPBU rawan</p>
+<p class="when">Lab simulasi</p>
 <h2>Satu SPBU, 17 hari.</h2>
-<p>Tanpa vs dengan protokol. Kapan antrean mulai?</p>
 <div class="row chips" id="lmode"><button data-lm="0">Tanpa protokol</button><button data-lm="1">Dengan protokol</button><button data-lm="2">Bandingkan</button></div>
 <div class="row lrun"><button class="btn" id="lplay">Jalan ▶</button><div class="row chips" id="lsp"><button data-s="1">1×</button><button data-s="3">3×</button></div></div>
-<details id="lvar"><summary>Ubah asumsi</summary><div class="vars"></div><div class="row"><button class="btn" id="lapply">Terapkan ▶</button><button class="btn alt" id="lreset">Kembalikan bawaan</button></div></details>
-<p class="src">Model ilustratif, bukan pengukuran · 2.200 kendaraan/hari</p>
+<details id="lvar"><summary>Ubah asumsi</summary><div class="vars"></div><div class="row"><button class="btn" id="lapply">Terapkan ▶</button><button class="btn alt" id="lreset">Reset</button></div></details>
+<p class="src">Model ilustratif · 2.200 kendaraan/hari</p>
 </div><div class="view"></div><div class="labp"></div>
 </section>
 
@@ -1168,10 +1169,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="s h fin">
 <div class="cap">
 <h1>Datanya sudah ada. Yang kurang, cara membacanya.</h1>
-<ol class="concl"><li><b>Krisis berlarut bukan karena BBM habis.</b></li><li><b>Tanda terbaca 4 Okt, 7 hari sebelum krisis.</b></li><li><b>Jam tunggu −48%, biaya hampir nol.</b></li></ol>
-<p class="lead"><b>Minta:</b> sahkan protokol v1 · uji coba bayangan 3 bulan di Bali · Retail pemilik dokumen.</p>
-<div class="row"><button class="btn" data-step="20">Kembali ke empat keputusan</button><button class="btn alt" data-sheet="1">Buka lampiran</button></div>
-<p class="src">ALP Kelompok 9 · Mentor: Rahman Pramono Wibowo · PO: Bapak Daniel · PKD = Pedoman Penanggulangan Keadaan Darurat</p>
+<ol class="concl"><li><b>Bukan BBM habis.</b></li><li><b>Tanda 4 Okt, 7 hari lebih awal.</b></li><li><b>Jam tunggu −48%. Biaya ≈ nol.</b></li></ol>
+<p class="lead"><b>Minta:</b> sahkan v1 · uji coba bayangan Bali 3 bulan</p>
+<div class="row"><button class="btn" data-step="20">Empat keputusan</button><button class="btn alt" data-sheet="1">Lampiran</button></div>
+<p class="src">ALP Kelompok 9 · Pertamina Patra Niaga</p>
 <p class="thanks">Terima kasih.</p>
 </div><div class="view"></div>
 </section>
@@ -1199,18 +1200,17 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="s">
 <div class="cap">
 <p class="when">Masalah</p>
-<h2>Dua pertanyaan yang harus dijawab.</h2>
-<dl class="meta"><div><dt>Pengguna</dt><dd>SBM dan pengawas SPBU</dd></div><div><dt>Kebutuhan</dt><dd>Pedoman krisis, bukan keputusan mendadak</dd></div><div><dt>Tujuan</dt><dd>Gangguan pasokan tidak menjadi krisis</dd></div></dl>
-<p class="src">HMW = How Might We · SBM = Sales Branch Manager</p>
+<h2>Dua pertanyaan kunci.</h2>
+<p>Untuk SBM dan pengawas SPBU.</p>
+<p class="src">SBM = Sales Branch Manager</p>
 </div><div class="view"></div>
 </section>
 <section class="s">
 <div class="cap">
 <p class="when">Solusi</p>
 <h2>6 langkah. Diulang setiap hari.</h2>
-<p>Naik cepat, turun pelan.</p>
 <div class="rv"><button class="btn" data-act>Putar contoh Bali</button><div class="late">
-<p class="src">Diuji dengan data stok harian Bali, Okt 2026</p>
+<p class="src">Data ATG Bali, Okt 2026</p>
 </div></div>
 </div><div class="view"></div>
 </section>
@@ -1218,10 +1218,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div class="cap">
 <p class="when">Opportunity loss</p>
 <h2>Rp47–83 miliar hilang dalam 6 hari.</h2>
-<p>Waktu antre + BBM terbuang. Ditanggung masyarakat.</p>
 <div class="rv"><button class="btn" data-act>Terapkan protokol</button><div class="late">
-<p>5 risiko utama turun. Skor 20 → 9.</p>
-<p class="src">Model kelompok · nilai waktu 50–100% UMP Bali · skor = probabilitas × dampak</p>
+<p class="src">Model kelompok · nilai waktu 50–100% UMP</p>
 </div></div>
 </div><div class="view"></div>
 </section>
@@ -1566,7 +1564,7 @@ function showOpt(){press('#opt button',b=>+b.dataset.o===S.opt);wake();}
 function showClock(){press('#ksx button',b=>+b.dataset.ks===(S.ks||0));$$('.clock button').forEach(b=>{const i=+b.dataset.c;b.classList.toggle('on',i===S.step);b.classList.toggle('past',i<S.step);});wake();}
 function showMon(){$('#mond').textContent=MON[S.mon][0]+': '+MON[S.mon][1].toLowerCase().replace('bali','Bali');press('#mon button',b=>+b.dataset.mon===S.mon);wake();}
 function show5(){press('#stk button',b=>+b.dataset.f===S.focus);wake();}
-function show6(){const n=S.ok.filter(Boolean).length;$('#okt').textContent=n===4?'Keempatnya disetujui. Jalur keputusan menyala, uji coba bisa dimulai.':n?`${n} dari 4 disetujui`:'Setiap persetujuan menyalakan satu bagian sistem.';wake();}
+function show6(){const n=S.ok.filter(Boolean).length;$('#okt').textContent='';wake();}
 
 /* Charts at true pixel size */
 const css=v=>`var(--${v})`;
@@ -1607,11 +1605,11 @@ function count(el){const s=el.dataset.v||(el.dataset.v=el.textContent);cancelAni
 const counts=()=>{if(!waiting())$$('.fact b,.flows b',$$('.s')[S.i]).forEach(count);};
 function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});if(S.i===24){gsGo((S.gs||0)+1);return;}S.done=1;showAct();counts();DO[S.i]();wake();}
 /* Chart scene (24): [when, headline, line, numbers] per step, and the button that opens the next step */
-const GSX=[['4–17 Oktober','14 hari stok di bawah rata-rata.','Dugaan pertama: pembatasan 17 Okt yang menolong.',[]],
- ['12–17 Oktober','Pasokan normal. Panic buying menahan stok.','Benarkah masalahnya di tanggal 17?',[['111–154%','sales in, 13–17 Okt'],['+35%','sales out, panic buying']]],
- ['4–11 Oktober','Tandanya sudah ada sejak 4 Oktober.','Batang kuning: 7 hari Waspada, tanpa aturan yang membacanya.',[['59%','kiriman 4 Okt'],['0,85','hari stok, 10 Okt'],['0,53','hari stok, 11 Okt']]],
- ['Timeline keputusan','Tanda 7 hari lebih awal. Keputusan 6 hari terlambat.','Data ada. Pemicu tidak.',[['5 hari','lebih cepat ke Pemda dengan protokol']]]],
- GSB=['Lihat sales in vs sales out','Lihat lagi 4–11 Oktober','Tampilkan timeline keputusan'];
+const GSX=[['4–17 Oktober','14 hari stok di bawah rata-rata.','Dugaan: pembatasan 17 Okt.',[]],
+ ['12–17 Oktober','Pasokan normal. Panic buying menahan stok.','Masalahnya di 17?',[]],
+ ['4–11 Oktober','Tandanya sudah ada sejak 4 Oktober.','7 hari kuning. Tak terbaca.',[]],
+ ['Timeline keputusan','Tanda 7 hari lebih awal. Keputusan 6 hari terlambat.','Data ada. Pemicu tidak.',[]]],
+ GSB=['Sales in vs out','Lihat 4–11 Okt','Timeline keputusan'];
 function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').textContent=x[1];$('#gsp').textContent=x[2];
   const f=$('#gsf');f.className='flows'+(x[3].length>2?' f3':'');f.innerHTML=x[3].map(n=>`<p><b>${n[0]}</b><span>${n[1]}</span></p>`).join('');f.hidden=!x[3].length;$$('b',f).forEach(count);
   const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=3;press('#gsx button',e=>+e.dataset.gs===g);}
@@ -1813,7 +1811,7 @@ function photoRoom(){
 function loopRoom(){
   const el=el_('div','env e-loop');let fs=0,paths,pt,dots,L,Lt,lp,td,gl,gm,gt,gmt,ctr,lab,vd2;const ns='http://www.w3.org/2000/svg';
   const cx=360,cy=215,rx=228,ry=150,draw=F=>{fs=F;const P=a=>[cx+rx*Math.cos(a*Math.PI/180),cy+ry*Math.sin(a*Math.PI/180)],f=p=>p.map(v=>v.toFixed(1)).join(',');
-  const N=[['Antrean dan SPBU kosong',-90],['Khawatir, kabar beredar',0],['Isi penuh, beli lebih sering',90],['Stok SPBU',180]];
+  const N=[['Antrean, SPBU kosong',-90],['Khawatir',0],['Isi penuh',90],['Stok SPBU',180]];
   const E=N.map((n,k)=>{const a=n[1]+22,b=N[(k+1)%4][1]+(k===3?360:0)-22;return{d:`M${f(P(a))}A${rx},${ry} 0 0 1 ${f(P(b))}`,m:P((a+b)/2),s:['+','+','−','−'][k]};});
   el.innerHTML=`<svg viewBox="0 0 720 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
    <defs><marker id="ahl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mkl" d="M0 0L10 5L0 10z"/></marker><marker id="aht" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="mkt" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -1821,13 +1819,13 @@ function loopRoom(){
    <path class="ed tr" id="edt" d="M132,402 L132,246" marker-end="url(#aht)"/><g class="trk"><rect x="57" y="402" width="150" height="34" rx="9"/><text x="132" y="425">Kiriman truk</text></g>
    <g class="ctr"><path class="cr" d="M${cx+34},${cy} A34,34 0 1 1 ${cx},${cy-34}" marker-end="url(#ahl)"/><text class="R" x="${cx}" y="${cy+12}">R</text><text class="lab" x="${cx}" y="${cy+66}">Lingkaran antrean</text></g>
    ${N.map((n,k)=>{const p=P(n[1]),w=n[0].length*F*.56+34,h=F*2.5;return`<g class="nd n${k}" style="font-size:${F}px"><rect x="${(p[0]-w/2).toFixed(0)}" y="${(p[1]-h/2).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="${(h/2).toFixed(0)}"/><text x="${p[0].toFixed(0)}" y="${(p[1]+F*.38).toFixed(0)}">${n[0]}</text></g>`;}).join('')}
-   <g class="gauge"><rect class="gb" x="20" y="92" width="34" height="96" rx="7"/><rect class="gl" x="23" width="28" rx="5"/><path class="gm" d="M14,0H60"/><text class="gt" x="37" y="80"></text><text class="gmt" x="64" y="0">10 Okt: 2.585 KL</text></g>
+   <g class="gauge"><rect class="gb" x="20" y="92" width="34" height="96" rx="7"/><rect class="gl" x="23" width="28" rx="5"/><path class="gm" d="M14,0H60"/><text class="gt" x="37" y="80"></text><text class="gmt" x="64" y="0"></text></g>
    <g class="iv i0"><path d="M${f(P(-45))}m-16,-16l32,32"/><rect x="500" y="22" width="200" height="38" rx="10"/><text x="600" y="47">Pesan resmi satu pintu</text></g>
    <g class="iv i1"><path d="M${f(P(45))}m-16,16l32,-32"/><rect x="490" y="392" width="226" height="38" rx="10"/><text x="603" y="417">Kuota QR, pembatasan Pemda</text></g>
-   <g class="wq"><rect x="476" y="-12" width="244" height="52" rx="14"/><text class="w1" x="490" y="8">Diteruskan berkali-kali</text><text class="w2" x="490" y="29">“BBM habis, isi penuh sekarang!”</text></g>
+   <g class="wq"><rect x="476" y="-4" width="244" height="36" rx="14"/><text class="w2" x="490" y="19">“BBM habis, isi penuh sekarang!”</text></g>
    <g class="fl"><rect x="520" y="380" width="194" height="54" rx="14"/><text class="f1" x="617" y="403">15 → 40 liter</text><text class="f2" x="617" y="423">per pengisian · penjualan +35%</text></g>
    <g class="dots"></g></svg>
-   <blockquote class="q">“Seperti menyiram air di pasir.”<small>Retail Business Support, 30 Nov 2026</small></blockquote><p class="vd2"></p>`;
+   <blockquote class="q">“Seperti menyiram air di pasir.”<small>Retail, Nov 2026</small></blockquote><p class="vd2"></p>`;
   paths=[0,1,2,3].map(k=>$('#ed'+k,el));pt=$('#edt',el);dots=$('.dots',el);L=paths.map(p=>p.getTotalLength());Lt=pt.getTotalLength();
   const mk=(n,c)=>Array.from({length:n},()=>{const d=document.createElementNS(ns,'circle');d.setAttribute('r',c?5.5:4.5);d.setAttribute('class',c||'');dots.append(d);return d;});
   lp=mk(16);td=mk(5,'tdot');gl=$('.gl',el);gm=$('.gm',el);gt=$('.gt',el);gmt=$('.gmt',el);ctr=$('.ctr .cr',el);lab=$('.lab',el);vd2=$('.vd2',el);};
@@ -1856,36 +1854,36 @@ function timeRoom(){
   return{el,sync(i){const go=i===9&&!!S.done;el.classList.toggle('go',go);}};}
 
 /* ---------- Room: the control panel of seven indicators ---------- */
-const LAP=['Laporan harian ke SBM','SBM lapor SAM ≤ 30 menit','SAM lapor EGM Regional ≤ 30 menit','EGM lapor Pertamina Pusat ≤ 60 menit'],GRUL=['1 sinyal → Waspada','Bisa sendiri → Krisis','Menegaskan dampak'];
-const gcol=g=>`<section class="gc" data-g="${g}"><header><i class="lamp"></i><div><b>${'ABC'[g]} · ${GRP[g]}</b><small>${GRUL[g]}</small></div></header>${IND.map((n,q)=>GI[q]!==g?'':`<button class="ti" data-q="${q}"><span class="no">${q+1}</span><span class="nm">${n[0]}</span><span class="lv"><i></i><i></i><i></i><i></i></span><span class="th3">${[1,2,3].map(L=>`<i data-l="${L}">${esc(n[1+L].split(' · ')[0])}</i>`).join('')}</span></button>`).join('')}</section>`;
+const LAP=['lapor harian','lapor ≤ 30 mnt','lapor ≤ 30 mnt','lapor ≤ 60 mnt'],GRUL=['1 sinyal → Waspada','Sendiri → Krisis',''],GRS=['Permintaan','Pasokan','Dampak'],INS=['Volume/transaksi','Frekuensi beli','Laporan + AI publik','Beban layanan','Stok SPBU','Waktu tunggu','SPBU kosong'];
+const gcol=g=>`<section class="gc" data-g="${g}"><header><i class="lamp"></i><div><b>${'ABC'[g]} · ${GRS[g]}</b>${GRUL[g]?`<small>${GRUL[g]}</small>`:''}</div></header>${IND.map((n,q)=>GI[q]!==g?'':`<button class="ti" data-q="${q}"><span class="no">${q+1}</span><span class="nm">${INS[q]}</span><span class="lv"><i></i><i></i><i></i><i></i></span><span class="th3">${[1,2,3].map(L=>`<i data-l="${L}">${esc(n[1+L].split(' · ')[0])}</i>`).join('')}</span></button>`).join('')}</section>`;
 function panelRoom(){
   const el=el_('div','env e-panel');
-  el.innerHTML=`<div class="grp"><div class="ld le"><p class="lh"><b>Leading</b> sebelum antrean · bertindak lebih awal</p><div class="gcs">${gcol(0)}${gcol(1)}</div></div><div class="ld la"><p class="lh"><b>Lagging</b> saat antrean · menegaskan dampak</p><div class="gcs">${gcol(2)}</div></div></div>
+  el.innerHTML=`<div class="grp"><div class="ld le"><p class="lh"><b>Leading</b></p><div class="gcs">${gcol(0)}${gcol(1)}</div></div><div class="ld la"><p class="lh"><b>Lagging</b></p><div class="gcs">${gcol(2)}</div></div></div>
   <aside class="tower"><small>Status SPBU</small><b class="tn"></b><p class="tl"></p><button class="next24 btn alt">Maju 24 jam</button></aside><p class="why"></p>`;
   $$('.ti',el).forEach(b=>b.onclick=()=>{const q=+b.dataset.q;bump(q,(S.lv[q]+1)%4);});
   return{el,sync(){const l=S.lv,g=groups(l);
     $$('.ti',el).forEach(b=>{const q=+b.dataset.q,v=l[q];b.dataset.l=v;$$('.lv i',b).forEach((e,k)=>e.classList.toggle('on',k<=v));$$('.th3 i',b).forEach(e=>e.classList.toggle('on',+e.dataset.l===v));b.setAttribute('aria-label',`${IND[q][0]}: ${v?ST[v]:'di bawah ambang'}`);});
     $$('.gc',el).forEach((s,k)=>s.dataset.l=g[k]);
-    const t=$('.tower',el);t.dataset.l=S.stage;$('.tn',t).textContent=ST[S.stage];$('.tl',t).innerHTML=`Dipimpin <b>${LEAD[S.stage]}</b><br>${LAP[S.stage]}`;$('.why',el).textContent=S.why||'';}};}
+    const t=$('.tower',el);t.dataset.l=S.stage;$('.tn',t).textContent=ST[S.stage];$('.tl',t).innerHTML=`<b>${LEAD[S.stage]}</b> · ${LAP[S.stage]}`;$('.why',el).textContent=S.why||'';}};}
 
 /* ---------- Room: the action cards of deck slide 7, one status at a time (scene 14) ---------- */
 // each line: [deadline, action, who, minutes after the status is declared (0 = preparation or trigger)]
-const CK=[[['Harian','Pesan BBM menurut titik pesan ulang','Pengawas',0],['Siapkan','Personel 24 jam dan pool operator','Pengawas',0],['Siapkan','Tetapkan SPBU penyangga','SBM',0],['Siapkan','Kesepakatan awal dengan Pemda','SAM',0]],
- [['≤ 30 mnt','SBM cek laporan dan AI; nyatakan status','SBM',30],['≤ 2 jam','Pencegahan: koordinasi S&D, percepatan kapal atau RAE','SBM, S&D',120],['≤ 6 jam','Pencegahan: cek SPBU siap 24 jam dan penyangga','SBM',360],['≤ 12 jam','Pesan resmi siap; info awal ke Pemda','SAM',720]],
- [['≤ 2 jam','Alokasi ulang kiriman ke SPBU rawan','SAM, S&D',120],['≤ 6 jam','SPBU rawan buka 24 jam; arahkan ke penyangga','SAM',360],['≤ 6 jam','Kuota per kendaraan via QR','Retail',360],['≤ 24 jam','Usulan pembatasan ke Pemda','SAM, EGM',1440]],
- [['≤ 6 jam','Kiriman darurat dari terminal lain','EGM, S&D',360],['Pemicu','24 jam > 2 hari → Pertamina tambah operator','Pertamina',0],['≤ 12 jam','Satu juru bicara; info stok terbuka','EGM',720],['Harian','Pembatasan mengikuti keputusan Pemda','Pemda',1440]]];
+const CK=[[['Harian','Pesan BBM rutin','Pengawas',0],['Siapkan','Personel 24 jam','Pengawas',0],['Siapkan','SPBU penyangga','SBM',0],['Siapkan','Kesepakatan Pemda','SAM',0]],
+ [['≤ 30 mnt','Cek laporan + AI; nyatakan status','SBM',30],['≤ 2 jam','Percepat kapal atau RAE','SBM, S&D',120],['≤ 6 jam','Cek SPBU 24 jam dan penyangga','SBM',360],['≤ 12 jam','Pesan resmi; info Pemda','SAM',720]],
+ [['≤ 2 jam','Alokasi ulang ke SPBU rawan','SAM, S&D',120],['≤ 6 jam','SPBU rawan buka 24 jam','SAM',360],['≤ 6 jam','Kuota QR per kendaraan','Retail',360],['≤ 24 jam','Usulan pembatasan ke Pemda','SAM, EGM',1440]],
+ [['≤ 6 jam','Kiriman darurat terminal lain','EGM, S&D',360],['Pemicu','24 jam > 2 hari → tambah operator','Pertamina',0],['≤ 12 jam','Satu juru bicara','EGM',720],['Harian','Pembatasan sesuai Pemda','Pemda',1440]]];
 const KC=[{t:'Normal',ld:'Pengawas SPBU',lp:'Harian',pm:'Persiapan',when:'Masa normal',full:24,ico:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'},
- {t:'Waspada',ld:'SBM',lp:'≤ 30 menit',pm:'1 sinyal',when:'4 Okt, sejak status',full:12,ico:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'},
- {t:'Krisis',ld:'SAM',lp:'≤ 30 menit',pm:'Indikator 4/5 atau 2 kelompok',when:'11 Okt, sejak status',full:24,ico:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'},
- {t:'Darurat',ld:'EGM',lp:'≤ 60 menit',pm:'Indikator 4/5 Darurat',when:'13 Okt, sejak status',full:24,ico:'<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16v.5"/>'}];
+ {t:'Waspada',ld:'SBM',lp:'≤ 30 mnt',pm:'1 sinyal',when:'4 Okt',full:12,ico:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'},
+ {t:'Krisis',ld:'SAM',lp:'≤ 30 mnt',pm:'Ind. 4/5 · 2 kelompok',when:'11 Okt',full:24,ico:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'},
+ {t:'Darurat',ld:'EGM',lp:'≤ 60 mnt',pm:'Ind. 4/5',when:'13 Okt',full:24,ico:'<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16v.5"/>'}];
 function cardRoom(){
   const el=el_('div','env e-card');let at=-1;
   el.innerHTML=`<article class="kc"></article><div class="xtra"></div>`;
   const kc=$('.kc',el),xt=$('.xtra',el);let fg=null,ct=null;
   return{el,enter(){const k=S.ks||0;at=k;const c=KC[k],R=CK[k];el.dataset.l=k;
-    kc.innerHTML=`<header><svg viewBox="0 0 24 24">${c.ico}</svg><div class="kt2"><b>${c.t}</b><small>${c.when}</small></div><span class="hck"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" pathLength="100"/></svg><b class="ct"></b></span></header><dl><div><dt>Pemicu</dt><dd>${c.pm}</dd></div><div><dt>Pemimpin</dt><dd><b>${c.ld}</b></dd></div><div><dt>Lapor</dt><dd>${c.lp}</dd></div></dl><ol>${R.map((r,q)=>`<li data-k="${q}"><i class="ck"></i><span class="pl">${r[0]}</span><span class="tx">${esc(r[1])}</span><span class="by">${r[2]}</span></li>`).join('')}</ol><footer><b>Komunikasi:</b> kuota dan layanan 24 jam = pengaturan antrean, bukan kelangkaan.</footer>`;
+    kc.innerHTML=`<header><svg viewBox="0 0 24 24">${c.ico}</svg><div class="kt2"><b>${c.t}</b><small>${c.when}</small></div><span class="hck"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" pathLength="100"/></svg><b class="ct"></b></span></header><dl><div><dt>Pemicu</dt><dd>${c.pm}</dd></div><div><dt>Pemimpin</dt><dd><b>${c.ld}</b></dd></div><div><dt>Lapor</dt><dd>${c.lp}</dd></div></dl><ol>${R.map((r,q)=>`<li data-k="${q}"><i class="ck"></i><span class="pl">${r[0]}</span><span class="tx">${esc(r[1])}</span><span class="by">${r[2]}</span></li>`).join('')}</ol><footer><b>Pesan:</b> kuota = pengaturan, bukan kelangkaan.</footer>`;
     fg=$('.fg',kc);ct=$('.ct',kc);$$('li',kc).forEach(li=>li.onclick=()=>{halt();S.step=+li.dataset.k;showClock();});
-    xt.innerHTML=k===2?`<div class="papan"><b>Informasi stok resmi</b><p><span>Pertalite</span><i class="y">Tersedia</i></p><p><span>Pertamax</span><i class="y">Tersedia</i></p><p><span>Kuota</span><i>… liter per kendaraan</i></p><small>Diperbarui tiap 6 jam</small></div><div class="surat"><small>Kepada Pemerintah Provinsi Bali</small><b>Usulan pembatasan pembelian BBM</b><p>Data stok per wilayah terlampir.</p><small>12 Oktober 2026 · SAM, EGM</small></div>`:'';},
+    xt.innerHTML=k===2?`<div class="papan"><b>Informasi stok resmi</b><p><span>Pertalite</span><i class="y">Tersedia</i></p><p><span>Pertamax</span><i class="y">Tersedia</i></p><p><span>Kuota</span><i>… liter per kendaraan</i></p><small>Diperbarui tiap 6 jam</small></div><div class="surat"><small>Kepada Pemerintah Provinsi Bali</small><b>Usulan pembatasan pembelian BBM</b><small>12 Oktober 2026 · SAM, EGM</small></div>`:'';},
     sync(){if(at!==(S.ks||0))this.enter();const k=at,R=CK[k],s=Math.min(S.step,R.length-1),m=R[s][3],c=KC[k];
       $$('li',kc).forEach((li,q)=>{li.classList.toggle('done',q<=s);li.classList.toggle('cur',q===s);});
       fg.style.strokeDasharray=`${m?Math.min(100,m/(c.full*60)*100).toFixed(1):(k===0?100:0)} 100`;ct.textContent=m?(m<60?`${m} menit`:`${m/60} jam`):R[s][0];
@@ -1894,16 +1892,16 @@ function cardRoom(){
 /* ---------- Room: before and after, four numbers ---------- */
 /* ---------- Room: the price of the queue, actual vs protocol (group simulation) ---------- */
 // Figures are the group's model results as reported in the deck; none are computed here.
-const SG={a:{k:'Simulasi 1 · Aktual',h:39,hv:'3,9 juta',cv:'Rp47–83 miliar'},b:{k:'Simulasi 2 · Dengan protokol',h:20,hv:'2,0 juta',cv:'Rp24–43 miliar',sv:'hemat Rp23–40 miliar'},
-  s1:{k:'Uji kepekaan · lonjakan hanya turun 25%',h:25,hv:'2,5 juta',cv:'Rp30–53 miliar',sv:'jam tunggu −36%'},s2:{k:'Uji kepekaan · + pesanan 10% saat Waspada'}};
-const SM=[{t:'Rata-rata tunggu di hari puncak',a:'2,0 jam',b:'1,5 jam',r:.75,d:'−24%'},{t:'Hari krisis',n:'stok < 0,70 hari atau tunggu ≥ 1 jam',a:'6 hari',b:'3 hari',r:.5,d:'−3 hari',c:'0 hari',cr:0},{t:'Hari-SPBU kosong',n:'214 SPBU × 22 hari',a:'349',b:'229',r:229/349,d:'−34%'}];
+const SG={a:{k:'Aktual',h:39,hv:'3,9 juta',cv:'Rp47–83 miliar'},b:{k:'Dengan protokol',h:20,hv:'2,0 juta',cv:'Rp24–43 miliar',sv:'hemat Rp23–40 miliar'},
+  s1:{k:'Kepekaan · lonjakan −25%',h:25,hv:'2,5 juta',cv:'Rp30–53 miliar',sv:'jam tunggu −36%'},s2:{k:'Kepekaan · pesanan +10%'}};
+const SM=[{t:'Tunggu, hari puncak',a:'2,0 jam',b:'1,5 jam',r:.75,d:'−24%'},{t:'Hari krisis',a:'6 hari',b:'3 hari',r:.5,d:'−3 hari',c:'0 hari',cr:0},{t:'Hari-SPBU kosong',a:'349',b:'229',r:229/349,d:'−34%'}];
 function kpiRoom(){
   const el=el_('div','env e-kpi');S.sv=S.sv||0;
-  el.innerHTML=`<header><small class="kk">Model simulasi kelompok · Bali, 1–22 Okt 2026</small><b class="kh"></b></header>
-  <div class="hero"><div class="hrs"><div class="tiles" aria-hidden="true">${Array.from({length:39},(_,k)=>`<i style="--k:${k}"></i>`).join('')}</div><p><b class="hv"></b><span>jam konsumen mengantre, 12–17 Okt</span></p></div>
-   <div class="cost"><small>Biaya sosial</small><b class="cv"></b><span>waktu antre dan BBM terbuang, ditanggung masyarakat</span><em class="save"></em></div><p class="na"><span>Tidak dihitung pada uji ini</span></p></div>
+  el.innerHTML=`<header><small class="kk">Model kelompok · Bali</small><b class="kh"></b></header>
+  <div class="hero"><div class="hrs"><div class="tiles" aria-hidden="true">${Array.from({length:39},(_,k)=>`<i style="--k:${k}"></i>`).join('')}</div><p><b class="hv"></b><span>jam antre</span></p></div>
+   <div class="cost"><small>Biaya sosial</small><b class="cv"></b><em class="save"></em></div><p class="na"><span>Tidak dihitung pada uji ini</span></p></div>
   ${SM.map((m,q)=>`<div class="kr" style="--q:${q}"><p class="kl">${m.t}${m.n?` <small>${m.n}</small>`:''}</p><div class="kb"><i class="kbar"></i></div><p class="kv"><b class="va">${m.a}</b><b class="vb">${m.b}</b><em>${m.d}</em></p></div>`).join('')}
-  <div class="sens"><small>Uji kepekaan</small><button data-s="1">Lonjakan hanya turun 25%</button><button data-s="2">+ pesanan 10% saat Waspada</button></div>`;
+  <div class="sens"><small>Uji kepekaan</small><button data-s="1">Lonjakan −25%</button><button data-s="2">Pesanan +10%</button></div>`;
   $$('.sens button',el).forEach(b=>b.onclick=()=>{const v=+b.dataset.s;S.sv=S.sv===v?0:v;S.prot=1;showProt();});
   const tiles=$$('.tiles i',el),rows=$$('.kr',el);
   return{el,sync(){const p=!!S.prot,v=p?S.sv||0:0,g=p?SG[v?'s'+v:'b']:SG.a,live=g.h!=null;
@@ -1955,37 +1953,36 @@ function planRoom(){
 /* ---------- Room: the decision sheet ---------- */
 function signRoom(){
   const el=el_('div','env e-sign'),lb=$$('#dec label');
-  el.innerHTML=`<article class="doc"><header><small>Lembar persetujuan</small><b>Protokol Pengendalian Krisis SPBU, versi 1</b></header><ol>${lb.map((l,k)=>`<li data-k="${k}"><span class="no">${k+1}</span><span class="tx">${esc([...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim())}</span><span class="pf"><svg viewBox="0 0 90 34"><path pathLength="200" d="M4 24c8-14 14-18 16-12s-4 14 2 12 10-16 16-14-2 14 4 12 12-10 18-8 8 6 14 2"/></svg><em>Setuju</em></span></li>`).join('')}</ol><footer><p class="pr2"></p><div class="lit">Jalur keputusan menyala. Uji coba bayangan dapat dimulai.</div></footer></article>`;
-  $$('li',el).forEach(li=>li.onclick=()=>$('#k'+(+li.dataset.k+1)).click());
-  return{el,sync(){const n=S.ok.filter(Boolean).length;$$('li',el).forEach((li,k)=>li.classList.toggle('on',!!S.ok[k]));el.classList.toggle('all',n===4);$('.pr2',el).textContent=n?`${n} dari 4 disetujui`:'Ketuk setiap baris untuk menyetujuinya.';}};}
+  el.innerHTML=`<article class="doc"><header><small>Lembar persetujuan</small><b>Protokol v1</b></header><ol>${lb.map((l,k)=>`<li data-k="${k}" role="switch" tabindex="0" aria-checked="false"><span class="no">${k+1}</span><span class="tx">${esc([...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim())}</span><span class="pf"><svg viewBox="0 0 90 34"><path pathLength="200" d="M4 24c8-14 14-18 16-12s-4 14 2 12 10-16 16-14-2 14 4 12 12-10 18-8 8 6 14 2"/></svg><em>Setuju</em></span></li>`).join('')}</ol><footer><p class="pr2" aria-live="polite"></p><div class="lit">Jalur keputusan menyala.</div></footer></article>`;
+  $$('li',el).forEach(li=>{li.onclick=()=>$('#k'+(+li.dataset.k+1)).click();li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click();}};});
+  return{el,sync(){const n=S.ok.filter(Boolean).length;$$('li',el).forEach((li,k)=>{li.classList.toggle('on',!!S.ok[k]);li.setAttribute('aria-checked',!!S.ok[k]);});el.classList.toggle('all',n===4);$('.pr2',el).textContent=n?`${n}/4 disetujui`:'Ketuk untuk setuju';}};}
 
 /* ---------- Room: Kepner-Tregoe, starting from what did not happen (deck slide 2) ---------- */
-const KT=[['Apa','BBM habis lama · pasokan normal sejak 12 Okt, hingga 154%','Pasokan tipis 4–11 Okt → antrean berlanjut saat pasokan normal',24],
- ['Di mana','Lonjakan terjadwal (Lebaran, Nataru) · ada Satgas','Gangguan mendadak di SPBU',4],
- ['Kapan','Setelah pembatasan 17 Okt','13–17 Okt · puncak 14–15',8],
- ['Sejauh apa','Semua SPBU siap','13 hari · antre 4–8 jam · SPBU tolak buka 24 jam',16]];
+const KT=[['Apa','Pasokan kurang · in hingga 154%','Stok tipis 4–11 Okt → antrean bertahan',24],
+ ['Di mana','Lonjakan terjadwal','Gangguan mendadak',4],
+ ['Kapan','Setelah 17 Okt','13–17 Okt',8],
+ ['Sejauh apa','SPBU siap','13 hari · antre 4–8 jam',16]];
 function ktRoom(){
   const el=el_('div','env e-kt');
-  el.innerHTML=`<small class="kick">Analisis Kepner-Tregoe · dimulai dari yang tidak terjadi</small>
-  <div class="ktg" role="table" aria-label="Kepner-Tregoe: IS NOT dan IS">
-   <div class="kx k-h" role="row"><span role="columnheader">Dimensi</span><span role="columnheader" class="k-no">IS NOT <small>tidak terjadi, padahal bisa</small></span><span role="columnheader" class="k-is">IS <small>yang terjadi</small></span></div>
+  el.innerHTML=`<div class="ktg" role="table" aria-label="Kepner-Tregoe: IS NOT dan IS">
+   <div class="kx k-h" role="row"><span role="columnheader">Dimensi</span><span role="columnheader" class="k-no">IS NOT</span><span role="columnheader" class="k-is">IS</span></div>
    ${KT.map((r,q)=>`<div class="kx" role="row" style="--q:${q}"><b role="rowheader">${r[0]}</b><span role="cell" class="k-no">${esc(r[1])}</span><span role="cell" class="k-is"><i class="qm" aria-hidden="true">?</i><span class="k-cv">${esc(r[2])}</span><button class="go2" data-step="${r[3]}" aria-label="Lihat buktinya">›</button></span></div>`).join('')}
   </div>
-  <p class="ktq"><b>Pertanyaannya:</b> pasokan normal sejak 12 Okt. Mengapa stok tetap kosong?</p>`;
+  <p class="ktq"><b>Pasokan normal sejak 12 Okt.</b> Kenapa stok tetap kosong?</p>`;
   return{el,sync(){el.classList.toggle('go',!!S.done);}};}
 
 /* ---------- Room: one chart, four steps (scene 24). The stock line seems to point at 17 October; sales in and out show
    panic buying; the same stock in days turns yellow from 4 October; the decision timeline closes it. ---------- */
 const GSC=[[],
- [[[11],'11 Okt','Sales in 49% → stok terendah','r'],[[13,14,15,16],'13–16 Okt','Sales in 111–154%, sales out +35% → stok tak pulih','y'],[[17],'17 Okt','Pembatasan: sales out turun → stok +1.022 KL','g']],
- [[[4],'4 Okt','Kiriman 59% → Waspada','y'],[[5,6,7,8,9,10],'5–10 Okt','Stok 0,85–1,05 hari, tak pernah 2 hari aman','y'],[[11],'11 Okt','Stok 0,53 hari → Krisis','r']],
- [[[4,5,6,7,8,9,10],'7 hari','Tanda ada, belum dibaca','y'],[[11,12,13,14,15,16],'6 hari','Krisis tanpa keputusan','r'],[[12,13,14,15,16,17],'5 hari','Lebih cepat ke Pemda dengan protokol','g']]];
-const GSL=[['Sisa stok SPBU (KL) · rata-rata 1–10 Okt: 3.200 KL',''],['Sisa stok SPBU (KL) · rata-rata 1–10 Okt: 3.200 KL','Sales in vs sales out (KL)'],['Sisa stok, hari penjualan normal · warna = status protokol','Kiriman sampai ke SPBU, % hari normal'],['Sisa stok, hari penjualan normal · warna = status protokol','Timeline keputusan']];
+ [[[11],'11 Okt','In 49%','r'],[[13,14,15,16],'13–16 Okt','In 154% · out +35%','y'],[[17],'17 Okt','Pembatasan','g']],
+ [[[4],'4 Okt','Kiriman 59%','y'],[[5,6,7,8,9,10],'5–10 Okt','Stok ≤ 1,05 hari','y'],[[11],'11 Okt','Stok 0,53 hari','r']],
+ [[[4,5,6,7,8,9,10],'7 hari','tanda terabaikan','y'],[[11,12,13,14,15,16],'6 hari','tanpa keputusan','r'],[[12,13,14,15,16,17],'5 hari','lebih cepat','g']]];
+const GSL=[['Stok SPBU (KL)',''],['Stok SPBU (KL)','Sales in vs out (KL)'],['Stok (hari) · warna = status','Kiriman (% normal)'],['Stok (hari) · warna = status','Timeline keputusan']];
 function lineRoom(){
   const el=el_('div','env e-line');
   el.innerHTML=`<div class="lp1"><p class="lt"></p><svg class="sv1" role="img" aria-label="Sisa stok SPBU Bali 1–22 Oktober"></svg></div>
    <div class="lp2"><p class="lt"></p><svg class="sv2" role="img" aria-label="Panel kedua grafik Oktober"></svg></div>
-   <aside class="l-as"><p class="l-st"></p><p class="l-q">Mengapa stok baru naik 17 Okt?</p><p class="l-h">Dugaan: pembatasan.</p><div class="l-cards"></div><p class="rdo" aria-live="polite"></p></aside>`;
+   <aside class="l-as"><p class="l-st"></p><div class="l-cards"></div><p class="rdo" aria-live="polite"></p></aside>`;
   const s1=$('.sv1',el),s2=$('.sv2',el),rdo=$('.rdo',el),cards=$('.l-cards',el),lt=$$('.lt',el);let hov=0,sz='',hl='',gs_=-1;
   const L=46,R=12,day=(sv,e)=>{const r=sv.getBoundingClientRect(),W=+sv.dataset.w||1,x=(e.clientX-r.left)/r.width*W;return clip(Math.ceil((x-L)/((W-L-R)/22)),1,22);};
   [s1,s2].forEach(sv=>{sv.addEventListener('pointermove',e=>{const d=day(sv,e);if(d!==hov){hov=d;poke();}});sv.addEventListener('pointerleave',()=>{hov=0;poke();});});
@@ -2018,11 +2015,11 @@ function lineRoom(){
       return`<g class="tev ${cls}" style="--q:${x}"><circle cx="${f1(X)}" cy="${y}" r="7"/><text class="tb" x="${f1(X+dx)}" y="${pos==='r'||pos==='l'?y-24:ty}" text-anchor="${anc}">${tt}</text><text class="ts" x="${f1(X+dx)}" y="${(pos==='r'||pos==='l'?y-24:ty)+13}" text-anchor="${anc}">${ss}</text></g>`;};
     const br=(d0,d1,y,cls,txt)=>`<g class="tbr ${cls}"><path d="M${f1(t.X(d0))},${y-6}V${y}H${f1(t.X(d1))}V${y-6}"/><text x="${f1((t.X(d0)+t.X(d1))/2)}" y="${y+15}">${txt}</text></g>`;
     const gTime=`<g class="gT"><text class="tl0" x="${L}" y="${ya-30}">Yang terjadi</text><line class="tax" x1="${L}" x2="${W2-R}" y1="${ya}" y2="${ya}"/>
-      ${ev(4,ya,'y','4 Okt · tanda','kiriman 59%','b')}${ev(11,ya,'o','11 Okt · Krisis','stok 0,53 hari','b')}${ev(17,ya,'g','17 Okt · keputusan','pembatasan','b')}
+      ${ev(4,ya,'y','Tanda','','b')}${ev(11,ya,'o','Krisis','','b')}${ev(17,ya,'g','Keputusan','','b')}
       ${br(4,11,ya+40,'r','7 hari tanda')}${br(11,17,ya+40,'r','6 hari tanpa keputusan')}
       <text class="tl0 p" x="${L}" y="${yb-30}">Dengan protokol</text><line class="tax" x1="${L}" x2="${W2-R}" y1="${yb}" y2="${yb}"/>
-      ${ev(4,yb,'y','4 Okt · Waspada','SBM','b')}${ev(11,yb,'o','11 Krisis','SAM','r')}${ev(12,yb,'g','12 Okt · usulan Pemda','≤ 24 jam','b')}${ev(13,yb,'d','13 Darurat','EGM','l')}${ev(19,yb,'n','19 Okt · Normal','turun bertahap','b')}
-      ${br(12,17,yb+40,'g','5 hari lebih cepat ke Pemda')}${Array.from({length:22},(_,k)=>[1,4,11,12,17,19,22].includes(k+1)?`<text class="xl" data-d="${k+1}" x="${f1(t.X(k+1))}" y="${H2-6}">${k+1}</text>`:'').join('')}</g>`;
+      ${ev(4,yb,'y','Waspada','','b')}${ev(11,yb,'o','Krisis','','r')}${ev(12,yb,'g','Pemda','≤ 24 jam','b')}${ev(13,yb,'d','Darurat','','l')}${ev(19,yb,'n','Normal','','b')}
+      ${br(12,17,yb+40,'g','5 hari lebih cepat')}${Array.from({length:22},(_,k)=>[1,4,11,12,17,19,22].includes(k+1)?`<text class="xl" data-d="${k+1}" x="${f1(t.X(k+1))}" y="${H2-6}">${k+1}</text>`:'').join('')}</g>`;
     s2.innerHTML=gSales+gKir+gTime;el._X=a.X;}
   return{el,enter(){hov=0;gs_=-1;},sync(){
     const k=[s1.clientWidth,s1.clientHeight,s2.clientWidth,s2.clientHeight].join();if(k!==sz){sz=k;build();hl='';}
@@ -2034,18 +2031,18 @@ function lineRoom(){
     el.classList.toggle('hl',sel.length>0);$$('[data-d]',el).forEach(e=>e.classList.toggle('sel',sel.includes(+e.dataset.d)));
     $$('.lcd',el).forEach((c,q)=>c.setAttribute('aria-pressed',S.lk===q));
     const cur=$('.l-cur',s1);if(sel.length===1&&el._X){cur.setAttribute('x1',el._X(sel[0]));cur.setAttribute('x2',el._X(sel[0]));cur.style.opacity=1;}else cur.style.opacity=0;
-    const d=sel[0];rdo.innerHTML=!d?'Arahkan ke grafik: angka harian.':g<2?`<b>${sel.length>1?sel[0]+'–'+sel.at(-1):d} Okt</b> stok ${nf(STOCK[d-1])} KL · in ${nf(IN[d-1])} · out ${nf(OUT[d-1])}`:`<b>${sel.length>1?sel[0]+'–'+sel.at(-1):d} Okt</b> stok ${de(STOCK[d-1]/NOUT)} hari · kiriman ${pct(IN[d-1],NIN)}% · ${ST[stageDay(d)]}`;}};}
+    const d=sel[0];rdo.innerHTML=!d?'':g<2?`<b>${sel.length>1?sel[0]+'–'+sel.at(-1):d} Okt</b> stok ${nf(STOCK[d-1])} KL · in ${nf(IN[d-1])} · out ${nf(OUT[d-1])}`:`<b>${sel.length>1?sel[0]+'–'+sel.at(-1):d} Okt</b> stok ${de(STOCK[d-1]/NOUT)} hari · kiriman ${pct(IN[d-1],NIN)}% · ${ST[stageDay(d)]}`;}};}
 
 /* ---------- Room: How Might We, from what Bali showed to what answers it (deck slide 4) ---------- */
-const HPB=[['4 Okt: kiriman 59%, tak ada yang bergerak',24,0],['4–10 Okt: stok 0,85–1,05 hari, tanpa status',24,0],['SPBU tolak buka 24 jam',23,1],['Pembatasan baru 17 Okt',24,1]],
- HQS=['Baca tanda lonjakan dan stok menipis lebih awal, sebagai pemicu tindakan?','Siapkan tenaga, layanan, pasokan, dan koordinasi sebelum lonjakan?'],
- HAS=[['7 indikator · 4 status','Naik cepat, turun pelan',13],['Kartu aksi berbatas waktu','Siapa, apa, paling lambat kapan',14]];
+const HPB=[['4 Okt: kiriman 59%',24,0],['4–10 Okt: tanpa status',24,0],['SPBU tolak 24 jam',23,1],['Pembatasan baru 17 Okt',24,1]],
+ HQS=['Membaca tanda dini sebagai pemicu tindakan?','Siap tenaga, pasokan, koordinasi sebelum lonjakan?'],
+ HAS=[['7 indikator · 4 status','',13],['Kartu aksi bertenggat','',14]];
 function hmwRoom(){
   const el=el_('div','env e-hmw');let sz='';
   el.innerHTML=`<svg class="wires" aria-hidden="true"></svg>
    <div class="hk h0"><small class="kick">Yang terlihat</small>${HPB.map((p,k)=>`<button class="hp" data-step="${p[1]}" data-g="${p[2]}" style="--q:${k}"><span>${esc(p[0])}</span><i>›</i></button>`).join('')}</div>
-   <div class="hk h1"><small class="kick">How might we</small>${HQS.map((q,k)=>`<button class="hq" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>How might we ${k+1}</b><span>${esc(q)}</span></button>`).join('')}</div>
-   <div class="hk h2"><small class="kick">Dijawab oleh</small>${HAS.map((a,k)=>`<button class="ha" data-step="${a[2]}" data-g="${k}" style="--q:${k}"><b>${a[0]}</b><span>${a[1]}</span><em>Lihat di Strategy ›</em></button>`).join('')}</div>`;
+   <div class="hk h1"><small class="kick">How might we</small>${HQS.map((q,k)=>`<button class="hq" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>HMW ${k+1}</b><span>${esc(q)}</span></button>`).join('')}</div>
+   <div class="hk h2"><small class="kick">Jawaban</small>${HAS.map((a,k)=>`<button class="ha" data-step="${a[2]}" data-g="${k}" style="--q:${k}"><b>${a[0]}</b><em>Strategy ›</em></button>`).join('')}</div>`;
   $$('.hq',el).forEach(b=>b.onclick=()=>{const k=+b.dataset.hm;S.hm=S.hm===k?-1:k;poke();});
   const wires=$('.wires',el);
   function wire(){const rr=el.getBoundingClientRect(),sc=rr.width/el.offsetWidth||1,loc=e=>{const r=e.getBoundingClientRect();return{l:(r.left-rr.left)/sc,r:(r.right-rr.left)/sc,y:(r.top+r.height/2-rr.top)/sc};};
@@ -2056,13 +2053,13 @@ function hmwRoom(){
     el.dataset.hm=S.hm>=0?S.hm:'';$$('[data-g]',el).forEach(e=>e.classList.toggle('on',S.hm>=0&&+e.dataset.g===S.hm));$$('.hq',el).forEach((b,q)=>b.setAttribute('aria-pressed',S.hm===q));}};}
 
 /* ---------- Room: six steps, steps 2 to 6 repeated every day (deck slide 5) ---------- */
-const CS6=[['Data masuk','ATG, transaksi QR/EDC, laporan SPBU, AI percakapan publik',0],['Baca 7 indikator','Dibandingkan dengan ambang Waspada, Krisis, Darurat',13],['SBM verifikasi','Cek lapangan dan data ≤ 30 menit',0],['Tetapkan status','Per SPBU; wilayah naik bila ≥ 5% SPBU Krisis',0],['Jalankan kartu aksi','Tindakan berbatas waktu; lapor ke atasan',14],['Komunikasi dan turun','Info satu pintu; turun 1 tahap setelah 24 jam aman',0]];
-const CEV=[['4 Okt','Waspada','BBM masuk 59%',1,[0,1,2,3],'Kiriman 59% < ambang 70% → SBM verifikasi → Waspada'],
- ['4–10 Okt','Waspada ditahan','Stok 0,85–1,05 hari',1,[1,5],'Dibaca ulang tiap hari. Stok belum aman → tetap Waspada'],
- ['11 Okt','Krisis','Stok 0,53 hari',2,[1,3,4],'Stok < 0,70 hari → Krisis · kartu aksi jalan, dipimpin SAM'],
- ['12 Okt','Usulan ke Pemda','≤ 24 jam setelah Krisis',2,[4,5],'Usulan pembatasan sampai di Pemda ≤ 24 jam'],
- ['13 Okt','Darurat','Antrean meluas',3,[1,3,4],'Antrean meluas → Darurat, dipimpin EGM'],
- ['19 Okt','Normal','Turun bertahap',0,[5],'Turun 1 tahap per 24 jam aman → Normal']];
+const CS6=[['Data masuk','ATG · QR/EDC · laporan · AI publik',0],['Baca 7 indikator','Banding dengan 3 ambang',13],['SBM verifikasi','Cek lapangan ≤ 30 menit',0],['Tetapkan status','Per SPBU · wilayah bila ≥ 5% Krisis',0],['Jalankan kartu aksi','Tindakan bertenggat',14],['Komunikasi dan turun','Satu pintu · turun per 24 jam aman',0]];
+const CEV=[['4 Okt','Waspada','BBM masuk 59%',1,[0,1,2,3],'Kiriman 59% < 70%'],
+ ['4–10 Okt','Ditahan','Stok 0,85–1,05 hari',1,[1,5],'Stok belum aman'],
+ ['11 Okt','Krisis','Stok 0,53 hari',2,[1,3,4],'Stok < 0,70 hari · SAM'],
+ ['12 Okt','Pemda','≤ 24 jam setelah Krisis',2,[4,5],'Usulan pembatasan ≤ 24 jam'],
+ ['13 Okt','Darurat','Antrean meluas',3,[1,3,4],'Antrean meluas · EGM'],
+ ['19 Okt','Normal','Turun bertahap',0,[5],'Turun 1 tahap per 24 jam aman']];
 function cycleRoom(){
   const el=el_('div','env e-cycle'),cx=362,cy=214,r=150,ang=[180,252,324,36,108],P=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)],f=p=>p.map(v=>v.toFixed(1)).join(',');
   const arc=(a,b)=>{const p=P(a+15),q=P(b-15);return`M${f(p)}A${r},${r} 0 0 1 ${f(q)}`;};
@@ -2070,8 +2067,7 @@ function cycleRoom(){
    <defs><marker id="cyh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
    <path id="cyp" class="c-rp" d="M${cx-r},${cy}A${r},${r} 0 1 1 ${cx+r},${cy}A${r},${r} 0 1 1 ${cx-r},${cy}"/>
    ${ang.map((a,k)=>`<path class="ra${k===4?' back':''}" d="${arc(a,k===4?ang[0]+360:ang[k+1])}" marker-end="url(#cyh)"/>`).join('')}
-   <text class="rl" x="${(cx+(r+30)*Math.cos(144*Math.PI/180)).toFixed(0)}" y="${(cy+(r+30)*Math.sin(144*Math.PI/180)).toFixed(0)}">diulang setiap hari</text>
-   <path class="c-in" d="M112,${cy} L${cx-r-80},${cy}" marker-end="url(#cyh)"/>
+      <path class="c-in" d="M112,${cy} L${cx-r-80},${cy}" marker-end="url(#cyh)"/>
    <g class="hub"><circle cx="${cx}" cy="${cy}" r="70"/><text class="h1" x="${cx}" y="${cy-20}"></text><text class="h2" x="${cx}" y="${cy+8}"></text><text class="h3" x="${cx}" y="${cy+30}"></text></g>
    <circle class="tok" r="9"/>
    ${[[30,cy]].concat(ang.map(P)).map((p,k)=>`<g class="c-nd" data-cs="${k}" role="button" tabindex="0" aria-label="Langkah ${k+1}: ${CS6[k][0]}" style="--q:${k}"><rect x="${(p[0]-78).toFixed(0)}" y="${(p[1]-28).toFixed(0)}" width="156" height="56" rx="28"/><text class="c-n" x="${(p[0]-54).toFixed(0)}" y="${(p[1]+10).toFixed(0)}">${k+1}</text>${CS6[k][0].split(' ').reduce((l,w)=>{const t=l[l.length-1];if(t&&(t+' '+w).length<=11)l[l.length-1]=t+' '+w;else l.push(w);return l;},[]).map((t,q,a)=>`<text class="c-t" x="${(p[0]-34).toFixed(0)}" y="${(p[1]+(q-(a.length-1)/2)*17+5).toFixed(0)}">${t}</text>`).join('')}</g>`).join('')}
@@ -2089,36 +2085,36 @@ function cycleRoom(){
     $('.h1',h).textContent=e?e[0]:'Setiap hari';$('.h2',h).textContent=e?ST[e[3]]:'naik cepat';$('.h3',h).textContent=e?(e[1]===ST[e[3]]?'status':e[1].replace(ST[e[3]]+' ','')):'turun pelan';
     $$('.c-nd',el).forEach(g=>{const k=+g.dataset.cs;g.classList.toggle('hot',!!e&&e[4].includes(k));g.classList.toggle('sel',S.cy===k);g.setAttribute('aria-pressed',S.cy===k);});
     $$('.evs button',el).forEach((b,k)=>{b.classList.toggle('on',k===S.ce);b.classList.toggle('past',S.ce>=0&&k<S.ce);});
-    const s=S.cy>=0?CS6[S.cy]:null;$('.kick',el).textContent=s?`Langkah ${S.cy+1}`:e?'Contoh Bali, Oktober 2026':'Cara kerjanya';
-    $('.ct2',el).textContent=s?s[0]:e?`${e[0]} · ${e[1]}`:'Langkah 1: data masuk. Langkah 2–6: berputar tiap hari.';
-    $('.cx2',el).textContent=s?s[1]:e?e[5]:'Naik secepat sinyal muncul. Turun 1 tahap per 24 jam aman.';
-    $('.cl2',el).innerHTML=s&&s[2]?`<button class="btn alt" data-step="${s[2]}">${s[2]===13?'Lihat 7 indikator':'Lihat kartu aksi'} ›</button>`:!s&&S.ce>=5?'<button class="btn alt" data-cyre>Putar lagi</button>':'';
+    const s=S.cy>=0?CS6[S.cy]:null;$('.kick',el).textContent=s?`Langkah ${S.cy+1}`:e?'Bali, Okt 2026':'';
+    $('.ct2',el).textContent=s?s[0]:e?`${e[0]} · ${e[1]}`:'Ketuk langkah atau tanggal';
+    $('.cx2',el).textContent=s?s[1]:e?e[5]:'';
+    $('.cl2',el).innerHTML=s&&s[2]?`<button class="btn alt" data-step="${s[2]}">${s[2]===13?'Indikator':'Kartu aksi'} ›</button>`:!s&&S.ce>=5?'<button class="btn alt" data-cyre>Putar lagi</button>':'';
     const rb=$('[data-cyre]',el);if(rb)rb.onclick=()=>runCycle(0);
     if(!run_&&!calm.matches){run_=1;tickOn(spin);}else if(calm.matches)spin(0);}};}
 
 /* ---------- Room: opportunity loss and risk (deck slide 8) ---------- */
-const RSK=[['Pasokan ke SPBU terlambat',20,9],['Panic buying',20,9],['Informasi stok simpang siur',16,6],['Pembatasan terlambat',15,8],['Operator lelah, SPBU menolak 24 jam',12,4]];
+const RSK=[['Pasokan terlambat',20,9],['Panic buying',20,9],['Info simpang siur',16,6],['Pembatasan terlambat',15,8],['Operator lelah',12,4]];
 const rkL=v=>v>=15?3:v>=10?2:v>=5?1:0,HRS=3.9e6,BBM=HRS*.28*1e4/1e9,wage=u=>9300+(18500-9300)*(u-50)/50,mrd=v=>Math.round(v).toLocaleString('id-ID');
 function riskRoom(){
   const el=el_('div','env e-risk');
-  el.innerHTML=`<section class="rc"><small class="kick">Biaya sosial · 12–17 Okt 2026</small><p class="big"><b class="cvt"></b><span class="cvs"></span></p>
+  el.innerHTML=`<section class="rc"><small class="kick">Biaya sosial · 6 hari</small><p class="big"><b class="cvt"></b><span class="cvs"></span></p>
     <div class="uv" role="group" aria-label="Nilai waktu, persen UMP Bali"><span>Nilai waktu, % UMP</span>${[[0,'50–100'],[50,'50'],[75,'75'],[100,'100']].map(u=>`<button data-uv="${u[0]}">${u[1]}</button>`).join('')}</div>
     <div class="stack" aria-hidden="true"><i class="s-w"></i><i class="s-x"></i><i class="s-b"></i></div>
-    <dl class="cmp"><div><dt><i class="dw"></i>Waktu hilang mengantre</dt><dd class="r-fw"></dd></div><div><dt><i class="db"></i>BBM terbuang saat antre</dt><dd>3,9 juta jam × 0,28 L/jam × Rp10.000 = <b>Rp11 M</b></dd></div></dl></section>
-   <section class="rr"><header><small class="kick">Risiko utama SPBU · skor 1–25</small><div class="r-tg" role="group" aria-label="Sebelum atau sesudah protokol"><button data-rk="0">Sebelum</button><button data-rk="1">Sesudah protokol</button></div></header>
+    <dl class="cmp"><div><dt><i class="dw"></i>Waktu antre · 3,9 juta jam</dt><dd class="r-fw"></dd></div><div><dt><i class="db"></i>BBM terbuang</dt><dd><b>Rp11 M</b></dd></div></dl></section>
+   <section class="rr"><header><small class="kick">Risiko · skor 1–25</small><div class="r-tg" role="group" aria-label="Sebelum atau sesudah protokol"><button data-rk="0">Sebelum</button><button data-rk="1">Sesudah</button></div></header>
     ${RSK.map((x,q)=>`<div class="rw" style="--q:${q}"><span class="rn">${x[0]}</span><span class="rt"><i class="ghost" style="--w:${x[1]/25}"></i><i class="r-bar"></i></span><b class="rv2"></b></div>`).join('')}</section>
-   <section class="rp2"><small class="kick">Biaya bagi Pertamina</small><ul><li><b>Darurat:</b> +15 mobil tangki, kapal, lembur</li><li><b>Cadangan:</b> 11 → 15 hari, ±12 ribu KL</li><li><b>Reputasi:</b> maaf Dirut; kontrak distribusi diperiksa</li></ul></section>
-   <section class="rz"><b>Biaya protokol ≈ nol.</b> Data ATG dan QR sudah ada. Jam operasi tambahan: SPBU, sesuai kontrak.</section>`;
+   <section class="rp2"><small class="kick">Biaya Pertamina saat krisis</small><ul><li><b>+15</b> mobil tangki</li><li><b>11 → 15</b> hari cadangan</li><li><b>Reputasi</b> tertekan</li></ul></section>
+   <section class="rz"><b>Biaya protokol ≈ nol.</b> Data sudah ada.</section>`;
   $$('[data-uv]',el).forEach(b=>b.onclick=()=>{S.uv=+b.dataset.uv;poke();});
   $$('[data-rk]',el).forEach(b=>b.onclick=()=>{S.rk=+b.dataset.rk;poke();});
   return{el,sync(){const u=S.uv||0,lo=HRS*wage(50)/1e9,hi=HRS*wage(100)/1e9,w=u?HRS*wage(u)/1e9:0,M=90;
     $('.cvt',el).textContent=u?`Rp${mrd(w+BBM)} miliar`:`Rp${mrd(lo+BBM)}–${mrd(hi+BBM)} miliar`;
-    $('.cvs',el).textContent=u?`nilai waktu ${u}% UMP Bali, Rp${nf(Math.round(wage(u)/100)*100)} per jam`:'ditanggung masyarakat';
-    $('.r-fw',el).innerHTML=u?`3,9 juta jam × Rp${nf(Math.round(wage(u)/100)*100)} = <b>Rp${mrd(w)} M</b>`:`3,9 juta jam × Rp9.300–18.500 = <b>Rp${mrd(lo)}–${mrd(hi)} M</b>`;
+    $('.cvs',el).textContent=u?`Rp${nf(Math.round(wage(u)/100)*100)} per jam`:'ditanggung masyarakat';
+    $('.r-fw',el).innerHTML=u?`<b>Rp${mrd(w)} M</b>`:`<b>Rp${mrd(lo)}–${mrd(hi)} M</b>`;
     const st=$('.stack',el);st.style.setProperty('--b',BBM/M);st.style.setProperty('--w',(u?w:lo)/M);st.style.setProperty('--x',u?0:(hi-lo)/M);
     $$('[data-uv]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.uv===u));
     const a=!!S.rk;el.classList.toggle('after',a);$$('[data-rk]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rk===(a?1:0)));
-    $$('.rw',el).forEach((r,q)=>{const v=a?RSK[q][2]:RSK[q][1];r.style.setProperty('--v',v/25);r.dataset.l=rkL(v);$('.rv2',r).innerHTML=a?`${v}<small>dari ${RSK[q][1]}</small>`:`${v}`;});}};}
+    $$('.rw',el).forEach((r,q)=>{const v=a?RSK[q][2]:RSK[q][1];r.style.setProperty('--v',v/25);r.dataset.l=rkL(v);$('.rv2',r).innerHTML=a?`<small>${RSK[q][1]} →</small>${v}`:`${v}`;});}};}
 
 /* ---------- Room: the lab. One illustrative "rawan" station, hour by hour, 4 to 20 October.
    Tanpa = what happened (24 h with tired crews from 14 Oct, restriction 17 Oct); Dengan = the protocol's cards fire on their deadlines. ---------- */
@@ -2183,19 +2179,19 @@ function labPanel(){const el=$('.labp');if(!el||el.dataset.on)return;el.dataset.
   const ax=$('.lp-ax',el);
   function sync(){chart();const R=LS.mode===0?LS.A:LS.B,t=LS.t,Q=R.Q[t],sd=R.S[t],st=R.st[t],d=LAB.D0+Math.floor(t/24);
     $('.ph',svg).setAttribute('transform',`translate(${X(t).toFixed(1)} 0)`);el.dataset.st=LS.mode?st:'x';
-    $('.lp-pn',el).textContent=LS.mode?['Normal','Waspada','Krisis','Darurat'][st]:'Tanpa tahap';$('.lp-pr',el).textContent=LS.mode?['Pengawas SPBU','SBM memimpin','SAM memimpin','EGM memimpin'][st]:'menunggu pengalaman';
-    $('.lp-ck b',el).textContent=hm(t);$('.lp-ck span',el).textContent=LS.mode===2?'Bandingkan':LS.mode?'Dengan protokol':'Tanpa protokol';
+    $('.lp-pn',el).textContent=LS.mode?['Normal','Waspada','Krisis','Darurat'][st]:'Tanpa tahap';$('.lp-pr',el).textContent=LS.mode?['Pengawas','SBM','SAM','EGM'][st]:'';
+    $('.lp-ck b',el).textContent=hm(t);$('.lp-ck span',el).textContent='';
     const lv=sd<.33?3:sd<.7?2:sd<.9?1:0;$('.lp-s',el).textContent=de(sd)+' hari';$('.lp-s',el).dataset.l=lv;$('.lp-q',el).textContent=jt(Q);$('.lp-w',el).textContent=Q<1?'0':R.W[t]<1?Math.round(R.W[t]*60)+' mnt':de1(R.W[t])+' jam';
     const empty=sd*LAB.DV*8<8.5,P=R.pemda||{},rs=LS.mode?P.laku!=null&&t>=P.laku:t>=(17-LAB.D0)*24+6;
     $('.lp-fl',el).innerHTML=(!R.open[t]?'<span class="c">Tutup malam</span>':'')+(R.open[t]&&empty?'<span class="e">Stok habis</span>':'')+(rs?'<span class="r">Ganjil-genap</span>':'');
-    let ch='';if(LS.mode){ch=R.cards.filter(c=>c[0]<=t).slice(-2).reverse().map(([h0,f,c])=>`<div class="lp-ac" style="--sc:var(--s${'xWKD'.indexOf(c[0][0])})"><b>${c[0]} · ${c[1]}</b><span>${c[2]} · ≤ ${c[3]<1?'30 mnt':c[3]+' jam'} · <em class="${t>=f?'ok':'run'}">${t>=f?'✓ '+hm(f):'sisa '+(f-t)+' jam'}</em></span></div>`).join('')||'<p class="lp-no">Belum ada kartu berjalan.</p>';}
-    else ch=LS.A.ev.filter(e=>e[0]<=t).slice(-2).reverse().map(e=>`<div class="lp-ac lg"><b>${e[1]}</b><span>${hm(e[0])} · tanpa kartu aksi</span></div>`).join('')||'<p class="lp-no">Belum ada kejadian.</p>';
+    let ch='';if(LS.mode){ch=R.cards.filter(c=>c[0]<=t).slice(-2).reverse().map(([h0,f,c])=>`<div class="lp-ac" style="--sc:var(--s${'xWKD'.indexOf(c[0][0])})"><b>${c[0]} · ${c[1]}</b><span>${c[2]} · ≤ ${c[3]<1?'30 mnt':c[3]+' jam'} · <em class="${t>=f?'ok':'run'}">${t>=f?'✓ '+hm(f):'sisa '+(f-t)+' jam'}</em></span></div>`).join('')||'<p class="lp-no">—</p>';}
+    else ch=LS.A.ev.filter(e=>e[0]<=t).slice(-2).reverse().map(e=>`<div class="lp-ac lg"><b>${e[1]}</b><span>${hm(e[0])}</span></div>`).join('')||'<p class="lp-no">—</p>';
     const cd=$('.lp-cards',el);if(cd.dataset.k!==ch){cd.innerHTML=ch;cd.dataset.k=ch;}
-    const L=[P.usul,P.putus,LS.mode?P.laku:(17-LAB.D0)*24+6];$$('.lp-flow p',el).forEach((p,k)=>{const h=L[k];p.classList.toggle('on',h!=null&&t>=h);$('span',p).textContent=h!=null?hm(h):LS.mode?'menunggu':k?'—':'tidak tercatat';});
+    const L=[P.usul,P.putus,LS.mode?P.laku:(17-LAB.D0)*24+6];$$('.lp-flow p',el).forEach((p,k)=>{const h=L[k];p.classList.toggle('on',h!=null&&t>=h);$('span',p).textContent=h!=null?hm(h):LS.mode?'…':'—';});
     const M=r=>({q:r.Q.slice(0,t+1).reduce((x,y)=>x+y,0),w:Math.max(...r.W.slice(0,t+1)),e:r.S.slice(0,t+1).filter(v=>v*LAB.DV*8<8.5).length}),a=M(LS.A),b=M(LS.B),
       wt=v=>v<1?Math.round(v*60)+' mnt':de1(v)+' jam',rp=q=>q<1?'—':`Rp${jt(q*9300/1e6)}–${jt(q*18500/1e6)} jt`,
       cell=(l,va,vb)=>`<p><small>${l}</small>${LS.mode===2?`<b class="o">${va}</b><b>${vb}</b>`:`<b>${LS.mode?vb:va}</b>`}</p>`;
-    $('.lp-met',el).innerHTML=cell('Jam antre',jt(a.q),jt(b.q))+cell('Tunggu terlama',wt(a.w),wt(b.w))+cell('Stok habis',a.e+' jam',b.e+' jam')+cell('Nilai waktu hilang',rp(a.q),rp(b.q));
+    $('.lp-met',el).innerHTML=cell('Jam antre',jt(a.q),jt(b.q))+cell('Tunggu maks',wt(a.w),wt(b.w))+cell('Stok habis',a.e+' jam',b.e+' jam')+cell('Nilai waktu',rp(a.q),rp(b.q));
     if(S.i===21){S.day=d;wake();}}
   LS.sync=sync;sync();}
 let lbSent='';function labUI(){if(LIVE&&LIVE.role==='op'){const k=JSON.stringify([LS.mode,LS.play?1:0,LS.sp,LS.play?-1:LS.t,LV]);if(k!==lbSent){lbSent=k;liveTell({k:'lab',LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}});}}press('#lmode button',b=>+b.dataset.lm===LS.mode);const p=$('#lplay');if(p){p.textContent=LS.play?'Jeda':LS.t>=LAB.HH-1?'Ulang ▶':'Jalan ▶';}press('#lsp button',b=>+b.dataset.s===LS.sp);

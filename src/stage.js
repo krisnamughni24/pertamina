@@ -106,7 +106,7 @@ function photoRoom(){
 function loopRoom(){
   const el=el_('div','env e-loop');let fs=0,paths,pt,dots,L,Lt,lp,td,gl,gm,gt,gmt,ctr,lab,vd2;const ns='http://www.w3.org/2000/svg';
   const cx=360,cy=215,rx=228,ry=150,draw=F=>{fs=F;const P=a=>[cx+rx*Math.cos(a*Math.PI/180),cy+ry*Math.sin(a*Math.PI/180)],f=p=>p.map(v=>v.toFixed(1)).join(',');
-  const N=[['Antrean dan SPBU kosong',-90],['Khawatir, kabar beredar',0],['Isi penuh, beli lebih sering',90],['Stok SPBU',180]];
+  const N=[['Antrean, SPBU kosong',-90],['Khawatir',0],['Isi penuh',90],['Stok SPBU',180]];
   const E=N.map((n,k)=>{const a=n[1]+22,b=N[(k+1)%4][1]+(k===3?360:0)-22;return{d:`M${f(P(a))}A${rx},${ry} 0 0 1 ${f(P(b))}`,m:P((a+b)/2),s:['+','+','−','−'][k]};});
   el.innerHTML=`<svg viewBox="0 0 720 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
    <defs><marker id="ahl" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="mkl" d="M0 0L10 5L0 10z"/></marker><marker id="aht" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="mkt" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -114,13 +114,13 @@ function loopRoom(){
    <path class="ed tr" id="edt" d="M132,402 L132,246" marker-end="url(#aht)"/><g class="trk"><rect x="57" y="402" width="150" height="34" rx="9"/><text x="132" y="425">Kiriman truk</text></g>
    <g class="ctr"><path class="cr" d="M${cx+34},${cy} A34,34 0 1 1 ${cx},${cy-34}" marker-end="url(#ahl)"/><text class="R" x="${cx}" y="${cy+12}">R</text><text class="lab" x="${cx}" y="${cy+66}">Lingkaran antrean</text></g>
    ${N.map((n,k)=>{const p=P(n[1]),w=n[0].length*F*.56+34,h=F*2.5;return`<g class="nd n${k}" style="font-size:${F}px"><rect x="${(p[0]-w/2).toFixed(0)}" y="${(p[1]-h/2).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="${(h/2).toFixed(0)}"/><text x="${p[0].toFixed(0)}" y="${(p[1]+F*.38).toFixed(0)}">${n[0]}</text></g>`;}).join('')}
-   <g class="gauge"><rect class="gb" x="20" y="92" width="34" height="96" rx="7"/><rect class="gl" x="23" width="28" rx="5"/><path class="gm" d="M14,0H60"/><text class="gt" x="37" y="80"></text><text class="gmt" x="64" y="0">10 Okt: 2.585 KL</text></g>
+   <g class="gauge"><rect class="gb" x="20" y="92" width="34" height="96" rx="7"/><rect class="gl" x="23" width="28" rx="5"/><path class="gm" d="M14,0H60"/><text class="gt" x="37" y="80"></text><text class="gmt" x="64" y="0"></text></g>
    <g class="iv i0"><path d="M${f(P(-45))}m-16,-16l32,32"/><rect x="500" y="22" width="200" height="38" rx="10"/><text x="600" y="47">Pesan resmi satu pintu</text></g>
    <g class="iv i1"><path d="M${f(P(45))}m-16,16l32,-32"/><rect x="490" y="392" width="226" height="38" rx="10"/><text x="603" y="417">Kuota QR, pembatasan Pemda</text></g>
-   <g class="wq"><rect x="476" y="-12" width="244" height="52" rx="14"/><text class="w1" x="490" y="8">Diteruskan berkali-kali</text><text class="w2" x="490" y="29">“BBM habis, isi penuh sekarang!”</text></g>
+   <g class="wq"><rect x="476" y="-4" width="244" height="36" rx="14"/><text class="w2" x="490" y="19">“BBM habis, isi penuh sekarang!”</text></g>
    <g class="fl"><rect x="520" y="380" width="194" height="54" rx="14"/><text class="f1" x="617" y="403">15 → 40 liter</text><text class="f2" x="617" y="423">per pengisian · penjualan +35%</text></g>
    <g class="dots"></g></svg>
-   <blockquote class="q">“Seperti menyiram air di pasir.”<small>Retail Business Support, 30 Nov 2026</small></blockquote><p class="vd2"></p>`;
+   <blockquote class="q">“Seperti menyiram air di pasir.”<small>Retail, Nov 2026</small></blockquote><p class="vd2"></p>`;
   paths=[0,1,2,3].map(k=>$('#ed'+k,el));pt=$('#edt',el);dots=$('.dots',el);L=paths.map(p=>p.getTotalLength());Lt=pt.getTotalLength();
   const mk=(n,c)=>Array.from({length:n},()=>{const d=document.createElementNS(ns,'circle');d.setAttribute('r',c?5.5:4.5);d.setAttribute('class',c||'');dots.append(d);return d;});
   lp=mk(16);td=mk(5,'tdot');gl=$('.gl',el);gm=$('.gm',el);gt=$('.gt',el);gmt=$('.gmt',el);ctr=$('.ctr .cr',el);lab=$('.lab',el);vd2=$('.vd2',el);};
@@ -149,36 +149,36 @@ function timeRoom(){
   return{el,sync(i){const go=i===9&&!!S.done;el.classList.toggle('go',go);}};}
 
 /* ---------- Room: the control panel of seven indicators ---------- */
-const LAP=['Laporan harian ke SBM','SBM lapor SAM ≤ 30 menit','SAM lapor EGM Regional ≤ 30 menit','EGM lapor Pertamina Pusat ≤ 60 menit'],GRUL=['1 sinyal → Waspada','Bisa sendiri → Krisis','Menegaskan dampak'];
-const gcol=g=>`<section class="gc" data-g="${g}"><header><i class="lamp"></i><div><b>${'ABC'[g]} · ${GRP[g]}</b><small>${GRUL[g]}</small></div></header>${IND.map((n,q)=>GI[q]!==g?'':`<button class="ti" data-q="${q}"><span class="no">${q+1}</span><span class="nm">${n[0]}</span><span class="lv"><i></i><i></i><i></i><i></i></span><span class="th3">${[1,2,3].map(L=>`<i data-l="${L}">${esc(n[1+L].split(' · ')[0])}</i>`).join('')}</span></button>`).join('')}</section>`;
+const LAP=['lapor harian','lapor ≤ 30 mnt','lapor ≤ 30 mnt','lapor ≤ 60 mnt'],GRUL=['1 sinyal → Waspada','Sendiri → Krisis',''],GRS=['Permintaan','Pasokan','Dampak'],INS=['Volume/transaksi','Frekuensi beli','Laporan + AI publik','Beban layanan','Stok SPBU','Waktu tunggu','SPBU kosong'];
+const gcol=g=>`<section class="gc" data-g="${g}"><header><i class="lamp"></i><div><b>${'ABC'[g]} · ${GRS[g]}</b>${GRUL[g]?`<small>${GRUL[g]}</small>`:''}</div></header>${IND.map((n,q)=>GI[q]!==g?'':`<button class="ti" data-q="${q}"><span class="no">${q+1}</span><span class="nm">${INS[q]}</span><span class="lv"><i></i><i></i><i></i><i></i></span><span class="th3">${[1,2,3].map(L=>`<i data-l="${L}">${esc(n[1+L].split(' · ')[0])}</i>`).join('')}</span></button>`).join('')}</section>`;
 function panelRoom(){
   const el=el_('div','env e-panel');
-  el.innerHTML=`<div class="grp"><div class="ld le"><p class="lh"><b>Leading</b> sebelum antrean · bertindak lebih awal</p><div class="gcs">${gcol(0)}${gcol(1)}</div></div><div class="ld la"><p class="lh"><b>Lagging</b> saat antrean · menegaskan dampak</p><div class="gcs">${gcol(2)}</div></div></div>
+  el.innerHTML=`<div class="grp"><div class="ld le"><p class="lh"><b>Leading</b></p><div class="gcs">${gcol(0)}${gcol(1)}</div></div><div class="ld la"><p class="lh"><b>Lagging</b></p><div class="gcs">${gcol(2)}</div></div></div>
   <aside class="tower"><small>Status SPBU</small><b class="tn"></b><p class="tl"></p><button class="next24 btn alt">Maju 24 jam</button></aside><p class="why"></p>`;
   $$('.ti',el).forEach(b=>b.onclick=()=>{const q=+b.dataset.q;bump(q,(S.lv[q]+1)%4);});
   return{el,sync(){const l=S.lv,g=groups(l);
     $$('.ti',el).forEach(b=>{const q=+b.dataset.q,v=l[q];b.dataset.l=v;$$('.lv i',b).forEach((e,k)=>e.classList.toggle('on',k<=v));$$('.th3 i',b).forEach(e=>e.classList.toggle('on',+e.dataset.l===v));b.setAttribute('aria-label',`${IND[q][0]}: ${v?ST[v]:'di bawah ambang'}`);});
     $$('.gc',el).forEach((s,k)=>s.dataset.l=g[k]);
-    const t=$('.tower',el);t.dataset.l=S.stage;$('.tn',t).textContent=ST[S.stage];$('.tl',t).innerHTML=`Dipimpin <b>${LEAD[S.stage]}</b><br>${LAP[S.stage]}`;$('.why',el).textContent=S.why||'';}};}
+    const t=$('.tower',el);t.dataset.l=S.stage;$('.tn',t).textContent=ST[S.stage];$('.tl',t).innerHTML=`<b>${LEAD[S.stage]}</b> · ${LAP[S.stage]}`;$('.why',el).textContent=S.why||'';}};}
 
 /* ---------- Room: the action cards of deck slide 7, one status at a time (scene 14) ---------- */
 // each line: [deadline, action, who, minutes after the status is declared (0 = preparation or trigger)]
-const CK=[[['Harian','Pesan BBM menurut titik pesan ulang','Pengawas',0],['Siapkan','Personel 24 jam dan pool operator','Pengawas',0],['Siapkan','Tetapkan SPBU penyangga','SBM',0],['Siapkan','Kesepakatan awal dengan Pemda','SAM',0]],
- [['≤ 30 mnt','SBM cek laporan dan AI; nyatakan status','SBM',30],['≤ 2 jam','Pencegahan: koordinasi S&D, percepatan kapal atau RAE','SBM, S&D',120],['≤ 6 jam','Pencegahan: cek SPBU siap 24 jam dan penyangga','SBM',360],['≤ 12 jam','Pesan resmi siap; info awal ke Pemda','SAM',720]],
- [['≤ 2 jam','Alokasi ulang kiriman ke SPBU rawan','SAM, S&D',120],['≤ 6 jam','SPBU rawan buka 24 jam; arahkan ke penyangga','SAM',360],['≤ 6 jam','Kuota per kendaraan via QR','Retail',360],['≤ 24 jam','Usulan pembatasan ke Pemda','SAM, EGM',1440]],
- [['≤ 6 jam','Kiriman darurat dari terminal lain','EGM, S&D',360],['Pemicu','24 jam > 2 hari → Pertamina tambah operator','Pertamina',0],['≤ 12 jam','Satu juru bicara; info stok terbuka','EGM',720],['Harian','Pembatasan mengikuti keputusan Pemda','Pemda',1440]]];
+const CK=[[['Harian','Pesan BBM rutin','Pengawas',0],['Siapkan','Personel 24 jam','Pengawas',0],['Siapkan','SPBU penyangga','SBM',0],['Siapkan','Kesepakatan Pemda','SAM',0]],
+ [['≤ 30 mnt','Cek laporan + AI; nyatakan status','SBM',30],['≤ 2 jam','Percepat kapal atau RAE','SBM, S&D',120],['≤ 6 jam','Cek SPBU 24 jam dan penyangga','SBM',360],['≤ 12 jam','Pesan resmi; info Pemda','SAM',720]],
+ [['≤ 2 jam','Alokasi ulang ke SPBU rawan','SAM, S&D',120],['≤ 6 jam','SPBU rawan buka 24 jam','SAM',360],['≤ 6 jam','Kuota QR per kendaraan','Retail',360],['≤ 24 jam','Usulan pembatasan ke Pemda','SAM, EGM',1440]],
+ [['≤ 6 jam','Kiriman darurat terminal lain','EGM, S&D',360],['Pemicu','24 jam > 2 hari → tambah operator','Pertamina',0],['≤ 12 jam','Satu juru bicara','EGM',720],['Harian','Pembatasan sesuai Pemda','Pemda',1440]]];
 const KC=[{t:'Normal',ld:'Pengawas SPBU',lp:'Harian',pm:'Persiapan',when:'Masa normal',full:24,ico:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'},
- {t:'Waspada',ld:'SBM',lp:'≤ 30 menit',pm:'1 sinyal',when:'4 Okt, sejak status',full:12,ico:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'},
- {t:'Krisis',ld:'SAM',lp:'≤ 30 menit',pm:'Indikator 4/5 atau 2 kelompok',when:'11 Okt, sejak status',full:24,ico:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'},
- {t:'Darurat',ld:'EGM',lp:'≤ 60 menit',pm:'Indikator 4/5 Darurat',when:'13 Okt, sejak status',full:24,ico:'<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16v.5"/>'}];
+ {t:'Waspada',ld:'SBM',lp:'≤ 30 mnt',pm:'1 sinyal',when:'4 Okt',full:12,ico:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'},
+ {t:'Krisis',ld:'SAM',lp:'≤ 30 mnt',pm:'Ind. 4/5 · 2 kelompok',when:'11 Okt',full:24,ico:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'},
+ {t:'Darurat',ld:'EGM',lp:'≤ 60 mnt',pm:'Ind. 4/5',when:'13 Okt',full:24,ico:'<path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M12 8v5M12 16v.5"/>'}];
 function cardRoom(){
   const el=el_('div','env e-card');let at=-1;
   el.innerHTML=`<article class="kc"></article><div class="xtra"></div>`;
   const kc=$('.kc',el),xt=$('.xtra',el);let fg=null,ct=null;
   return{el,enter(){const k=S.ks||0;at=k;const c=KC[k],R=CK[k];el.dataset.l=k;
-    kc.innerHTML=`<header><svg viewBox="0 0 24 24">${c.ico}</svg><div class="kt2"><b>${c.t}</b><small>${c.when}</small></div><span class="hck"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" pathLength="100"/></svg><b class="ct"></b></span></header><dl><div><dt>Pemicu</dt><dd>${c.pm}</dd></div><div><dt>Pemimpin</dt><dd><b>${c.ld}</b></dd></div><div><dt>Lapor</dt><dd>${c.lp}</dd></div></dl><ol>${R.map((r,q)=>`<li data-k="${q}"><i class="ck"></i><span class="pl">${r[0]}</span><span class="tx">${esc(r[1])}</span><span class="by">${r[2]}</span></li>`).join('')}</ol><footer><b>Komunikasi:</b> kuota dan layanan 24 jam = pengaturan antrean, bukan kelangkaan.</footer>`;
+    kc.innerHTML=`<header><svg viewBox="0 0 24 24">${c.ico}</svg><div class="kt2"><b>${c.t}</b><small>${c.when}</small></div><span class="hck"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" pathLength="100"/></svg><b class="ct"></b></span></header><dl><div><dt>Pemicu</dt><dd>${c.pm}</dd></div><div><dt>Pemimpin</dt><dd><b>${c.ld}</b></dd></div><div><dt>Lapor</dt><dd>${c.lp}</dd></div></dl><ol>${R.map((r,q)=>`<li data-k="${q}"><i class="ck"></i><span class="pl">${r[0]}</span><span class="tx">${esc(r[1])}</span><span class="by">${r[2]}</span></li>`).join('')}</ol><footer><b>Pesan:</b> kuota = pengaturan, bukan kelangkaan.</footer>`;
     fg=$('.fg',kc);ct=$('.ct',kc);$$('li',kc).forEach(li=>li.onclick=()=>{halt();S.step=+li.dataset.k;showClock();});
-    xt.innerHTML=k===2?`<div class="papan"><b>Informasi stok resmi</b><p><span>Pertalite</span><i class="y">Tersedia</i></p><p><span>Pertamax</span><i class="y">Tersedia</i></p><p><span>Kuota</span><i>… liter per kendaraan</i></p><small>Diperbarui tiap 6 jam</small></div><div class="surat"><small>Kepada Pemerintah Provinsi Bali</small><b>Usulan pembatasan pembelian BBM</b><p>Data stok per wilayah terlampir.</p><small>12 Oktober 2026 · SAM, EGM</small></div>`:'';},
+    xt.innerHTML=k===2?`<div class="papan"><b>Informasi stok resmi</b><p><span>Pertalite</span><i class="y">Tersedia</i></p><p><span>Pertamax</span><i class="y">Tersedia</i></p><p><span>Kuota</span><i>… liter per kendaraan</i></p><small>Diperbarui tiap 6 jam</small></div><div class="surat"><small>Kepada Pemerintah Provinsi Bali</small><b>Usulan pembatasan pembelian BBM</b><small>12 Oktober 2026 · SAM, EGM</small></div>`:'';},
     sync(){if(at!==(S.ks||0))this.enter();const k=at,R=CK[k],s=Math.min(S.step,R.length-1),m=R[s][3],c=KC[k];
       $$('li',kc).forEach((li,q)=>{li.classList.toggle('done',q<=s);li.classList.toggle('cur',q===s);});
       fg.style.strokeDasharray=`${m?Math.min(100,m/(c.full*60)*100).toFixed(1):(k===0?100:0)} 100`;ct.textContent=m?(m<60?`${m} menit`:`${m/60} jam`):R[s][0];
@@ -187,16 +187,16 @@ function cardRoom(){
 /* ---------- Room: before and after, four numbers ---------- */
 /* ---------- Room: the price of the queue, actual vs protocol (group simulation) ---------- */
 // Figures are the group's model results as reported in the deck; none are computed here.
-const SG={a:{k:'Simulasi 1 · Aktual',h:39,hv:'3,9 juta',cv:'Rp47–83 miliar'},b:{k:'Simulasi 2 · Dengan protokol',h:20,hv:'2,0 juta',cv:'Rp24–43 miliar',sv:'hemat Rp23–40 miliar'},
-  s1:{k:'Uji kepekaan · lonjakan hanya turun 25%',h:25,hv:'2,5 juta',cv:'Rp30–53 miliar',sv:'jam tunggu −36%'},s2:{k:'Uji kepekaan · + pesanan 10% saat Waspada'}};
-const SM=[{t:'Rata-rata tunggu di hari puncak',a:'2,0 jam',b:'1,5 jam',r:.75,d:'−24%'},{t:'Hari krisis',n:'stok < 0,70 hari atau tunggu ≥ 1 jam',a:'6 hari',b:'3 hari',r:.5,d:'−3 hari',c:'0 hari',cr:0},{t:'Hari-SPBU kosong',n:'214 SPBU × 22 hari',a:'349',b:'229',r:229/349,d:'−34%'}];
+const SG={a:{k:'Aktual',h:39,hv:'3,9 juta',cv:'Rp47–83 miliar'},b:{k:'Dengan protokol',h:20,hv:'2,0 juta',cv:'Rp24–43 miliar',sv:'hemat Rp23–40 miliar'},
+  s1:{k:'Kepekaan · lonjakan −25%',h:25,hv:'2,5 juta',cv:'Rp30–53 miliar',sv:'jam tunggu −36%'},s2:{k:'Kepekaan · pesanan +10%'}};
+const SM=[{t:'Tunggu, hari puncak',a:'2,0 jam',b:'1,5 jam',r:.75,d:'−24%'},{t:'Hari krisis',a:'6 hari',b:'3 hari',r:.5,d:'−3 hari',c:'0 hari',cr:0},{t:'Hari-SPBU kosong',a:'349',b:'229',r:229/349,d:'−34%'}];
 function kpiRoom(){
   const el=el_('div','env e-kpi');S.sv=S.sv||0;
-  el.innerHTML=`<header><small class="kk">Model simulasi kelompok · Bali, 1–22 Okt 2026</small><b class="kh"></b></header>
-  <div class="hero"><div class="hrs"><div class="tiles" aria-hidden="true">${Array.from({length:39},(_,k)=>`<i style="--k:${k}"></i>`).join('')}</div><p><b class="hv"></b><span>jam konsumen mengantre, 12–17 Okt</span></p></div>
-   <div class="cost"><small>Biaya sosial</small><b class="cv"></b><span>waktu antre dan BBM terbuang, ditanggung masyarakat</span><em class="save"></em></div><p class="na"><span>Tidak dihitung pada uji ini</span></p></div>
+  el.innerHTML=`<header><small class="kk">Model kelompok · Bali</small><b class="kh"></b></header>
+  <div class="hero"><div class="hrs"><div class="tiles" aria-hidden="true">${Array.from({length:39},(_,k)=>`<i style="--k:${k}"></i>`).join('')}</div><p><b class="hv"></b><span>jam antre</span></p></div>
+   <div class="cost"><small>Biaya sosial</small><b class="cv"></b><em class="save"></em></div><p class="na"><span>Tidak dihitung pada uji ini</span></p></div>
   ${SM.map((m,q)=>`<div class="kr" style="--q:${q}"><p class="kl">${m.t}${m.n?` <small>${m.n}</small>`:''}</p><div class="kb"><i class="kbar"></i></div><p class="kv"><b class="va">${m.a}</b><b class="vb">${m.b}</b><em>${m.d}</em></p></div>`).join('')}
-  <div class="sens"><small>Uji kepekaan</small><button data-s="1">Lonjakan hanya turun 25%</button><button data-s="2">+ pesanan 10% saat Waspada</button></div>`;
+  <div class="sens"><small>Uji kepekaan</small><button data-s="1">Lonjakan −25%</button><button data-s="2">Pesanan +10%</button></div>`;
   $$('.sens button',el).forEach(b=>b.onclick=()=>{const v=+b.dataset.s;S.sv=S.sv===v?0:v;S.prot=1;showProt();});
   const tiles=$$('.tiles i',el),rows=$$('.kr',el);
   return{el,sync(){const p=!!S.prot,v=p?S.sv||0:0,g=p?SG[v?'s'+v:'b']:SG.a,live=g.h!=null;
@@ -248,37 +248,36 @@ function planRoom(){
 /* ---------- Room: the decision sheet ---------- */
 function signRoom(){
   const el=el_('div','env e-sign'),lb=$$('#dec label');
-  el.innerHTML=`<article class="doc"><header><small>Lembar persetujuan</small><b>Protokol Pengendalian Krisis SPBU, versi 1</b></header><ol>${lb.map((l,k)=>`<li data-k="${k}"><span class="no">${k+1}</span><span class="tx">${esc([...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim())}</span><span class="pf"><svg viewBox="0 0 90 34"><path pathLength="200" d="M4 24c8-14 14-18 16-12s-4 14 2 12 10-16 16-14-2 14 4 12 12-10 18-8 8 6 14 2"/></svg><em>Setuju</em></span></li>`).join('')}</ol><footer><p class="pr2"></p><div class="lit">Jalur keputusan menyala. Uji coba bayangan dapat dimulai.</div></footer></article>`;
-  $$('li',el).forEach(li=>li.onclick=()=>$('#k'+(+li.dataset.k+1)).click());
-  return{el,sync(){const n=S.ok.filter(Boolean).length;$$('li',el).forEach((li,k)=>li.classList.toggle('on',!!S.ok[k]));el.classList.toggle('all',n===4);$('.pr2',el).textContent=n?`${n} dari 4 disetujui`:'Ketuk setiap baris untuk menyetujuinya.';}};}
+  el.innerHTML=`<article class="doc"><header><small>Lembar persetujuan</small><b>Protokol v1</b></header><ol>${lb.map((l,k)=>`<li data-k="${k}" role="switch" tabindex="0" aria-checked="false"><span class="no">${k+1}</span><span class="tx">${esc([...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim())}</span><span class="pf"><svg viewBox="0 0 90 34"><path pathLength="200" d="M4 24c8-14 14-18 16-12s-4 14 2 12 10-16 16-14-2 14 4 12 12-10 18-8 8 6 14 2"/></svg><em>Setuju</em></span></li>`).join('')}</ol><footer><p class="pr2" aria-live="polite"></p><div class="lit">Jalur keputusan menyala.</div></footer></article>`;
+  $$('li',el).forEach(li=>{li.onclick=()=>$('#k'+(+li.dataset.k+1)).click();li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click();}};});
+  return{el,sync(){const n=S.ok.filter(Boolean).length;$$('li',el).forEach((li,k)=>{li.classList.toggle('on',!!S.ok[k]);li.setAttribute('aria-checked',!!S.ok[k]);});el.classList.toggle('all',n===4);$('.pr2',el).textContent=n?`${n}/4 disetujui`:'Ketuk untuk setuju';}};}
 
 /* ---------- Room: Kepner-Tregoe, starting from what did not happen (deck slide 2) ---------- */
-const KT=[['Apa','BBM habis lama · pasokan normal sejak 12 Okt, hingga 154%','Pasokan tipis 4–11 Okt → antrean berlanjut saat pasokan normal',24],
- ['Di mana','Lonjakan terjadwal (Lebaran, Nataru) · ada Satgas','Gangguan mendadak di SPBU',4],
- ['Kapan','Setelah pembatasan 17 Okt','13–17 Okt · puncak 14–15',8],
- ['Sejauh apa','Semua SPBU siap','13 hari · antre 4–8 jam · SPBU tolak buka 24 jam',16]];
+const KT=[['Apa','Pasokan kurang · in hingga 154%','Stok tipis 4–11 Okt → antrean bertahan',24],
+ ['Di mana','Lonjakan terjadwal','Gangguan mendadak',4],
+ ['Kapan','Setelah 17 Okt','13–17 Okt',8],
+ ['Sejauh apa','SPBU siap','13 hari · antre 4–8 jam',16]];
 function ktRoom(){
   const el=el_('div','env e-kt');
-  el.innerHTML=`<small class="kick">Analisis Kepner-Tregoe · dimulai dari yang tidak terjadi</small>
-  <div class="ktg" role="table" aria-label="Kepner-Tregoe: IS NOT dan IS">
-   <div class="kx k-h" role="row"><span role="columnheader">Dimensi</span><span role="columnheader" class="k-no">IS NOT <small>tidak terjadi, padahal bisa</small></span><span role="columnheader" class="k-is">IS <small>yang terjadi</small></span></div>
+  el.innerHTML=`<div class="ktg" role="table" aria-label="Kepner-Tregoe: IS NOT dan IS">
+   <div class="kx k-h" role="row"><span role="columnheader">Dimensi</span><span role="columnheader" class="k-no">IS NOT</span><span role="columnheader" class="k-is">IS</span></div>
    ${KT.map((r,q)=>`<div class="kx" role="row" style="--q:${q}"><b role="rowheader">${r[0]}</b><span role="cell" class="k-no">${esc(r[1])}</span><span role="cell" class="k-is"><i class="qm" aria-hidden="true">?</i><span class="k-cv">${esc(r[2])}</span><button class="go2" data-step="${r[3]}" aria-label="Lihat buktinya">›</button></span></div>`).join('')}
   </div>
-  <p class="ktq"><b>Pertanyaannya:</b> pasokan normal sejak 12 Okt. Mengapa stok tetap kosong?</p>`;
+  <p class="ktq"><b>Pasokan normal sejak 12 Okt.</b> Kenapa stok tetap kosong?</p>`;
   return{el,sync(){el.classList.toggle('go',!!S.done);}};}
 
 /* ---------- Room: one chart, four steps (scene 24). The stock line seems to point at 17 October; sales in and out show
    panic buying; the same stock in days turns yellow from 4 October; the decision timeline closes it. ---------- */
 const GSC=[[],
- [[[11],'11 Okt','Sales in 49% → stok terendah','r'],[[13,14,15,16],'13–16 Okt','Sales in 111–154%, sales out +35% → stok tak pulih','y'],[[17],'17 Okt','Pembatasan: sales out turun → stok +1.022 KL','g']],
- [[[4],'4 Okt','Kiriman 59% → Waspada','y'],[[5,6,7,8,9,10],'5–10 Okt','Stok 0,85–1,05 hari, tak pernah 2 hari aman','y'],[[11],'11 Okt','Stok 0,53 hari → Krisis','r']],
- [[[4,5,6,7,8,9,10],'7 hari','Tanda ada, belum dibaca','y'],[[11,12,13,14,15,16],'6 hari','Krisis tanpa keputusan','r'],[[12,13,14,15,16,17],'5 hari','Lebih cepat ke Pemda dengan protokol','g']]];
-const GSL=[['Sisa stok SPBU (KL) · rata-rata 1–10 Okt: 3.200 KL',''],['Sisa stok SPBU (KL) · rata-rata 1–10 Okt: 3.200 KL','Sales in vs sales out (KL)'],['Sisa stok, hari penjualan normal · warna = status protokol','Kiriman sampai ke SPBU, % hari normal'],['Sisa stok, hari penjualan normal · warna = status protokol','Timeline keputusan']];
+ [[[11],'11 Okt','In 49%','r'],[[13,14,15,16],'13–16 Okt','In 154% · out +35%','y'],[[17],'17 Okt','Pembatasan','g']],
+ [[[4],'4 Okt','Kiriman 59%','y'],[[5,6,7,8,9,10],'5–10 Okt','Stok ≤ 1,05 hari','y'],[[11],'11 Okt','Stok 0,53 hari','r']],
+ [[[4,5,6,7,8,9,10],'7 hari','tanda terabaikan','y'],[[11,12,13,14,15,16],'6 hari','tanpa keputusan','r'],[[12,13,14,15,16,17],'5 hari','lebih cepat','g']]];
+const GSL=[['Stok SPBU (KL)',''],['Stok SPBU (KL)','Sales in vs out (KL)'],['Stok (hari) · warna = status','Kiriman (% normal)'],['Stok (hari) · warna = status','Timeline keputusan']];
 function lineRoom(){
   const el=el_('div','env e-line');
   el.innerHTML=`<div class="lp1"><p class="lt"></p><svg class="sv1" role="img" aria-label="Sisa stok SPBU Bali 1–22 Oktober"></svg></div>
    <div class="lp2"><p class="lt"></p><svg class="sv2" role="img" aria-label="Panel kedua grafik Oktober"></svg></div>
-   <aside class="l-as"><p class="l-st"></p><p class="l-q">Mengapa stok baru naik 17 Okt?</p><p class="l-h">Dugaan: pembatasan.</p><div class="l-cards"></div><p class="rdo" aria-live="polite"></p></aside>`;
+   <aside class="l-as"><p class="l-st"></p><div class="l-cards"></div><p class="rdo" aria-live="polite"></p></aside>`;
   const s1=$('.sv1',el),s2=$('.sv2',el),rdo=$('.rdo',el),cards=$('.l-cards',el),lt=$$('.lt',el);let hov=0,sz='',hl='',gs_=-1;
   const L=46,R=12,day=(sv,e)=>{const r=sv.getBoundingClientRect(),W=+sv.dataset.w||1,x=(e.clientX-r.left)/r.width*W;return clip(Math.ceil((x-L)/((W-L-R)/22)),1,22);};
   [s1,s2].forEach(sv=>{sv.addEventListener('pointermove',e=>{const d=day(sv,e);if(d!==hov){hov=d;poke();}});sv.addEventListener('pointerleave',()=>{hov=0;poke();});});
@@ -311,11 +310,11 @@ function lineRoom(){
       return`<g class="tev ${cls}" style="--q:${x}"><circle cx="${f1(X)}" cy="${y}" r="7"/><text class="tb" x="${f1(X+dx)}" y="${pos==='r'||pos==='l'?y-24:ty}" text-anchor="${anc}">${tt}</text><text class="ts" x="${f1(X+dx)}" y="${(pos==='r'||pos==='l'?y-24:ty)+13}" text-anchor="${anc}">${ss}</text></g>`;};
     const br=(d0,d1,y,cls,txt)=>`<g class="tbr ${cls}"><path d="M${f1(t.X(d0))},${y-6}V${y}H${f1(t.X(d1))}V${y-6}"/><text x="${f1((t.X(d0)+t.X(d1))/2)}" y="${y+15}">${txt}</text></g>`;
     const gTime=`<g class="gT"><text class="tl0" x="${L}" y="${ya-30}">Yang terjadi</text><line class="tax" x1="${L}" x2="${W2-R}" y1="${ya}" y2="${ya}"/>
-      ${ev(4,ya,'y','4 Okt · tanda','kiriman 59%','b')}${ev(11,ya,'o','11 Okt · Krisis','stok 0,53 hari','b')}${ev(17,ya,'g','17 Okt · keputusan','pembatasan','b')}
+      ${ev(4,ya,'y','Tanda','','b')}${ev(11,ya,'o','Krisis','','b')}${ev(17,ya,'g','Keputusan','','b')}
       ${br(4,11,ya+40,'r','7 hari tanda')}${br(11,17,ya+40,'r','6 hari tanpa keputusan')}
       <text class="tl0 p" x="${L}" y="${yb-30}">Dengan protokol</text><line class="tax" x1="${L}" x2="${W2-R}" y1="${yb}" y2="${yb}"/>
-      ${ev(4,yb,'y','4 Okt · Waspada','SBM','b')}${ev(11,yb,'o','11 Krisis','SAM','r')}${ev(12,yb,'g','12 Okt · usulan Pemda','≤ 24 jam','b')}${ev(13,yb,'d','13 Darurat','EGM','l')}${ev(19,yb,'n','19 Okt · Normal','turun bertahap','b')}
-      ${br(12,17,yb+40,'g','5 hari lebih cepat ke Pemda')}${Array.from({length:22},(_,k)=>[1,4,11,12,17,19,22].includes(k+1)?`<text class="xl" data-d="${k+1}" x="${f1(t.X(k+1))}" y="${H2-6}">${k+1}</text>`:'').join('')}</g>`;
+      ${ev(4,yb,'y','Waspada','','b')}${ev(11,yb,'o','Krisis','','r')}${ev(12,yb,'g','Pemda','≤ 24 jam','b')}${ev(13,yb,'d','Darurat','','l')}${ev(19,yb,'n','Normal','','b')}
+      ${br(12,17,yb+40,'g','5 hari lebih cepat')}${Array.from({length:22},(_,k)=>[1,4,11,12,17,19,22].includes(k+1)?`<text class="xl" data-d="${k+1}" x="${f1(t.X(k+1))}" y="${H2-6}">${k+1}</text>`:'').join('')}</g>`;
     s2.innerHTML=gSales+gKir+gTime;el._X=a.X;}
   return{el,enter(){hov=0;gs_=-1;},sync(){
     const k=[s1.clientWidth,s1.clientHeight,s2.clientWidth,s2.clientHeight].join();if(k!==sz){sz=k;build();hl='';}
@@ -327,18 +326,18 @@ function lineRoom(){
     el.classList.toggle('hl',sel.length>0);$$('[data-d]',el).forEach(e=>e.classList.toggle('sel',sel.includes(+e.dataset.d)));
     $$('.lcd',el).forEach((c,q)=>c.setAttribute('aria-pressed',S.lk===q));
     const cur=$('.l-cur',s1);if(sel.length===1&&el._X){cur.setAttribute('x1',el._X(sel[0]));cur.setAttribute('x2',el._X(sel[0]));cur.style.opacity=1;}else cur.style.opacity=0;
-    const d=sel[0];rdo.innerHTML=!d?'Arahkan ke grafik: angka harian.':g<2?`<b>${sel.length>1?sel[0]+'–'+sel.at(-1):d} Okt</b> stok ${nf(STOCK[d-1])} KL · in ${nf(IN[d-1])} · out ${nf(OUT[d-1])}`:`<b>${sel.length>1?sel[0]+'–'+sel.at(-1):d} Okt</b> stok ${de(STOCK[d-1]/NOUT)} hari · kiriman ${pct(IN[d-1],NIN)}% · ${ST[stageDay(d)]}`;}};}
+    const d=sel[0];rdo.innerHTML=!d?'':g<2?`<b>${sel.length>1?sel[0]+'–'+sel.at(-1):d} Okt</b> stok ${nf(STOCK[d-1])} KL · in ${nf(IN[d-1])} · out ${nf(OUT[d-1])}`:`<b>${sel.length>1?sel[0]+'–'+sel.at(-1):d} Okt</b> stok ${de(STOCK[d-1]/NOUT)} hari · kiriman ${pct(IN[d-1],NIN)}% · ${ST[stageDay(d)]}`;}};}
 
 /* ---------- Room: How Might We, from what Bali showed to what answers it (deck slide 4) ---------- */
-const HPB=[['4 Okt: kiriman 59%, tak ada yang bergerak',24,0],['4–10 Okt: stok 0,85–1,05 hari, tanpa status',24,0],['SPBU tolak buka 24 jam',23,1],['Pembatasan baru 17 Okt',24,1]],
- HQS=['Baca tanda lonjakan dan stok menipis lebih awal, sebagai pemicu tindakan?','Siapkan tenaga, layanan, pasokan, dan koordinasi sebelum lonjakan?'],
- HAS=[['7 indikator · 4 status','Naik cepat, turun pelan',13],['Kartu aksi berbatas waktu','Siapa, apa, paling lambat kapan',14]];
+const HPB=[['4 Okt: kiriman 59%',24,0],['4–10 Okt: tanpa status',24,0],['SPBU tolak 24 jam',23,1],['Pembatasan baru 17 Okt',24,1]],
+ HQS=['Membaca tanda dini sebagai pemicu tindakan?','Siap tenaga, pasokan, koordinasi sebelum lonjakan?'],
+ HAS=[['7 indikator · 4 status','',13],['Kartu aksi bertenggat','',14]];
 function hmwRoom(){
   const el=el_('div','env e-hmw');let sz='';
   el.innerHTML=`<svg class="wires" aria-hidden="true"></svg>
    <div class="hk h0"><small class="kick">Yang terlihat</small>${HPB.map((p,k)=>`<button class="hp" data-step="${p[1]}" data-g="${p[2]}" style="--q:${k}"><span>${esc(p[0])}</span><i>›</i></button>`).join('')}</div>
-   <div class="hk h1"><small class="kick">How might we</small>${HQS.map((q,k)=>`<button class="hq" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>How might we ${k+1}</b><span>${esc(q)}</span></button>`).join('')}</div>
-   <div class="hk h2"><small class="kick">Dijawab oleh</small>${HAS.map((a,k)=>`<button class="ha" data-step="${a[2]}" data-g="${k}" style="--q:${k}"><b>${a[0]}</b><span>${a[1]}</span><em>Lihat di Strategy ›</em></button>`).join('')}</div>`;
+   <div class="hk h1"><small class="kick">How might we</small>${HQS.map((q,k)=>`<button class="hq" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>HMW ${k+1}</b><span>${esc(q)}</span></button>`).join('')}</div>
+   <div class="hk h2"><small class="kick">Jawaban</small>${HAS.map((a,k)=>`<button class="ha" data-step="${a[2]}" data-g="${k}" style="--q:${k}"><b>${a[0]}</b><em>Strategy ›</em></button>`).join('')}</div>`;
   $$('.hq',el).forEach(b=>b.onclick=()=>{const k=+b.dataset.hm;S.hm=S.hm===k?-1:k;poke();});
   const wires=$('.wires',el);
   function wire(){const rr=el.getBoundingClientRect(),sc=rr.width/el.offsetWidth||1,loc=e=>{const r=e.getBoundingClientRect();return{l:(r.left-rr.left)/sc,r:(r.right-rr.left)/sc,y:(r.top+r.height/2-rr.top)/sc};};
@@ -349,13 +348,13 @@ function hmwRoom(){
     el.dataset.hm=S.hm>=0?S.hm:'';$$('[data-g]',el).forEach(e=>e.classList.toggle('on',S.hm>=0&&+e.dataset.g===S.hm));$$('.hq',el).forEach((b,q)=>b.setAttribute('aria-pressed',S.hm===q));}};}
 
 /* ---------- Room: six steps, steps 2 to 6 repeated every day (deck slide 5) ---------- */
-const CS6=[['Data masuk','ATG, transaksi QR/EDC, laporan SPBU, AI percakapan publik',0],['Baca 7 indikator','Dibandingkan dengan ambang Waspada, Krisis, Darurat',13],['SBM verifikasi','Cek lapangan dan data ≤ 30 menit',0],['Tetapkan status','Per SPBU; wilayah naik bila ≥ 5% SPBU Krisis',0],['Jalankan kartu aksi','Tindakan berbatas waktu; lapor ke atasan',14],['Komunikasi dan turun','Info satu pintu; turun 1 tahap setelah 24 jam aman',0]];
-const CEV=[['4 Okt','Waspada','BBM masuk 59%',1,[0,1,2,3],'Kiriman 59% < ambang 70% → SBM verifikasi → Waspada'],
- ['4–10 Okt','Waspada ditahan','Stok 0,85–1,05 hari',1,[1,5],'Dibaca ulang tiap hari. Stok belum aman → tetap Waspada'],
- ['11 Okt','Krisis','Stok 0,53 hari',2,[1,3,4],'Stok < 0,70 hari → Krisis · kartu aksi jalan, dipimpin SAM'],
- ['12 Okt','Usulan ke Pemda','≤ 24 jam setelah Krisis',2,[4,5],'Usulan pembatasan sampai di Pemda ≤ 24 jam'],
- ['13 Okt','Darurat','Antrean meluas',3,[1,3,4],'Antrean meluas → Darurat, dipimpin EGM'],
- ['19 Okt','Normal','Turun bertahap',0,[5],'Turun 1 tahap per 24 jam aman → Normal']];
+const CS6=[['Data masuk','ATG · QR/EDC · laporan · AI publik',0],['Baca 7 indikator','Banding dengan 3 ambang',13],['SBM verifikasi','Cek lapangan ≤ 30 menit',0],['Tetapkan status','Per SPBU · wilayah bila ≥ 5% Krisis',0],['Jalankan kartu aksi','Tindakan bertenggat',14],['Komunikasi dan turun','Satu pintu · turun per 24 jam aman',0]];
+const CEV=[['4 Okt','Waspada','BBM masuk 59%',1,[0,1,2,3],'Kiriman 59% < 70%'],
+ ['4–10 Okt','Ditahan','Stok 0,85–1,05 hari',1,[1,5],'Stok belum aman'],
+ ['11 Okt','Krisis','Stok 0,53 hari',2,[1,3,4],'Stok < 0,70 hari · SAM'],
+ ['12 Okt','Pemda','≤ 24 jam setelah Krisis',2,[4,5],'Usulan pembatasan ≤ 24 jam'],
+ ['13 Okt','Darurat','Antrean meluas',3,[1,3,4],'Antrean meluas · EGM'],
+ ['19 Okt','Normal','Turun bertahap',0,[5],'Turun 1 tahap per 24 jam aman']];
 function cycleRoom(){
   const el=el_('div','env e-cycle'),cx=362,cy=214,r=150,ang=[180,252,324,36,108],P=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)],f=p=>p.map(v=>v.toFixed(1)).join(',');
   const arc=(a,b)=>{const p=P(a+15),q=P(b-15);return`M${f(p)}A${r},${r} 0 0 1 ${f(q)}`;};
@@ -363,8 +362,7 @@ function cycleRoom(){
    <defs><marker id="cyh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
    <path id="cyp" class="c-rp" d="M${cx-r},${cy}A${r},${r} 0 1 1 ${cx+r},${cy}A${r},${r} 0 1 1 ${cx-r},${cy}"/>
    ${ang.map((a,k)=>`<path class="ra${k===4?' back':''}" d="${arc(a,k===4?ang[0]+360:ang[k+1])}" marker-end="url(#cyh)"/>`).join('')}
-   <text class="rl" x="${(cx+(r+30)*Math.cos(144*Math.PI/180)).toFixed(0)}" y="${(cy+(r+30)*Math.sin(144*Math.PI/180)).toFixed(0)}">diulang setiap hari</text>
-   <path class="c-in" d="M112,${cy} L${cx-r-80},${cy}" marker-end="url(#cyh)"/>
+      <path class="c-in" d="M112,${cy} L${cx-r-80},${cy}" marker-end="url(#cyh)"/>
    <g class="hub"><circle cx="${cx}" cy="${cy}" r="70"/><text class="h1" x="${cx}" y="${cy-20}"></text><text class="h2" x="${cx}" y="${cy+8}"></text><text class="h3" x="${cx}" y="${cy+30}"></text></g>
    <circle class="tok" r="9"/>
    ${[[30,cy]].concat(ang.map(P)).map((p,k)=>`<g class="c-nd" data-cs="${k}" role="button" tabindex="0" aria-label="Langkah ${k+1}: ${CS6[k][0]}" style="--q:${k}"><rect x="${(p[0]-78).toFixed(0)}" y="${(p[1]-28).toFixed(0)}" width="156" height="56" rx="28"/><text class="c-n" x="${(p[0]-54).toFixed(0)}" y="${(p[1]+10).toFixed(0)}">${k+1}</text>${CS6[k][0].split(' ').reduce((l,w)=>{const t=l[l.length-1];if(t&&(t+' '+w).length<=11)l[l.length-1]=t+' '+w;else l.push(w);return l;},[]).map((t,q,a)=>`<text class="c-t" x="${(p[0]-34).toFixed(0)}" y="${(p[1]+(q-(a.length-1)/2)*17+5).toFixed(0)}">${t}</text>`).join('')}</g>`).join('')}
@@ -382,36 +380,36 @@ function cycleRoom(){
     $('.h1',h).textContent=e?e[0]:'Setiap hari';$('.h2',h).textContent=e?ST[e[3]]:'naik cepat';$('.h3',h).textContent=e?(e[1]===ST[e[3]]?'status':e[1].replace(ST[e[3]]+' ','')):'turun pelan';
     $$('.c-nd',el).forEach(g=>{const k=+g.dataset.cs;g.classList.toggle('hot',!!e&&e[4].includes(k));g.classList.toggle('sel',S.cy===k);g.setAttribute('aria-pressed',S.cy===k);});
     $$('.evs button',el).forEach((b,k)=>{b.classList.toggle('on',k===S.ce);b.classList.toggle('past',S.ce>=0&&k<S.ce);});
-    const s=S.cy>=0?CS6[S.cy]:null;$('.kick',el).textContent=s?`Langkah ${S.cy+1}`:e?'Contoh Bali, Oktober 2026':'Cara kerjanya';
-    $('.ct2',el).textContent=s?s[0]:e?`${e[0]} · ${e[1]}`:'Langkah 1: data masuk. Langkah 2–6: berputar tiap hari.';
-    $('.cx2',el).textContent=s?s[1]:e?e[5]:'Naik secepat sinyal muncul. Turun 1 tahap per 24 jam aman.';
-    $('.cl2',el).innerHTML=s&&s[2]?`<button class="btn alt" data-step="${s[2]}">${s[2]===13?'Lihat 7 indikator':'Lihat kartu aksi'} ›</button>`:!s&&S.ce>=5?'<button class="btn alt" data-cyre>Putar lagi</button>':'';
+    const s=S.cy>=0?CS6[S.cy]:null;$('.kick',el).textContent=s?`Langkah ${S.cy+1}`:e?'Bali, Okt 2026':'';
+    $('.ct2',el).textContent=s?s[0]:e?`${e[0]} · ${e[1]}`:'Ketuk langkah atau tanggal';
+    $('.cx2',el).textContent=s?s[1]:e?e[5]:'';
+    $('.cl2',el).innerHTML=s&&s[2]?`<button class="btn alt" data-step="${s[2]}">${s[2]===13?'Indikator':'Kartu aksi'} ›</button>`:!s&&S.ce>=5?'<button class="btn alt" data-cyre>Putar lagi</button>':'';
     const rb=$('[data-cyre]',el);if(rb)rb.onclick=()=>runCycle(0);
     if(!run_&&!calm.matches){run_=1;tickOn(spin);}else if(calm.matches)spin(0);}};}
 
 /* ---------- Room: opportunity loss and risk (deck slide 8) ---------- */
-const RSK=[['Pasokan ke SPBU terlambat',20,9],['Panic buying',20,9],['Informasi stok simpang siur',16,6],['Pembatasan terlambat',15,8],['Operator lelah, SPBU menolak 24 jam',12,4]];
+const RSK=[['Pasokan terlambat',20,9],['Panic buying',20,9],['Info simpang siur',16,6],['Pembatasan terlambat',15,8],['Operator lelah',12,4]];
 const rkL=v=>v>=15?3:v>=10?2:v>=5?1:0,HRS=3.9e6,BBM=HRS*.28*1e4/1e9,wage=u=>9300+(18500-9300)*(u-50)/50,mrd=v=>Math.round(v).toLocaleString('id-ID');
 function riskRoom(){
   const el=el_('div','env e-risk');
-  el.innerHTML=`<section class="rc"><small class="kick">Biaya sosial · 12–17 Okt 2026</small><p class="big"><b class="cvt"></b><span class="cvs"></span></p>
+  el.innerHTML=`<section class="rc"><small class="kick">Biaya sosial · 6 hari</small><p class="big"><b class="cvt"></b><span class="cvs"></span></p>
     <div class="uv" role="group" aria-label="Nilai waktu, persen UMP Bali"><span>Nilai waktu, % UMP</span>${[[0,'50–100'],[50,'50'],[75,'75'],[100,'100']].map(u=>`<button data-uv="${u[0]}">${u[1]}</button>`).join('')}</div>
     <div class="stack" aria-hidden="true"><i class="s-w"></i><i class="s-x"></i><i class="s-b"></i></div>
-    <dl class="cmp"><div><dt><i class="dw"></i>Waktu hilang mengantre</dt><dd class="r-fw"></dd></div><div><dt><i class="db"></i>BBM terbuang saat antre</dt><dd>3,9 juta jam × 0,28 L/jam × Rp10.000 = <b>Rp11 M</b></dd></div></dl></section>
-   <section class="rr"><header><small class="kick">Risiko utama SPBU · skor 1–25</small><div class="r-tg" role="group" aria-label="Sebelum atau sesudah protokol"><button data-rk="0">Sebelum</button><button data-rk="1">Sesudah protokol</button></div></header>
+    <dl class="cmp"><div><dt><i class="dw"></i>Waktu antre · 3,9 juta jam</dt><dd class="r-fw"></dd></div><div><dt><i class="db"></i>BBM terbuang</dt><dd><b>Rp11 M</b></dd></div></dl></section>
+   <section class="rr"><header><small class="kick">Risiko · skor 1–25</small><div class="r-tg" role="group" aria-label="Sebelum atau sesudah protokol"><button data-rk="0">Sebelum</button><button data-rk="1">Sesudah</button></div></header>
     ${RSK.map((x,q)=>`<div class="rw" style="--q:${q}"><span class="rn">${x[0]}</span><span class="rt"><i class="ghost" style="--w:${x[1]/25}"></i><i class="r-bar"></i></span><b class="rv2"></b></div>`).join('')}</section>
-   <section class="rp2"><small class="kick">Biaya bagi Pertamina</small><ul><li><b>Darurat:</b> +15 mobil tangki, kapal, lembur</li><li><b>Cadangan:</b> 11 → 15 hari, ±12 ribu KL</li><li><b>Reputasi:</b> maaf Dirut; kontrak distribusi diperiksa</li></ul></section>
-   <section class="rz"><b>Biaya protokol ≈ nol.</b> Data ATG dan QR sudah ada. Jam operasi tambahan: SPBU, sesuai kontrak.</section>`;
+   <section class="rp2"><small class="kick">Biaya Pertamina saat krisis</small><ul><li><b>+15</b> mobil tangki</li><li><b>11 → 15</b> hari cadangan</li><li><b>Reputasi</b> tertekan</li></ul></section>
+   <section class="rz"><b>Biaya protokol ≈ nol.</b> Data sudah ada.</section>`;
   $$('[data-uv]',el).forEach(b=>b.onclick=()=>{S.uv=+b.dataset.uv;poke();});
   $$('[data-rk]',el).forEach(b=>b.onclick=()=>{S.rk=+b.dataset.rk;poke();});
   return{el,sync(){const u=S.uv||0,lo=HRS*wage(50)/1e9,hi=HRS*wage(100)/1e9,w=u?HRS*wage(u)/1e9:0,M=90;
     $('.cvt',el).textContent=u?`Rp${mrd(w+BBM)} miliar`:`Rp${mrd(lo+BBM)}–${mrd(hi+BBM)} miliar`;
-    $('.cvs',el).textContent=u?`nilai waktu ${u}% UMP Bali, Rp${nf(Math.round(wage(u)/100)*100)} per jam`:'ditanggung masyarakat';
-    $('.r-fw',el).innerHTML=u?`3,9 juta jam × Rp${nf(Math.round(wage(u)/100)*100)} = <b>Rp${mrd(w)} M</b>`:`3,9 juta jam × Rp9.300–18.500 = <b>Rp${mrd(lo)}–${mrd(hi)} M</b>`;
+    $('.cvs',el).textContent=u?`Rp${nf(Math.round(wage(u)/100)*100)} per jam`:'ditanggung masyarakat';
+    $('.r-fw',el).innerHTML=u?`<b>Rp${mrd(w)} M</b>`:`<b>Rp${mrd(lo)}–${mrd(hi)} M</b>`;
     const st=$('.stack',el);st.style.setProperty('--b',BBM/M);st.style.setProperty('--w',(u?w:lo)/M);st.style.setProperty('--x',u?0:(hi-lo)/M);
     $$('[data-uv]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.uv===u));
     const a=!!S.rk;el.classList.toggle('after',a);$$('[data-rk]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.rk===(a?1:0)));
-    $$('.rw',el).forEach((r,q)=>{const v=a?RSK[q][2]:RSK[q][1];r.style.setProperty('--v',v/25);r.dataset.l=rkL(v);$('.rv2',r).innerHTML=a?`${v}<small>dari ${RSK[q][1]}</small>`:`${v}`;});}};}
+    $$('.rw',el).forEach((r,q)=>{const v=a?RSK[q][2]:RSK[q][1];r.style.setProperty('--v',v/25);r.dataset.l=rkL(v);$('.rv2',r).innerHTML=a?`<small>${RSK[q][1]} →</small>${v}`:`${v}`;});}};}
 
 @@LAB@@
 const ROOM={data:()=>chartRoom(0),sim:()=>chartRoom(1),talk:talkRoom,photo:photoRoom,loop:loopRoom,time:timeRoom,panel:panelRoom,card:cardRoom,kpi:kpiRoom,city:cityRoom,qa:qaRoom,plan:planRoom,sign:signRoom,kt:ktRoom,line:lineRoom,hmw:hmwRoom,cycle:cycleRoom,risk:riskRoom};

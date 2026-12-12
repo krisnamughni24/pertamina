@@ -61,19 +61,19 @@ function labPanel(){const el=$('.labp');if(!el||el.dataset.on)return;el.dataset.
   const ax=$('.lp-ax',el);
   function sync(){chart();const R=LS.mode===0?LS.A:LS.B,t=LS.t,Q=R.Q[t],sd=R.S[t],st=R.st[t],d=LAB.D0+Math.floor(t/24);
     $('.ph',svg).setAttribute('transform',`translate(${X(t).toFixed(1)} 0)`);el.dataset.st=LS.mode?st:'x';
-    $('.lp-pn',el).textContent=LS.mode?['Normal','Waspada','Krisis','Darurat'][st]:'Tanpa tahap';$('.lp-pr',el).textContent=LS.mode?['Pengawas SPBU','SBM memimpin','SAM memimpin','EGM memimpin'][st]:'menunggu pengalaman';
-    $('.lp-ck b',el).textContent=hm(t);$('.lp-ck span',el).textContent=LS.mode===2?'Bandingkan':LS.mode?'Dengan protokol':'Tanpa protokol';
+    $('.lp-pn',el).textContent=LS.mode?['Normal','Waspada','Krisis','Darurat'][st]:'Tanpa tahap';$('.lp-pr',el).textContent=LS.mode?['Pengawas','SBM','SAM','EGM'][st]:'';
+    $('.lp-ck b',el).textContent=hm(t);$('.lp-ck span',el).textContent='';
     const lv=sd<.33?3:sd<.7?2:sd<.9?1:0;$('.lp-s',el).textContent=de(sd)+' hari';$('.lp-s',el).dataset.l=lv;$('.lp-q',el).textContent=jt(Q);$('.lp-w',el).textContent=Q<1?'0':R.W[t]<1?Math.round(R.W[t]*60)+' mnt':de1(R.W[t])+' jam';
     const empty=sd*LAB.DV*8<8.5,P=R.pemda||{},rs=LS.mode?P.laku!=null&&t>=P.laku:t>=(17-LAB.D0)*24+6;
     $('.lp-fl',el).innerHTML=(!R.open[t]?'<span class="c">Tutup malam</span>':'')+(R.open[t]&&empty?'<span class="e">Stok habis</span>':'')+(rs?'<span class="r">Ganjil-genap</span>':'');
-    let ch='';if(LS.mode){ch=R.cards.filter(c=>c[0]<=t).slice(-2).reverse().map(([h0,f,c])=>`<div class="lp-ac" style="--sc:var(--s${'xWKD'.indexOf(c[0][0])})"><b>${c[0]} · ${c[1]}</b><span>${c[2]} · ≤ ${c[3]<1?'30 mnt':c[3]+' jam'} · <em class="${t>=f?'ok':'run'}">${t>=f?'✓ '+hm(f):'sisa '+(f-t)+' jam'}</em></span></div>`).join('')||'<p class="lp-no">Belum ada kartu berjalan.</p>';}
-    else ch=LS.A.ev.filter(e=>e[0]<=t).slice(-2).reverse().map(e=>`<div class="lp-ac lg"><b>${e[1]}</b><span>${hm(e[0])} · tanpa kartu aksi</span></div>`).join('')||'<p class="lp-no">Belum ada kejadian.</p>';
+    let ch='';if(LS.mode){ch=R.cards.filter(c=>c[0]<=t).slice(-2).reverse().map(([h0,f,c])=>`<div class="lp-ac" style="--sc:var(--s${'xWKD'.indexOf(c[0][0])})"><b>${c[0]} · ${c[1]}</b><span>${c[2]} · ≤ ${c[3]<1?'30 mnt':c[3]+' jam'} · <em class="${t>=f?'ok':'run'}">${t>=f?'✓ '+hm(f):'sisa '+(f-t)+' jam'}</em></span></div>`).join('')||'<p class="lp-no">—</p>';}
+    else ch=LS.A.ev.filter(e=>e[0]<=t).slice(-2).reverse().map(e=>`<div class="lp-ac lg"><b>${e[1]}</b><span>${hm(e[0])}</span></div>`).join('')||'<p class="lp-no">—</p>';
     const cd=$('.lp-cards',el);if(cd.dataset.k!==ch){cd.innerHTML=ch;cd.dataset.k=ch;}
-    const L=[P.usul,P.putus,LS.mode?P.laku:(17-LAB.D0)*24+6];$$('.lp-flow p',el).forEach((p,k)=>{const h=L[k];p.classList.toggle('on',h!=null&&t>=h);$('span',p).textContent=h!=null?hm(h):LS.mode?'menunggu':k?'—':'tidak tercatat';});
+    const L=[P.usul,P.putus,LS.mode?P.laku:(17-LAB.D0)*24+6];$$('.lp-flow p',el).forEach((p,k)=>{const h=L[k];p.classList.toggle('on',h!=null&&t>=h);$('span',p).textContent=h!=null?hm(h):LS.mode?'…':'—';});
     const M=r=>({q:r.Q.slice(0,t+1).reduce((x,y)=>x+y,0),w:Math.max(...r.W.slice(0,t+1)),e:r.S.slice(0,t+1).filter(v=>v*LAB.DV*8<8.5).length}),a=M(LS.A),b=M(LS.B),
       wt=v=>v<1?Math.round(v*60)+' mnt':de1(v)+' jam',rp=q=>q<1?'—':`Rp${jt(q*9300/1e6)}–${jt(q*18500/1e6)} jt`,
       cell=(l,va,vb)=>`<p><small>${l}</small>${LS.mode===2?`<b class="o">${va}</b><b>${vb}</b>`:`<b>${LS.mode?vb:va}</b>`}</p>`;
-    $('.lp-met',el).innerHTML=cell('Jam antre',jt(a.q),jt(b.q))+cell('Tunggu terlama',wt(a.w),wt(b.w))+cell('Stok habis',a.e+' jam',b.e+' jam')+cell('Nilai waktu hilang',rp(a.q),rp(b.q));
+    $('.lp-met',el).innerHTML=cell('Jam antre',jt(a.q),jt(b.q))+cell('Tunggu maks',wt(a.w),wt(b.w))+cell('Stok habis',a.e+' jam',b.e+' jam')+cell('Nilai waktu',rp(a.q),rp(b.q));
     if(S.i===21){S.day=d;wake();}}
   LS.sync=sync;sync();}
 let lbSent='';function labUI(){if(LIVE&&LIVE.role==='op'){const k=JSON.stringify([LS.mode,LS.play?1:0,LS.sp,LS.play?-1:LS.t,LV]);if(k!==lbSent){lbSent=k;liveTell({k:'lab',LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}});}}press('#lmode button',b=>+b.dataset.lm===LS.mode);const p=$('#lplay');if(p){p.textContent=LS.play?'Jeda':LS.t>=LAB.HH-1?'Ulang ▶':'Jalan ▶';}press('#lsp button',b=>+b.dataset.s===LS.sp);

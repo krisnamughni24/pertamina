@@ -77,7 +77,8 @@ function liveHi(){LIVE.relays.forEach(r=>r.pub(LIVE.T+'/hi',JSON.stringify({c:LI
 function liveRole(r){LIVE.role=r;root.classList.toggle('operator',r==='op');liveLock();liveBadge();}
 /* followers are locked only while an operator is on air; with nobody on air the page can be explored */
 function liveOnAir(){return LIVE.role==='view'&&LIVE.last>0&&!LIVE.away&&Date.now()-LIVE.heard<45000;}
-function liveLock(){root.classList.toggle('locked',!!LIVE&&liveOnAir());}
+/* the footer hides while following, so the scene changes height: let the deck, charts and camera re-measure */
+function liveLock(){const on=!!LIVE&&liveOnAir();if(on===root.classList.contains('locked'))return;root.classList.toggle('locked',on);requestAnimationFrame(()=>dispatchEvent(new Event('resize')));}
 function liveUp(){return LIVE.relays.some(r=>r.up());}
 function liveBadge(){const b=$('#live');if(!b||!LIVE)return;const up=liveUp();
   if(LIVE.role==='op'){const t=Date.now()-50000;let n=0;LIVE.hi.forEach((v,k)=>{if(v>t)n++;else LIVE.hi.delete(k);});

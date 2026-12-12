@@ -514,7 +514,13 @@ a{color:inherit}
 #live.view.on i{background:var(--s0);box-shadow:none;animation:none}#live span{font-weight:400;color:var(--mute)}#live.op{cursor:pointer}
 @keyframes lvp{70%{box-shadow:0 0 0 7px transparent}}@media(prefers-reduced-motion:reduce){#live.on i{animation:none}}
 .locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
-.locked #prev,.locked #nextb,.locked #acts,.locked #film,.locked #nb,.locked #lb{pointer-events:none!important;opacity:.35}
+/* followers see the presentation only: the footer fades away except the live pill, and the scene takes the full height */
+.nav{transition:background-color .3s,border-color .3s}.nav>*{transition:opacity .3s,visibility .3s}
+.locked .nav{background:transparent;border-color:transparent;pointer-events:none}.locked .nav>:not(#live){opacity:0;visibility:hidden}
+.locked #live{pointer-events:auto;background:var(--surface);box-shadow:0 4px 18px #04102433}
+.locked #stage,.locked #world,.locked .scrim,.locked #tags,.locked .deck,.locked #sheet{bottom:0}.locked #world{height:100%}
+.locked #zoom{display:none}.locked #card{bottom:14px}.locked #note{bottom:10px}
+@media(max-width:819px){.locked .deck{bottom:46px}.locked #card,.locked #note{bottom:52px}}
 #live svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}#live.view:not(.on){cursor:pointer}
 .pind{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:color-mix(in srgb,#04102a 45%,transparent);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.pind[hidden]{display:none}
 .pinc{width:min(360px,calc(100vw - 32px));display:grid;gap:12px;padding:22px 22px 18px;border-radius:20px;background:var(--surface);box-shadow:0 24px 60px #04102a55;color:var(--text);font-family:"Libre Franklin",sans-serif}
@@ -2208,7 +2214,8 @@ function liveHi(){LIVE.relays.forEach(r=>r.pub(LIVE.T+'/hi',JSON.stringify({c:LI
 function liveRole(r){LIVE.role=r;root.classList.toggle('operator',r==='op');liveLock();liveBadge();}
 /* followers are locked only while an operator is on air; with nobody on air the page can be explored */
 function liveOnAir(){return LIVE.role==='view'&&LIVE.last>0&&!LIVE.away&&Date.now()-LIVE.heard<45000;}
-function liveLock(){root.classList.toggle('locked',!!LIVE&&liveOnAir());}
+/* the footer hides while following, so the scene changes height: let the deck, charts and camera re-measure */
+function liveLock(){const on=!!LIVE&&liveOnAir();if(on===root.classList.contains('locked'))return;root.classList.toggle('locked',on);requestAnimationFrame(()=>dispatchEvent(new Event('resize')));}
 function liveUp(){return LIVE.relays.some(r=>r.up());}
 function liveBadge(){const b=$('#live');if(!b||!LIVE)return;const up=liveUp();
   if(LIVE.role==='op'){const t=Date.now()-50000;let n=0;LIVE.hi.forEach((v,k)=>{if(v>t)n++;else LIVE.hi.delete(k);});

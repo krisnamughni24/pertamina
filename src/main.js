@@ -32,7 +32,7 @@ document.querySelectorAll('.deck>.s').forEach((s,k)=>{s.classList.toggle('skip',
 const snap=i=>KEEP.reduce((b,k)=>Math.abs(k-i)<Math.abs(b-i)?k:b,KEEP[0]),step=(i,d)=>KEEP[Math.max(0,Math.min(NV-1,POS[snap(i)]+d))];
 /* Speaker script: [seconds, text] */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const S={sh:0,i:0,kpi:1,day:10,lv:[0,0,0,0,2,0,0],stage:2,d4:12,h:0,mode:0,focus:-1,ok:[0,0,0,0],opt:2,dd:17,step:0,mon:2,sheet:0,prot:1,last:-1,qa:0,safe:0,done:0,sel:null,L:null,br:'',bs:0};
+const S={sh:0,tq:0,i:0,kpi:1,day:10,lv:[0,0,0,0,2,0,0],stage:2,d4:12,h:0,mode:0,focus:-1,ok:[0,0,0,0],opt:2,dd:17,step:0,mon:2,sheet:0,prot:1,last:-1,qa:0,safe:0,done:0,sel:null,L:null,br:'',bs:0};
 const bukti=i=>i===7;
 let wake=()=>poke();const api={home(){},card(){},fly(){},sun(){}};
 
@@ -159,7 +159,7 @@ const ro=new ResizeObserver(()=>{draw1();draw2();});ro.observe($('#c1'));ro.obse
 let tm=0;const halt=()=>{clearInterval(tm);tm=0;};
 const play=(ms,f)=>{halt();tm=setInterval(()=>{if(!f())halt();},ms);};
 const run=(from,to,ms)=>{S.day=calm.matches?to:from;showDay();if(!calm.matches&&from<to)play(ms,()=>{S.day++;showDay();return S.day<to;});};
-const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>{halt();S.sh=2;api.fly();},5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>run(13,16,1300),9:()=>{},10:()=>run(17,20,1500),23:()=>ktRest(),24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
+const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>{halt();S.sh=2;api.fly();},5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>{S.tq=2;tqShow();},9:()=>{},10:()=>run(17,20,1500),23:()=>ktRest(),24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
 const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<5:S.i===23?!(S.kt&&S.kt.length===4&&S.kt.every(Boolean)):!S.done);
 function showAct(){$$('.s').forEach((e,k)=>e.classList.toggle('wait',k===S.i&&waiting()));$('#nextb').classList.toggle('run',waiting());$('#nextb').setAttribute('aria-label',waiting()?ACT[S.i]:'Adegan berikutnya');}
 /* Numbers run up to their value when they appear */
@@ -183,8 +183,10 @@ function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').
 function gsGo(g){g=Math.max(0,Math.min(5,g));S.gs=g;S.lk=-1;S.done=g>=5?1:0;halt();S.day=16;gsShow();showAct();wake();}
 const next=()=>waiting()?doAct():go(step(S.i,1));
 /* Back inside the October chart steps back one layer first (through its step button, so live viewers follow) */
+/* scene 8: more trucks on top of 12–16 Oct, absorbed as the real extra was */
+function tqShow(){const q=S.tq||0,x=TQ[q],kept=Math.round(x*KEPT);press('#tqx button',b=>+b.dataset.tq===q);const r=$('#tqr');if(r)r.innerHTML=x?`<b>+${nf(x)} KL</b> kiriman → stok 16 Okt naik ±${nf(kept)} KL. <b>Antrean tetap.</b>`:`Aktual: kiriman ekstra <b>${nf(Math.round(XTRA))} KL</b>, stok hanya naik <b>${nf(STOCK[15]-STOCK[10])} KL</b>.`;poke();wake();}
 const stepBack=()=>{if(S.i===24&&(S.gs||0)>0){$(`#gsx [data-gs="${S.gs-1}"]`).click();return;}go(step(S.i,-1));};
-const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
+const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>{S.day=12;S.tq=0;tqShow();},9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;showStage();},14:()=>{S.day=4;S.ks=1;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
  18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;},21:()=>{LS.play=0;LS.sync&&LS.sync();},22:()=>S.day=11,
  23:()=>{S.day=11;S.kt=[0,0,0,0];S.ktSeq=null;},24:()=>{S.day=16;S.gs=0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;},26:()=>{S.day=4;S.ce=-1;S.cy=-1;},27:()=>{S.day=16;S.rk=0;S.uv=0;}};
@@ -283,7 +285,7 @@ $$('#lev button').forEach(b=>b.onclick=()=>pull(b.dataset.lev));$('#rst').onclic
 $$('[data-act]').forEach(b=>b.onclick=doAct);$$('#br [data-br]').forEach(b=>b.onclick=()=>runBr(S.br===b.dataset.br?'':b.dataset.br));   /* second click on the same disruption undoes it */
 $$('#opt button').forEach(b=>b.onclick=()=>{S.opt=+b.dataset.o;showOpt();});
 $$('.clock button').forEach(b=>b.onclick=()=>{halt();S.step=+b.dataset.c;showClock();});$$('.replay').forEach(b=>b.onclick=runClock);
-$$('#gsx [data-gs]').forEach(b=>b.onclick=()=>gsGo(+b.dataset.gs));$$('#ksx [data-ks]').forEach(b=>b.onclick=()=>{S.ks=+b.dataset.ks;runClock();});
+$$('#gsx [data-gs]').forEach(b=>b.onclick=()=>gsGo(+b.dataset.gs));$$('#tqx [data-tq]').forEach(b=>b.onclick=()=>{S.tq=+b.dataset.tq;tqShow();});$$('#ksx [data-ks]').forEach(b=>b.onclick=()=>{S.ks=+b.dataset.ks;runClock();});
 $$('#prot button').forEach(b=>b.onclick=()=>{S.prot=+b.dataset.v;S.sv=0;showProt();});$$('.qa details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open){S.qa=i;wake();}}));
 $('#hh').oninput=e=>{halt();S.h=+e.target.value;show4();};$('#p4').onclick=()=>{S.h=0;runH();};
 $$('#mon button').forEach(b=>b.onclick=()=>{S.mon=+b.dataset.mon;showMon();});
@@ -298,7 +300,7 @@ $('#c2').onclick=e=>{halt();S.h=$('#c2')._x(e.offsetX);show4();};
 
 /* Sky per scene: [light sky, light glow, dark sky, dark glow, sun tint, warmth] */
 const MOOD={dawn:['#f4dccb','#fdf0e4','#15152f','#33244a',0xffe0cc],calm:['#c6e2eb','#e9f6f9','#06182a','#0f3350',0xffffff],pale:['#e7e6cd','#f8f6e4','#12190f','#2b321d',0xfff3cf],cold:['#c2cfd9','#e6edf2','#0a121c','#1c2c3d',0xe9f0ff],heat:['#f3cdb8','#fceadf','#260f14','#4d1e1d',0xffd6c2],turn:['#bde5dc','#e8f8f3','#04211f','#0b433c',0xf4fffc],deep:['#0b2d5b','#15437f','#05122b','#10305a',0xffffff]};
-const SKY=['dawn','calm','pale','pale','cold','cold','calm','heat','heat','deep','turn','calm','calm','calm','pale','turn','calm','heat','cold','pale','calm','turn','dawn','pale','cold','calm','calm','heat'];
+const SKY=['dawn','calm','pale','pale','cold','cold','calm','heat','cold','deep','turn','calm','calm','calm','pale','turn','calm','heat','cold','pale','calm','turn','dawn','pale','cold','calm','calm','heat'];
 const sky=()=>{const m=MOOD[SKY[S.i]],d=isDark()?2:0;root.style.setProperty('--sky',m[d]);root.style.setProperty('--glow',m[d+1]);document.body.classList.toggle('heli',[0,22].includes(S.i));};
 
 @@STAGE@@

@@ -156,6 +156,21 @@ a{color:inherit}
 @keyframes lvp{70%{box-shadow:0 0 0 7px transparent}}@media(prefers-reduced-motion:reduce){#live.on i{animation:none}}
 .locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
 .steps button{font-variant-numeric:tabular-nums}
+/* scene 8: the chart on the left, the text, the loop and the truck simulation on the right */
+.s.flip{grid-template-columns:minmax(0,1fr) minmax(0,40%)}.s.flip .cap{grid-column:2;padding:28px max(4vw,20px) 28px 8px}.s.flip .view{grid-column:1}
+@media(max-width:819px){.s.flip{grid-template-columns:minmax(0,1fr)}.s.flip .cap{grid-column:1;padding:24px 18px 16px}.s.flip .view{grid-column:1}}
+.cyc{width:min(100%,280px);height:auto;overflow:visible}
+.cyc .ca{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 7;animation:cyc 1.2s linear infinite}
+.cyc marker path{fill:var(--red)}
+@keyframes cyc{to{stroke-dashoffset:-13}}
+.cyc .cr{font:600 30px Jost,sans-serif;fill:var(--red);text-anchor:middle;opacity:.55}
+.cyc .cn rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}.cyc .cn text{font:600 13.5px "Libre Franklin",sans-serif;fill:var(--ink);text-anchor:middle}
+.cyc .cn.hot rect{stroke:var(--red);stroke-width:2}
+@media(prefers-reduced-motion:reduce){.cyc .ca{animation:none}}
+.tq{display:grid;gap:8px}.tq small{font:600 12px "Libre Franklin",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#tqx button{font-variant-numeric:tabular-nums}
+#tqr{margin:0;font-size:15px;line-height:1.45;color:var(--text);min-height:2.9em}#tqr b{color:var(--ink)}
+@media(max-width:819px){.cyc{width:200px}.cyc .cn text{font-size:15px}#tqr{font-size:13.5px;min-height:0}}
 .gdots{gap:6px}.gdots button{width:32px;height:32px;border-radius:50%;background:var(--surface);color:var(--ink);font:600 13px Jost,sans-serif;box-shadow:inset 0 0 0 1.5px var(--line)}.gdots button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
 #gsb[hidden]{display:none}
 /* rooms sit under the deck: let taps outside the caption fall through to them (captions stay live) */
@@ -363,14 +378,23 @@ body{font-size:16px}
 </div></div>
 </div><div class="view"></div></section>
 
-<section class="s">
+<section class="s flip">
 <div class="cap">
 <div class="chain" data-at="2"></div>
 <p class="when">12–16 Oktober</p>
 <h2>Truk normal. Antrean tetap.</h2>
+<svg class="cyc" viewBox="0 0 260 176" role="img" aria-label="Lingkaran antrean: antrean, khawatir, isi penuh, stok habis, lalu antrean lagi">
+<defs><marker id="cya" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<path class="ca" d="M150 26A62 62 0 0 1 188 70" marker-end="url(#cya)"/><path class="ca" d="M188 106A62 62 0 0 1 150 150" marker-end="url(#cya)"/><path class="ca" d="M110 150A62 62 0 0 1 72 106" marker-end="url(#cya)"/><path class="ca" d="M72 70A62 62 0 0 1 110 26" marker-end="url(#cya)"/>
+<text class="cr" x="130" y="95">R</text>
+<g class="cn"><rect x="92" y="6" width="76" height="28" rx="14"/><text x="130" y="25">Antrean</text></g>
+<g class="cn"><rect x="166" y="74" width="84" height="28" rx="14"/><text x="208" y="93">Khawatir</text></g>
+<g class="cn"><rect x="88" y="142" width="84" height="28" rx="14"/><text x="130" y="161">Isi penuh</text></g>
+<g class="cn hot"><rect x="4" y="74" width="92" height="28" rx="14"/><text x="50" y="93">Stok habis</text></g>
+</svg>
 <div class="rv"><button class="btn" data-act>Coba tambah truk</button><div class="late">
-<div class="flows f3"><p><b>+35%</b><span>penjualan</span></p><p><b>15 → 40 L</b><span>per isi</span></p><p><b>+3.809 KL</b><span>truk ekstra</span></p></div>
-<p class="src">ATG · Retail, Nov 2026</p>
+<div class="tq"><small>Tambah kiriman truk, 12–16 Okt</small><div class="row chips" id="tqx"><button data-tq="0">Aktual</button><button data-tq="1">+2.000 KL</button><button data-tq="2">+4.000 KL</button><button data-tq="3">+8.000 KL</button></div><p id="tqr" aria-live="polite"></p></div>
+<p class="src">Ilustrasi: tambahan terserap seperti 12–16 Okt. ATG · Retail, Nov 2026</p>
 </div></div>
 </div><div class="view"></div>
 </section>

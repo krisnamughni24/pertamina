@@ -1,6 +1,6 @@
 var pk=0;function poke(){if(!pk)pk=requestAnimationFrame(()=>{pk=0;if(typeof envSync==='function')envSync();});}
 /* ---------------- Stage: every topic gets its own environment; the island is kept for the field ---------------- */
-const ENV=['map','map','data','data','map','data','talk','photo','loop','time','map','sim','loop','panel','card','card','kpi','city','qa','plan','sign','map','map','kt','line','hmw','cycle','risk'];
+const ENV=['map','map','data','data','map','data','talk','photo','queue','time','map','sim','loop','panel','card','card','kpi','city','qa','plan','sign','map','map','kt','line','hmw','cycle','risk'];
 const ANCH={2:'truck',3:'spbu',5:'spbu',6:'warga',7:'spbu',8:'spbu',9:'hq',11:'spbu',12:'spbu',13:'hq',14:'hq',15:'hq',16:'spbu',17:'spbu',18:'hq',19:'hq',20:'pemda',21:'spbu',23:'hq',24:'spbu',25:'hq',26:'hq',27:'spbu'};
 const stg=$('#stage'),pring=$('#pring'),VW=$$('.view'),EV={};let envOn='map',pz=0,pg=0,pRaf=0,pT=0,pO=[0,0],envAt=-1;
 const el_=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
@@ -137,6 +137,35 @@ function loopRoom(){
     vd2.innerHTML=i===12?['<b>A.</b> Lingkaran terus berputar: 13 hari, antrean 4 sampai 8 jam.','<b>B.</b> Truk ditambah, lingkarannya tetap berputar. Stok belum pulih.','<b>C.</b> Pesan resmi dan kuota memotong dua sambungan. Usulan sampai ke Pemda 12 Okt.'][c]:'';
     const v=STOCK[Math.min(S.day,16)-1],sc=88/4200,y=188-v*sc,ym=188-STOCK[9]*sc;gl.setAttribute('y',y.toFixed(1));gl.setAttribute('height',(v*sc).toFixed(1));gm.setAttribute('transform',`translate(0,${ym.toFixed(1)})`);gmt.setAttribute('y',(ym+5).toFixed(1));gt.textContent=nf(Math.round(v))+' KL';
     if(!run_&&!calm.matches){run_=1;tickOn(loopTick);}else if(calm.matches)loopTick(0);}};}
+
+/* ---------- Room: the queue that more trucks do not clear (scene 8). The October chart zoomed on 9–19 Oct, panic buying
+   12–16 Oct marked. The simulation adds trucks on top of what came: as on the real 12–16 Oct (3,809 KL extra, the stock
+   rose only 427 KL, 11%), most of it is bought straight away, so the stock barely moves and the queue stays. ---------- */
+const TQ=[0,2000,4000,8000],XTRA=IN.slice(11,16).reduce((a,b)=>a+b,0)-5*NIN,KEPT=(STOCK[15]-STOCK[10])/XTRA;
+function queueRoom(){
+  const el=el_('div','env e-q');el.innerHTML=`<svg class="svq" role="img" aria-label="Stok, sales in dan sales out 9–19 Oktober, dengan simulasi tambahan kiriman truk"></svg>`;
+  const sv=$('.svq',el);let sz='',kq=-1;const f1=v=>v.toFixed(1),D0=9,D1=19,ND=D1-D0+1;
+  function build(){
+    const W=Math.max(280,sv.clientWidth),H=Math.max(240,sv.clientHeight),sm=W<430;sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const L=sm?38:50,R=sm?12:22,pw=W-L-R,ph=Math.min(H-(sm?70:90),pw*.62),T=Math.max(sm?34:46,(H-ph-24)/2),P=T+ph,cw=pw/ND,X=d=>L+(d-D0+.5)*cw,xL=d=>L+(d-D0)*cw,Y=v=>T+ph*(1-v/7000),bw=Math.max(4,cw*.32),hh=v=>Math.max(0,Y(0)-Y(v));
+    const grid=[0,2000,4000,6000].map(v=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/><text class="yl" x="${L-6}" y="${f1(Y(v)+4)}">${v?(v/1000)+'.000':'0'}</text>`).join('');
+    const xl=Array.from({length:ND},(_,k)=>`<text class="xl" x="${f1(X(D0+k))}" y="${f1(P+17)}">${D0+k}</text>`).join('')+`<text class="xl u" x="${f1(W-R)}" y="${f1(P+32)}">Oktober</text>`;
+    const band=`<rect class="pbz" x="${f1(xL(13))}" y="${T}" width="${f1(cw*4)}" height="${f1(ph)}"/><text class="pbt" x="${f1(xL(13)+cw*2)}" y="${T+16}">Panic buying</text>`;
+    let bars='';for(let d=D0;d<=D1;d++){const i=d-1,x=X(d);bars+=`<g class="qd" style="--k:${d-D0}"><rect class="bi" x="${f1(x-bw-1)}" y="${f1(Y(IN[i]))}" width="${f1(bw)}" height="${f1(hh(IN[i]))}" rx="2"/><rect class="bo" x="${f1(x+1)}" y="${f1(Y(OUT[i]))}" width="${f1(bw)}" height="${f1(hh(OUT[i]))}" rx="2"/>`+
+      (d>=12&&d<=16?`<rect class="xi" data-d="${d}" x="${f1(x-bw-1)}" width="${f1(bw)}" rx="2"/><rect class="xo" data-d="${d}" x="${f1(x+1)}" width="${f1(bw)}" rx="2"/>`:'')+`</g>`;}
+    const pts=a=>a.map((v,k)=>`${f1(X(D0+k))},${f1(Y(v))}`).join('L'),act=STOCK.slice(D0-1,D1);
+    sv.innerHTML=`${grid}<text class="yl u" x="${L-6}" y="${T-12}">KL/hari</text>${band}${xl}<g class="bars">${bars}</g>
+      <path class="ln" d="M${pts(act)}"/><path class="ls" d="M${pts(act)}"/><g class="lsd"></g><text class="lst" x="${f1(X(16)+8)}"></text>
+      <g class="lg"><rect class="lgi" x="${L}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+14}" y="${T-21}">masuk</text><rect class="lgo" x="${L+(sm?58:66)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?72:80)}" y="${T-21}">terjual</text>
+      <rect class="lgx" x="${L+(sm?120:136)}" y="${T-30}" width="10" height="10" rx="2"/><text x="${L+(sm?134:150)}" y="${T-21}">tambahan truk</text></g>`;
+    el._g={X,Y,T,P,act,bw};kq=-1;}
+  return{el,sync(){const k=[sv.clientWidth,sv.clientHeight].join();if(k!==sz){sz=k;build();}
+    const q=S.tq||0;if(q===kq||!el._g)return;kq=q;const{X,Y,act}=el._g,x=TQ[q],per=x/5,kept=per*KEPT;el.dataset.tq=q;
+    $$('.xi',el).forEach(r=>{const i=+r.dataset.d-1;r.setAttribute('y',f1(Y(IN[i]+per)));r.setAttribute('height',f1(Math.max(0,Y(IN[i])-Y(IN[i]+per))));});
+    $$('.xo',el).forEach(r=>{const i=+r.dataset.d-1,a=per-kept;r.setAttribute('y',f1(Y(OUT[i]+a)));r.setAttribute('height',f1(Math.max(0,Y(OUT[i])-Y(OUT[i]+a))));});
+    const sim=act.map((v,j)=>{const d=D0+j;return v+kept*Math.max(0,Math.min(5,d-11));});
+    $('.ls',el).setAttribute('d','M'+sim.map((v,j)=>`${f1(X(D0+j))},${f1(Y(v))}`).join('L'));
+    const t=$('.lst',el);t.setAttribute('y',f1(Y(sim[16-D0])-10));t.textContent=x?`stok +${nf(Math.round(kept*5))} KL`:'';}};}
 
 /* ---------- Room: two timelines of the same October ---------- */
 function timeRoom(){
@@ -404,4 +433,4 @@ function riskRoom(){
     $$('.rw',el).forEach((r,q)=>{const v=a?RSK[q][2]:RSK[q][1];r.style.setProperty('--v',v/25);r.dataset.l=rkL(v);$('.rv2',r).innerHTML=a?`<small>${RSK[q][1]} →</small>${v}`:`${v}`;});}};}
 
 @@LAB@@
-const ROOM={data:()=>chartRoom(0),sim:()=>chartRoom(1),talk:talkRoom,photo:photoRoom,loop:loopRoom,time:timeRoom,panel:panelRoom,card:cardRoom,kpi:kpiRoom,city:cityRoom,qa:qaRoom,plan:planRoom,sign:signRoom,kt:ktRoom,line:lineRoom,hmw:hmwRoom,cycle:cycleRoom,risk:riskRoom};
+const ROOM={data:()=>chartRoom(0),sim:()=>chartRoom(1),talk:talkRoom,photo:photoRoom,loop:loopRoom,time:timeRoom,panel:panelRoom,card:cardRoom,kpi:kpiRoom,city:cityRoom,qa:qaRoom,plan:planRoom,sign:signRoom,kt:ktRoom,line:lineRoom,queue:queueRoom,hmw:hmwRoom,cycle:cycleRoom,risk:riskRoom};

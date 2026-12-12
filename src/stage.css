@@ -498,6 +498,24 @@
 #stage .e-line.sm .bnd .b1{font-size:10.5px}#stage .e-line.sm .bnd .b2{font-size:9.5px}#stage .e-line.sm .pt1{font-size:11px}
 @media (prefers-reduced-motion:reduce){#stage .e-line .dy rect{transition:none}}
 
+/* ---------- Queue (scene 8): the October chart zoomed on the panic buying, with the truck simulation ---------- */
+#stage .e-q{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#stage .svq{width:100%;height:100%;display:block;overflow:visible}
+#stage .e-q .gl{stroke:var(--line);stroke-width:1}
+#stage .e-q .yl{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute);text-anchor:end}#stage .e-q .yl.u{font-weight:600}
+#stage .e-q .xl{font:500 12px "Libre Franklin",sans-serif;fill:var(--mute);text-anchor:middle}#stage .e-q .xl.u{text-anchor:end;font-size:11px}
+#stage .e-q .pbz{fill:color-mix(in srgb,#f2b705 20%,transparent)}#stage .e-q .pbt{font:600 13px "Libre Franklin",sans-serif;fill:light-dark(#8a6400,#f2c94c);text-anchor:middle}
+#stage .e-q .bi{fill:var(--in)}#stage .e-q .bo{fill:var(--out)}
+#stage .e-q .xi{fill:#7fa8d6;stroke:#2f6db5;stroke-width:1;stroke-dasharray:3 2;transition:y .6s cubic-bezier(.2,.75,.2,1),height .6s cubic-bezier(.2,.75,.2,1)}
+#stage .e-q .xo{fill:color-mix(in srgb,var(--out) 60%,#7fa8d6);transition:y .6s cubic-bezier(.2,.75,.2,1) .25s,height .6s cubic-bezier(.2,.75,.2,1) .25s}
+#stage .e-q.fresh .qd rect{transform-box:fill-box;transform-origin:50% 100%;animation:barup .6s cubic-bezier(.2,.75,.2,1) calc(.1s + var(--k)*.04s) backwards}
+#stage .e-q .ln{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+#stage .e-q .ls{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:6 5;opacity:0;transition:opacity .4s}#stage .e-q:not([data-tq="0"]) .ls{opacity:.9}
+#stage .e-q .ls{transition:opacity .4s,d .8s cubic-bezier(.2,.75,.2,1) .4s}
+#stage .e-q .lst{font:700 12.5px Jost,sans-serif;fill:var(--red);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+#stage .e-q .pbt{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+#stage .e-q .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-q .lgi{fill:var(--in)}#stage .e-q .lgo{fill:var(--out)}#stage .e-q .lgx{fill:#7fa8d6;stroke:#2f6db5;stroke-dasharray:3 2}
+
 /* ---------- How Might We (scene 25): from what Bali showed, through two questions, to the answers ---------- */
 #stage .e-hmw{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);column-gap:clamp(22px,5cqw,56px);align-content:center;align-items:center;position:relative}
 #stage .e-hmw .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}

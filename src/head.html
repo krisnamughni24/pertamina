@@ -147,6 +147,16 @@ a{color:inherit}
 #live.view.on i{background:var(--s0);box-shadow:none;animation:none}#live span{font-weight:400;color:var(--mute)}#live.op{cursor:pointer}
 @keyframes lvp{70%{box-shadow:0 0 0 7px transparent}}@media(prefers-reduced-motion:reduce){#live.on i{animation:none}}
 .locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
+/* rooms sit under the deck: let taps outside the caption fall through to them (captions stay live) */
+:root[data-env=room] .deck{pointer-events:none}
+/* cover (deck slide 1) and caption pieces of the outline */
+.meta{margin:2px 0 4px;display:grid;gap:3px 14px;grid-template-columns:auto minmax(0,1fr);font-size:14px;line-height:1.35}
+.meta div{display:contents}.meta dt{font:600 11.5px/1.6 "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}.meta dd{margin:0;color:var(--text)}
+.cap h1 b{font-weight:700;color:var(--ink)}
+.cap .ask{border-radius:12px;padding:10px 13px;background:var(--navy);color:#fff;font-size:15px;line-height:1.4}.cap .ask b{color:#f2b705}
+.cap .ps{font-size:15px;line-height:1.45;color:var(--ink)}.cap .ps b{font-weight:600}
+.thanks{font:500 clamp(22px,2.4vw,30px)/1.1 Jost,sans-serif;color:var(--ink);margin:4px 0 0}
+@media(max-width:819px){.meta{font-size:12.5px;gap:1px 10px}.meta dt{font-size:10.5px}.cap .ps{font-size:13.5px}.cap .ask{font-size:13.5px}}
 /* landscape frame (frame.js): one 1280×720 layout scaled to fit, letterboxed on screens of any other shape */
 :root{--vw:1vw;--vh:1vh;--bars:light-dark(#d3d9e2,#02060d)}html.fx{--vw:12.8px;--vh:7.2px}
 html.fx body{background:var(--bars)}
@@ -235,22 +245,27 @@ body{font-size:16px}
 .logos{display:block;width:min(100%,400px);height:auto;background:#fff;border-radius:8px;padding:5px 4px}
 .lead{font-size:clamp(17px,1.35vw,21px);line-height:1.45}
 </style>
-<section class="s h"><div class="cap">
+<section class="s h">
+<div class="cap">
 <img class="logos" alt="Kementerian Pertahanan, Tut Wuri Handayani, BUMN, Danantara Indonesia, Pertamina" width="1100" height="114" src="data:image/webp;base64,@@LOGO@@">
-<h1>Tandanya datang 7&nbsp;hari sebelum krisis. Keputusannya 6&nbsp;hari sesudahnya.</h1>
-<p class="lead">Kisah tiga belas hari di Bali, Oktober 2026, dan strategi supaya kisah itu tidak terulang.</p>
-<div class="row"><button class="btn" data-film>Putar cerita, 4 menit</button><button class="btn alt" data-step="1">Jelajahi sendiri</button></div>
-<p class="src">Protokol Pengendalian Krisis SPBU. Proposal ALP Kelompok 9 untuk pimpinan PT Pertamina Patra Niaga, Desember 2026.</p>
+<p class="when">Proposal protokol</p>
+<h1>Protokol Pengendalian <b>Krisis</b> SPBU</h1>
+<p class="lead">Tanda bahaya dini. Tindakan berbatas waktu. Bali percontohan.</p>
+<dl class="meta"><div><dt>BUMN</dt><dd>PT Pertamina Patra Niaga</dd></div><div><dt>Kelompok</dt><dd>ALP Kelompok 9 · Desember 2026</dd></div><div><dt>Mentor</dt><dd>Rahman Pramono Wibowo · Direktur Manajemen Risiko</dd></div><div><dt>Project owner</dt><dd>Bapak Daniel · VP Retail Business Support</dd></div></dl>
+<div class="row"><button class="btn" data-film>Putar cerita</button><button class="btn alt" data-step="1">Jelajahi sendiri</button></div>
 <p class="mot"><span id="moi"></span> <button id="mot"></button></p>
-</div><div class="view"></div></section>
+</div><div class="view"></div>
+</section>
 
-<section class="s h"><div class="cap">
+<section class="s h">
+<div class="cap">
 <h2>Satu pulau, satu sistem.</h2>
-<p>Kapal, depot, truk, SPBU, warga. Pertamina dan Pemda yang memutuskan. Coba ganggu salah satunya.</p>
+<p>Ganggu satu titik. Seluruh pulau bereaksi.</p>
 <div class="row chips" id="br"><button data-br="k">Ganggu kapal</button><button data-br="t">Ganggu truk</button><button data-br="w">Sebar kabar "BBM habis"</button><button data-br="">Pulihkan</button></div>
 <p id="brt" class="brt" aria-live="polite"></p>
-<p class="src">Geser, perbesar, atau ketuk bangunan. Peta ilustratif; 1 truk ≈ 500 KL.</p>
-</div><div class="view"></div></section>
+<p class="src">Peta ilustratif · 1 truk ≈ 500 KL</p>
+</div><div class="view"></div>
+</section>
 
 <section class="s skip"><div class="cap">
 <div class="chain" data-at="1"></div>
@@ -274,26 +289,31 @@ body{font-size:16px}
 </div></div>
 </div><div class="view"></div></section>
 
-<section class="s"><div class="cap">
+<section class="s">
+<div class="cap">
 <div class="chain" data-at="0"></div>
 <p class="when">11 Oktober</p>
 <h2>Satu kapal terlambat sandar.</h2>
 <div class="rv"><button class="btn" data-act>Tahan kapal ini</button><div class="late">
-<div class="fact"><b>49%</b><span>BBM yang sampai ke SPBU hari itu: 1.471 dari 3.003 KL</span></div>
-<p class="src">Data ATG; penyebab: <a href="https://amp.suara.com/news/2026/10/16/150632/bbm-langka-di-spbu-bali-gubernur-koster-pasang-badan-jamin-sektor-pariwisata-tetap-aman">Suara.com, 16 Okt 2026</a>.</p>
+<div class="fact"><b>49%</b><span>BBM sampai ke SPBU · 1.471 dari 3.003 KL</span></div>
+<p class="src">ATG · <a href="https://amp.suara.com/news/2026/10/16/150632/bbm-langka-di-spbu-bali-gubernur-koster-pasang-badan-jamin-sektor-pariwisata-tetap-aman">Suara.com, 16 Okt</a></p>
 </div></div>
-</div><div class="view"></div></section>
+</div><div class="view"></div>
+</section>
 
-<section class="s"><div class="cap">
-<div class="chain" data-at="1"></div>
-<p class="when">4 sampai 11 Oktober</p>
+<section class="s">
+<div class="cap">
+<div class="chain" data-at="2"></div>
+<p class="when">4–11 Oktober</p>
 <h2>Tandanya sudah ada sejak 4 Oktober.</h2>
+<p>Bukan 17. Lihat batang yang menguning.</p>
 <div class="rv"><button class="btn" data-act>Putar 4–11 Oktober</button><div class="late">
 <div class="flows f3"><p><b>59%</b><span>kiriman 4 Okt</span></p><p><b>0,85</b><span>hari stok, 10 Okt</span></p><p><b>0,53</b><span>hari stok, 11 Okt</span></p></div>
-<p>Tujuh hari tanda bahaya, tanpa aturan yang membacanya.</p>
-<p class="src">Data ATG seluruh SPBU Bali. Hari stok = sisa stok ÷ penjualan normal 3.027 KL. Pita warna: tahap menurut protokol.</p>
+<p>7 hari tanda bahaya. Tanpa aturan yang membacanya.</p>
+<p class="src">Hari stok = sisa stok ÷ penjualan normal 3.027 KL</p>
 </div></div>
-</div><div class="view"></div></section>
+</div><div class="view"></div>
+</section>
 
 <section class="s skip"><div class="cap">
 <div class="chain" data-at="3"></div>
@@ -316,24 +336,30 @@ body{font-size:16px}
 </div></div>
 </div><div class="view"></div></section>
 
-<section class="s"><div class="cap">
-<div class="chain" data-at="3"></div>
-<p class="when">12 sampai 16 Oktober</p>
-<h2>Antrean melahirkan antrean.</h2>
-<p>Kiriman sudah normal sejak 12 Okt. Lingkaran ini tetap berputar sendiri.</p>
-<div class="rv"><button class="btn" data-act>Coba tambah truk</button><div class="late">
-<div class="flows"><p><b>−1.532 KL</b><span>hilang pada 11 Okt</span></p><p><b>+3.809 KL</b><span>kiriman ekstra 12–16 Okt, 2,5 kali lipat</span></p></div>
-<p class="src">Stok 16 Okt 2.040 KL, masih di bawah 10 Okt. Data ATG; diskusi Retail Business Support, 30 Nov 2026.</p>
-</div></div>
-</div><div class="view"></div></section>
-
-<section class="s inv"><div class="cap">
+<section class="s">
+<div class="cap">
 <div class="chain" data-at="4"></div>
-<h2>Pasokan tipis memulai krisis. Keputusan tanpa pemicu memperpanjangnya.</h2>
-<p class="lead">Datanya ada setiap hari. Yang belum ada: pemicu terukur, siapa memutuskan apa, paling lambat kapan.</p>
-<button class="btn alt" data-sheet="3">Lihat analisis penyebab</button>
-<p class="src">Analisis Kepner-Tregoe kelompok.</p>
-</div><div class="view"></div></section>
+<p class="when">12–16 Oktober</p>
+<h2>Truk normal. Antrean tetap.</h2>
+<p>Khawatir → isi penuh → stok turun → antre.</p>
+<div class="rv"><button class="btn" data-act>Coba tambah truk</button><div class="late">
+<div class="flows f3"><p><b>+35%</b><span>penjualan puncak</span></p><p><b>15 → 40 L</b><span>per pengisian</span></p><p><b>+3.809 KL</b><span>kiriman ekstra</span></p></div>
+<p class="src">ATG 12–16 Okt · diskusi Retail, Nov 2026</p>
+</div></div>
+</div><div class="view"></div>
+</section>
+
+<section class="s inv">
+<div class="cap">
+<div class="chain" data-at="3"></div>
+<p class="when">Timeline keputusan</p>
+<h2>Tanda datang 7&nbsp;hari lebih awal. Keputusan 6&nbsp;hari terlambat.</h2>
+<p>Data ada. Pemicu tidak.</p>
+<div class="rv"><button class="btn" data-act>Ulang dengan protokol</button><div class="late">
+<div class="fact"><b>5 hari</b><span>lebih cepat ke Pemda: 12 Okt, bukan 17</span></div>
+</div></div>
+</div><div class="view"></div>
+</section>
 
 <section class="s"><div class="cap">
 <div class="chain" data-at="4"></div>
@@ -391,14 +417,17 @@ body{font-size:16px}
 .now b{font:600 24px/1.1 Jost,sans-serif}.now span{font-size:15px;line-height:1.4;grid-column:1/3}
 .now button{min-height:40px;padding:0 14px;border-radius:9px;background:#fff;color:#0b2d5b;font-weight:600;font-size:14px;white-space:nowrap}
 </style>
-<section class="s"><div class="cap">
-<h2>Tujuh titik pantau, satu pemimpin, satu tenggat.</h2>
-<p>Ketuk indikator: status, pemimpin, dan tenggat langsung menyala.</p>
+<section class="s">
+<div class="cap">
+<p class="when">Indikator</p>
+<h2>5 leading. 2 lagging.</h2>
+<p>Ketuk indikator. Status langsung menyala.</p>
 <div class="now" aria-live="polite"><b class="nowt"></b><button class="next24">Maju 24 jam</button><span class="nowr"></span></div>
 <div class="row chips pre"><button data-p="0,0,0,0,1,0,0">4 Okt</button><button data-p="0,0,0,0,2,0,0">11 Okt</button><button data-p="0,0,0,0,2,3,3">13 Okt</button><button data-p="0,0,2,0,0,0,0">Satu sinyal publik</button><button data-p="0,0,0,0,0,0,0">Normal</button></div>
-<button class="btn alt" data-sheet="4">Buka tabel tujuh indikator</button>
-<p class="src">Versi 1: indikator 5, 6, 7 dan laporan SPBU. Indikator 1, 2, 4 menyusul.</p>
-</div><div class="view"></div></section>
+<button class="btn alt" data-sheet="4">Tabel 7 indikator</button>
+<p class="src"><b>Waspada</b> 1 sinyal · <b>Krisis/Darurat</b> indikator 4/5 atau 2 kelompok · <b>Turun</b> 1 tahap per 24 jam aman</p>
+</div><div class="view"></div>
+</section>
 
 <style>
 .clock{display:grid;gap:0;list-style:none}
@@ -408,21 +437,25 @@ body{font-size:16px}
 .clock button.on{background:var(--surface);opacity:1}
 .clock button.on b{color:var(--red)}
 </style>
-<section class="s"><div class="cap">
-<p class="when">4 Oktober, diulang dengan protokol</p>
-<h2>Tujuh hari itu dipakai untuk mencegah.</h2>
+<section class="s">
+<div class="cap">
+<p class="when">4 Oktober · kartu Waspada</p>
+<h2>7 hari dipakai untuk mencegah.</h2>
 <ol class="clock" id="clock14"></ol>
 <div class="row"><button class="btn alt replay">Putar lagi</button></div>
-<p class="src">Kartu Waspada: dipimpin SBM, lapor ke SAM ≤ 30 menit.</p>
-</div><div class="view"></div></section>
+<p class="src">Dipimpin SBM · lapor SAM ≤ 30 menit</p>
+</div><div class="view"></div>
+</section>
 
-<section class="s"><div class="cap">
-<p class="when">11 Oktober, diulang dengan protokol</p>
-<h2>Kalau krisis tetap datang, 24 jam pertama sudah terbagi.</h2>
+<section class="s">
+<div class="cap">
+<p class="when">11 Oktober · kartu Krisis</p>
+<h2>24 jam pertama sudah terbagi.</h2>
 <ol class="clock" id="clock15"></ol>
 <div class="row"><button class="btn alt replay">Putar lagi</button></div>
-<p class="src">Kartu Krisis: dipimpin SAM. Kuota = wewenang Retail; pembatasan = wewenang Pemda.</p>
-</div><div class="view"></div></section>
+<p class="src">Dipimpin SAM · kuota = Retail · pembatasan = Pemda</p>
+</div><div class="view"></div>
+</section>
 
 <style>
 .tg{display:grid;grid-template-columns:minmax(0,1.25fr) auto auto;gap:0 18px;font-size:16px;max-width:520px}
@@ -430,12 +463,14 @@ body{font-size:16px}
 .tg b{font:600 21px/1.1 Jost,sans-serif;color:var(--ink);white-space:nowrap}.tg i{font-style:normal;color:var(--red);font-weight:600;white-space:nowrap}
 .tg span{flex-wrap:wrap;column-gap:8px}.tg small{color:var(--mute);font-size:13px}.tg .hd{font-size:14px;color:var(--mute);padding-top:0}
 </style>
-<section class="s"><div class="cap">
-<h2>Antrean Bali menelan 3,9 juta jam. Protokol memangkasnya hampir separuh.</h2>
-<p>Pasokan sama. Tiga tuas: pembatasan 14 Okt, lonjakan beli −50%, SPBU 24 jam 11 Okt.</p>
+<section class="s">
+<div class="cap">
+<h2>3,9 juta jam antre. Protokol memangkas hampir separuh.</h2>
+<p>Pasokan sama. 3 tuas: pembatasan 14 Okt · lonjakan −50% · SPBU 24 jam.</p>
 <div class="row chips" id="prot"><button data-v="0">Simulasi 1 · aktual</button><button data-v="1">Simulasi 2 · protokol</button></div>
-<p class="src">Model kelompok, bukan pengukuran. 214 SPBU, 8 L per transaksi, nilai waktu 50–100% UMP Bali. Biaya sosial ditanggung masyarakat.</p>
-</div><div class="view"></div></section>
+<p class="src">Model kelompok, bukan pengukuran · 214 SPBU</p>
+</div><div class="view"></div>
+</section>
 
 <section class="s skip"><div class="cap">
 <h2>Krisis berikutnya bisa dimulai dari satu pesan.</h2>
@@ -482,37 +517,94 @@ body{font-size:16px}
 .dec input::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
 .dec input:checked{background:var(--s0)}.dec input:checked::after{left:23px}
 </style>
-<section class="s"><div class="cap">
+<section class="s">
+<div class="cap">
 <h2>Empat keputusan menyalakan jalur itu.</h2>
 <div class="dec" id="dec">
-<label for="k1"><i>1</i>Sahkan protokol sebagai turunan PKD<input type="checkbox" role="switch" id="k1"></label>
+<label for="k1"><i>1</i>Sahkan protokol, turunan PKD<input type="checkbox" role="switch" id="k1"></label>
 <label for="k2"><i>2</i>Buka data untuk kalibrasi<input type="checkbox" role="switch" id="k2"></label>
-<label for="k3"><i>3</i>Uji bertahap di Bali<input type="checkbox" role="switch" id="k3"></label>
-<label for="k4"><i>4</i>Siapkan kesepakatan sejak masa normal<input type="checkbox" role="switch" id="k4"></label>
+<label for="k3"><i>3</i>Uji coba bayangan 3 bulan di Bali<input type="checkbox" role="switch" id="k3"></label>
+<label for="k4"><i>4</i>Kesepakatan Pemda sejak masa normal<input type="checkbox" role="switch" id="k4"></label>
 </div>
 <p id="okt" aria-live="polite" style="font-weight:600;color:var(--ink)"></p>
-<p class="src">Bulan 1–2: pengesahan, data, simulasi meja. Bulan 3–4: uji coba bayangan di Bali.</p>
-<button class="btn alt" data-sheet="10">Rincian tiap keputusan</button>
-</div><div class="view"></div></section>
+<button class="btn alt" data-sheet="10">Rincian keputusan</button>
+</div><div class="view"></div>
+</section>
 
-<section class="s"><div class="cap">
+<section class="s">
+<div class="cap">
 <p class="when">Lab simulasi · satu SPBU rawan</p>
-<h2>Satu SPBU, tujuh belas hari.</h2>
-<p>Jalankan Oktober tanpa protokol, lalu dengan protokol. Perhatikan kapan antrean mulai.</p>
+<h2>Satu SPBU, 17 hari.</h2>
+<p>Tanpa vs dengan protokol. Kapan antrean mulai?</p>
 <div class="row chips" id="lmode"><button data-lm="0">Tanpa protokol</button><button data-lm="1">Dengan protokol</button><button data-lm="2">Bandingkan</button></div>
 <div class="row lrun"><button class="btn" id="lplay">Jalan ▶</button><div class="row chips" id="lsp"><button data-s="1">1×</button><button data-s="3">3×</button></div></div>
 <details id="lvar"><summary>Ubah asumsi</summary><div class="vars"></div><div class="row"><button class="btn" id="lapply">Terapkan ▶</button><button class="btn alt" id="lreset">Kembalikan bawaan</button></div></details>
-<p class="src">Model ilustratif SPBU rekaan, bukan pengukuran: permintaan normal 2.200 kendaraan per hari, kiriman mengikuti rasio harian Bali. Satu SPBU rawan, bukan rata-rata Bali seperti simulasi kelompok.</p>
-</div><div class="view"></div><div class="labp"></div></section>
+<p class="src">Model ilustratif, bukan pengukuran · 2.200 kendaraan/hari</p>
+</div><div class="view"></div><div class="labp"></div>
+</section>
 
 
-<section class="s h fin"><div class="cap">
+<section class="s h fin">
+<div class="cap">
 <h1>Datanya sudah ada. Yang kurang, cara membacanya.</h1>
-<ol class="concl"><li><b>Krisis berlarut bukan karena BBM habis.</b></li><li><b>Tanda bahaya terbaca 4 Oktober, tujuh hari sebelum krisis.</b></li><li><b>Dampak turun hampir separuh, dengan biaya hampir nol.</b></li></ol>
-<p class="lead">Kami meminta persetujuan: sahkan protokol versi 1 dan mulai uji coba bayangan di Bali.</p>
+<ol class="concl"><li><b>Krisis berlarut bukan karena BBM habis.</b></li><li><b>Tanda terbaca 4 Okt, 7 hari sebelum krisis.</b></li><li><b>Jam tunggu −48%, biaya hampir nol.</b></li></ol>
+<p class="lead"><b>Minta:</b> sahkan protokol v1 · uji coba bayangan 3 bulan di Bali · Retail pemilik dokumen.</p>
 <div class="row"><button class="btn" data-step="20">Kembali ke empat keputusan</button><button class="btn alt" data-sheet="1">Buka lampiran</button></div>
-<p class="src">ALP Kelompok 9. Mentor: Rahman Pramono Wibowo, Direktur Manajemen Risiko. Project owner: Bapak Daniel, VP Retail Business Support.</p>
-</div><div class="view"></div></section>
+<p class="src">ALP Kelompok 9 · Mentor: Rahman Pramono Wibowo · PO: Bapak Daniel · PKD = Pedoman Penanggulangan Keadaan Darurat</p>
+<p class="thanks">Terima kasih.</p>
+</div><div class="view"></div>
+</section>
+<section class="s">
+<div class="cap">
+<p class="when">Kepner-Tregoe</p>
+<h2>Bukan sekadar BBM habis.</h2>
+<div class="rv"><button class="btn" data-act>Ungkap yang terjadi</button><div class="late">
+<p class="src">Data ATG seluruh SPBU Bali, 1–22 Okt 2026</p>
+</div></div>
+</div><div class="view"></div>
+</section>
+<section class="s">
+<div class="cap">
+<div class="chain" data-at="1"></div>
+<p class="when">4–17 Oktober</p>
+<h2>14 hari stok di bawah rata-rata.</h2>
+<p>Dugaan pertama: pembatasan 17 Okt yang menolong.</p>
+<div class="rv"><button class="btn" data-act>Lihat sales in vs sales out</button><div class="late">
+<div class="flows"><p><b>111–154%</b><span>sales in, 13–17 Okt</span></p><p><b>+35%</b><span>sales out · panic buying</span></p></div>
+<p>Benarkah masalahnya di tanggal 17?</p>
+<p class="src">ATG Bali 1–22 Okt · ganjil-genap 17–19 Okt</p>
+</div></div>
+</div><div class="view"></div>
+</section>
+<section class="s">
+<div class="cap">
+<p class="when">Masalah</p>
+<h2>Dua pertanyaan yang harus dijawab.</h2>
+<dl class="meta"><div><dt>Pengguna</dt><dd>SBM dan pengawas SPBU</dd></div><div><dt>Kebutuhan</dt><dd>Pedoman krisis, bukan keputusan mendadak</dd></div><div><dt>Tujuan</dt><dd>Gangguan pasokan tidak menjadi krisis</dd></div></dl>
+<p class="src">HMW = How Might We · SBM = Sales Branch Manager</p>
+</div><div class="view"></div>
+</section>
+<section class="s">
+<div class="cap">
+<p class="when">Solusi</p>
+<h2>6 langkah. Diulang setiap hari.</h2>
+<p>Naik cepat, turun pelan.</p>
+<div class="rv"><button class="btn" data-act>Putar contoh Bali</button><div class="late">
+<p class="src">Diuji dengan data stok harian Bali, Okt 2026</p>
+</div></div>
+</div><div class="view"></div>
+</section>
+<section class="s">
+<div class="cap">
+<p class="when">Opportunity loss</p>
+<h2>Rp47–83 miliar hilang dalam 6 hari.</h2>
+<p>Waktu antre + BBM terbuang. Ditanggung masyarakat.</p>
+<div class="rv"><button class="btn" data-act>Terapkan protokol</button><div class="late">
+<p>5 risiko utama turun. Skor 20 → 9.</p>
+<p class="src">Model kelompok · nilai waktu 50–100% UMP Bali · skor = probabilitas × dampak</p>
+</div></div>
+</div><div class="view"></div>
+</section>
 </main>
 <div id="zoom"><button id="zi" aria-label="Perbesar peta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zo" aria-label="Perkecil peta"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="zh" aria-label="Kembali ke bingkai adegan" hidden><svg viewBox="0 0 24 24"><path d="M4 10V4h6M4.5 4.5A9 9 0 1 1 3 13"/></svg></button></div>
 <div id="card" role="region" aria-live="polite" aria-label="Keterangan objek" hidden></div>

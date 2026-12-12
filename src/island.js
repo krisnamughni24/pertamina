@@ -162,7 +162,7 @@ function target(){const i=S.i,d=S.day;let a=i===11?simState(d):i===1?brState():i
  if(i===18){a=Object.assign(actual(11,17),{stage:2,sens:1,lv:[0,0,0,0,2,0,0],data:1,prop:1,queue:7,worry:3});}
  if(i===19){a.penjor=S.mon>=2?1:0;a.busy=S.mon===2?1:0;a.sens=S.mon>=1?1:0;a.stage=S.mon>=1?0:-1;a.data=S.mon>=1?1:0;a.lv=[0,0,0,0,0,0,0];}
  if(i===20){const o=S.ok;a.stage=o[0]?0:-1;a.sens=o[1];a.data=o[1];a.lv=[0,0,0,0,0,0,0];a.prop=a.dec=o[3];a.board=o[3];}
- if(i>=22){a=Object.assign(actual(11,17),{stage:2,sens:1,lv:[0,0,0,0,2,0,0],data:1,prop:1,dec:1,board:1,queue:6,worry:2});}
+ if(i===22){a=Object.assign(actual(11,17),{stage:2,sens:1,lv:[0,0,0,0,2,0,0],data:1,prop:1,dec:1,board:1,queue:6,worry:2});}
  return a;}
 /* Labels */
 const sysL=()=>S.i===1||(S.i===12&&S.opt===0)||(S.i===20&&S.last<0&&!S.ok.every(Boolean))||(S.i===21&&S.focus<0),kmOff=()=>!small()||S.i!==1;
@@ -184,7 +184,7 @@ const OBJ={
  pemda:['Pemda',()=>cur.bar?'Ganjil-genap dan batas pembelian berlaku.':cur.prop?'Menerima usulan pembatasan beserta data wilayah.':'Berwenang membatasi pembelian. Belum ada usulan yang masuk.',['spbu'],()=>E(...PP),18],
  pos:['Titik SPBU',()=>`Salah satu dari 40 titik pada peta. Warnanya mengikuti rata-rata stok Bali: ${cv_()}.`,[],()=>E(...ST39[S.pos||0]),16]};
 const LVO={ship:'ship',truck:'extra',depot:'extra',spbu:'quota',warga:'rumor',hq:'msg',pemda:'R'},FOC={warga:0,hq:1,pemda:2,spbu:3};
-const tap=(id,p)=>()=>{if(S.i===21&&id in FOC)return focus(FOC[id]);if(S.i===11&&id in LVO)return pull(LVO[id]);if(waiting()&&HOT[S.i][0]===id)return doAct();S.pos=p;select(id);},any=()=>true;
+const tap=(id,p)=>()=>{if(S.i===21&&id in FOC)return focus(FOC[id]);if(S.i===11&&id in LVO)return pull(LVO[id]);if(waiting()&&HOT[S.i]&&HOT[S.i][0]===id)return doAct();S.pos=p;select(id);},any=()=>true;
 const hShip=hit(V(),13,7,5,tap('ship'),any,'Kapal',1);[[E(57,-3.5),11,4,10,'depot'],[E(...WP),21,5,20,'warga'],[E(...KP),15,8,8,'hq'],[E(...TP),3,7,3,'hq'],[E(...PP),7,5,6,'pemda'],[hw(0,0,0),23,5,18,'spbu']].forEach(([p,w,h,d,id])=>hit(p,w,h,d,tap(id),any,OBJ[id][0]));
 [[tShip,'ship'],[tLate,'ship'],[tDep,'depot'],[tTrk,'truck'],[tSpb,'spbu'],[tWrg,'warga'],[tKan,'hq'],[tPem,'pemda'],[tStk,'spbu'],[tQ,'spbu'],[tK1,'warga'],[tG,'pemda'],[tJ,'hq']].forEach(([t,id])=>t.fn=tap(id));
 for(let i=1;i<HWY.length-1;i+=2)hit(E(...HWY[i]),3.6,2.6,3.6,tap('truck'),any,'Truk tangki');ST39.forEach((p,i)=>hit(E(...p),3.4,3.4,3.4,tap('pos',i),any,'Titik SPBU'));
@@ -241,4 +241,6 @@ const HELI=C(-4,2,200,116,4,56,.8),SYS=C(27,-9,116,66,6,50,.84);
 const CAMS=[HELI,SYS,C(42,-10,25,14,4),C(19,-7,40,26,6,42),C(71,-20,42,32,8),C(13,-6,20,16,6),C(-3,2,42,30,5),C(13.5,-8.5,34,30,6),C(2.5,0,48,42,6,42),C(31,-7,40,46,8,42),C(23,-11,48,42,7,42),C(12,-4,146,96,4,55,.82),
 ()=>[SYS,C(38,-8,34,20,5),C(28,-8,44,46,7,42)][S.opt],C(15.5,1,68,46,7,42),()=>[C(35,8,21,14,8),C(64,-13,34,26,7),C(14,-9,34,28,6),C(-2,7,28,19,5)][S.step],()=>[C(36,6.5,22,15,8),C(38,7,20,14,8),C(56,-5,26,16,5),C(14,-8,30,24,6),C(28,-22,20,14,6)][S.step],C(14,-3,68,50,7,44),C(-1,0,64,46,7,46),
 ()=>[C(13,-6,20,16,6),C(34,5,20,12,8),C(28,-22,20,14,6),C(13,-9,26,20,6),C(13.5,-8.5,34,30,6),C(37.5,7,22,14,8)][S.qa],()=>[C(37,6,24,16,8),C(26,-1,50,30,7,42),C(13,-9,32,26,7),C(33,4,18,10,8),C(0,4,330,170,4,60,.62)][S.mon],()=>S.last<0?SYS:[C(35,5.5,22,15,8),C(6,1,50,38,7,42),HELI,C(33,-9,36,40,7,42)][S.last],C(9,-5,30,24,6),C(8,-4,176,104,4,54,.74)];
+/* rooms added later (23 Kepner-Tregoe, 24 stock line, 25 How Might We, 26 six steps, 27 risk): the field behind them during the portal */
+CAMS.push(SYS,CAMS[5],CAMS[13],CAMS[13],CAMS[16]);
 const camNow=i=>typeof CAMS[i]==='function'?CAMS[i]():CAMS[i];

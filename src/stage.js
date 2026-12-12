@@ -252,19 +252,24 @@ function signRoom(){
   $$('li',el).forEach(li=>{li.onclick=()=>$('#k'+(+li.dataset.k+1)).click();li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();li.click();}};});
   return{el,sync(){const n=S.ok.filter(Boolean).length;$$('li',el).forEach((li,k)=>{li.classList.toggle('on',!!S.ok[k]);li.setAttribute('aria-checked',!!S.ok[k]);});el.classList.toggle('all',n===4);$('.pr2',el).textContent=n?`${n}/4 disetujui`:'Ketuk untuk setuju';}};}
 
-/* ---------- Room: Kepner-Tregoe, starting from what did not happen (deck slide 2) ---------- */
-const KT=[['Apa','Pasokan kurang · in hingga 154%','Stok tipis 4–11 Okt → antrean bertahan',24],
- ['Di mana','Lonjakan terjadwal','Gangguan mendadak',4],
- ['Kapan','Setelah 17 Okt','13–17 Okt',8],
- ['Sejauh apa','SPBU siap','13 hari · antre 4–8 jam',16]];
+/* ---------- Room: Kepner-Tregoe as four flip cards. Front: what did NOT happen (the easy guess). Back: what did.
+   One big phrase per face so the room reads at a glance while the speaker talks. ---------- */
+const KTI={what:'<path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5 7.2 12 3z"/>',
+ where:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+ when:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ how:'<path d="M6 3h12M6 21h12M7.5 3c0 5 9 5 9 9s-9 4-9 9M16.5 3c0 5-9 5-9 9s9 4 9 9"/>'};
+const KT=[['what','Apa','BBM kurang','masuk hingga 154%','Antrean bertahan','stok tipis 4–11 Okt',24],
+ ['where','Di mana','Lonjakan terjadwal','Lebaran, Nataru','Gangguan mendadak','belum ada pedoman',4],
+ ['when','Kapan','Setelah 17 Okt','','13–17 Okt','puncak 14–15 Okt',8],
+ ['how','Sejauh apa','SPBU siap','','13 hari','antre 4–8 jam',16]];
 function ktRoom(){
   const el=el_('div','env e-kt');
-  el.innerHTML=`<div class="ktg" role="table" aria-label="Kepner-Tregoe: IS NOT dan IS">
-   <div class="kx k-h" role="row"><span role="columnheader">Dimensi</span><span role="columnheader" class="k-no">IS NOT</span><span role="columnheader" class="k-is">IS</span></div>
-   ${KT.map((r,q)=>`<div class="kx" role="row" style="--q:${q}"><b role="rowheader">${r[0]}</b><span role="cell" class="k-no">${esc(r[1])}</span><span role="cell" class="k-is"><i class="qm" aria-hidden="true">?</i><span class="k-cv">${esc(r[2])}</span><button class="go2" data-step="${r[3]}" aria-label="Lihat buktinya">›</button></span></div>`).join('')}
-  </div>
+  el.innerHTML=`<ul class="ktg" aria-label="Kepner-Tregoe: bukan ini, tapi ini">${KT.map((r,q)=>`<li class="ktc" style="--q:${q}"><div class="ktin">
+    <div class="ktf"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span><small>Bukan</small><strong>${esc(r[2])}</strong>${r[3]?`<em>${esc(r[3])}</em>`:''}</div>
+    <div class="ktb"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span><small>Tapi <s>${esc(r[2])}</s></small><strong>${esc(r[4])}</strong><em>${esc(r[5])}</em><button class="go2" data-step="${r[6]}" aria-label="Lihat buktinya: ${esc(r[4])}">›</button></div>
+   </div></li>`).join('')}</ul>
   <p class="ktq"><b>Pasokan normal sejak 12 Okt.</b> Kenapa stok tetap kosong?</p>`;
-  return{el,sync(){el.classList.toggle('go',!!S.done);}};}
+  return{el,sync(){const on=!!S.done;el.classList.toggle('go',on);$$('.ktf',el).forEach(f=>f.setAttribute('aria-hidden',on));$$('.ktb',el).forEach(b=>{b.setAttribute('aria-hidden',!on);b.inert=!on;});}};}
 
 /* ---------- Room: one chart, four steps (scene 24). The stock line seems to point at 17 October; sales in and out show
    panic buying; the same stock in days turns yellow from 4 October; the decision timeline closes it. ---------- */

@@ -303,10 +303,12 @@ function lineRoom(){
     const pts=STOCK.map((v,k)=>`${f1(X(k+1))},${f1(Y(v))}`).join('L'),dots=STOCK.map((v,k)=>`<circle class="dt" data-d="${k+1}" cx="${f1(X(k+1))}" cy="${f1(Y(v))}" r="${sm?3.2:4.2}"/>`).join('');
     const x17=X(17),y17=Y(STOCK[16]);
     const pt=`<g class="p17"><circle class="pr" cx="${f1(x17)}" cy="${f1(y17)}" r="11"/><text class="pt1" x="${f1(sm?x17-12:x17+12)}" y="${f1(y17+(sm?24:30))}" text-anchor="${sm?'end':'start'}">17 Okt · pembatasan</text></g>`;
+    /* indicator 5 of the protocol: deliveries under 70% of normal mean Waspada; the two red bars fall under it */
+    const yt=Y(.7*NIN),thr=`<g class="thg"><line class="thr" x1="${L}" x2="${W-R}" y1="${f1(yt)}" y2="${f1(yt)}"/><text class="thx" x="${W-R-4}" y="${f1(yt-6)}">${sm?'ambang masuk 70%':'Ambang Waspada: BBM masuk < 70% normal'}</text></g>`;
     const hi=`<g class="hi"><text class="call" x="${f1(X(4)-bw-3)}" y="${f1(Y(IN[3])-6)}">59%</text><text class="call" x="${f1(X(11)-bw-3)}" y="${f1(Y(IN[10])-6)}">49%</text></g>`;
     s1.innerHTML=`<g class="pl">${grid}<text class="yl u" x="${L-6}" y="${T-10}">KL/hari</text>${xl}
       ${band(13,16,'y pb','Panic buying',sm?'':'penjualan s.d. +35%')}${band(4,10,'y wa','7 hari Waspada',sm?'tanpa tindakan':'tanpa tindakan')}${band(11,17,'r mk','Minggu keputusan',sm?'akar masalah':'akar masalah, bukan panic buying')}
-      <g class="bars">${bars}</g>${hi}<path class="ln" pathLength="100" d="M${pts}"/><g class="dts">${dots}</g>${pt}
+      <g class="bars">${bars}</g>${thr}${hi}<path class="ln" pathLength="100" d="M${pts}"/><g class="dts">${dots}</g>${pt}
       <g class="lg"><rect class="i" x="${L}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+14}" y="${T-13}">sales in</text><rect class="o" x="${L+(sm?62:72)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?76:86)}" y="${T-13}">sales out</text></g>
       <line class="l-cur" y1="${T}" y2="${f1(P)}"/><text class="rd" x="${W-R}" y="${T-10}"></text></g>`;
     el._X=X;}

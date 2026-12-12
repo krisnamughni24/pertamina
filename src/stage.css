@@ -469,7 +469,13 @@
 #stage .e-line:is([data-gs="4"],[data-gs="5"]) .dy rect:not(.lo){opacity:.4}
 #stage .e-line:is([data-gs="4"],[data-gs="5"]) .bi.lo{fill:var(--red)}
 #stage .e-line.hl .dy:not(.sel) rect{opacity:.18}
-#stage .e-line .hi{opacity:0;transition:opacity .4s}#stage .e-line:is([data-gs="4"],[data-gs="5"]) .hi{opacity:1}
+#stage .e-line .hi{opacity:0;transition:opacity .4s}#stage .e-line:is([data-gs="4"],[data-gs="5"]) .hi{opacity:1}#stage .e-line[data-gs="4"] .hi{transition-delay:.7s}
+/* the Waspada line for deliveries comes first, then the two bars under it turn red */
+#stage .e-line .thg{opacity:0;transition:opacity .4s}#stage .e-line:is([data-gs="4"],[data-gs="5"]) .thg{opacity:1}
+#stage .e-line .thr{stroke:#d9a400;stroke-width:2;stroke-dasharray:7 5}
+#stage .e-line.fresh .thr,#stage .e-line[data-gs="4"] .thr{stroke-dashoffset:0}
+#stage .e-line .thx{font:600 12px "Libre Franklin",sans-serif;fill:light-dark(#8a6400,#f2c94c);text-anchor:end;paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+#stage .e-line[data-gs="4"] .bi.lo{transition:fill .45s .7s}
 #stage .e-line .call{font:700 13px Jost,sans-serif;fill:var(--red);text-anchor:middle}
 #stage .e-line .lg{opacity:0;transition:opacity .5s .4s}#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) .lg{opacity:1}
 #stage .e-line .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-line .lg .i{fill:var(--in)}#stage .e-line .lg .o{fill:var(--out)}
@@ -479,7 +485,7 @@
 #stage .e-line .bnd .b1{font:600 12px "Libre Franklin",sans-serif;fill:var(--ct);text-anchor:middle}#stage .e-line .bnd .b2{font:500 11px "Libre Franklin",sans-serif;fill:var(--ct);text-anchor:middle}
 #stage .e-line .y{--c:#f2b705;--ct:light-dark(#8a6400,#f2c94c)}#stage .e-line .r{--c:var(--red);--ct:var(--red)}
 #stage .e-line:is([data-gs="1"],[data-gs="2"]) .pb{opacity:1}
-#stage .e-line:is([data-gs="4"],[data-gs="5"]) .wa{opacity:1;transition-delay:.9s}
+#stage .e-line:is([data-gs="4"],[data-gs="5"]) .wa{opacity:1;transition-delay:1.5s}
 #stage .e-line[data-gs="5"] .wa{transition-delay:0s}
 #stage .e-line[data-gs="5"] .mk{opacity:1;transition-delay:.2s}
 /* the restriction point */
@@ -487,7 +493,7 @@
 #stage .e-line .pr{fill:none;stroke:light-dark(#1f9d5a,#43d184);stroke-width:2.5}
 #stage .e-line[data-gs="2"] .pr{animation:pulse2 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse2{0%{scale:.7;opacity:1}100%{scale:2;opacity:0}}
-#stage .e-line .pt1{font:600 12.5px Jost,sans-serif;fill:light-dark(#1d6b42,#5fd08e)}
+#stage .e-line .pt1{font:600 12.5px Jost,sans-serif;fill:light-dark(#1d6b42,#5fd08e);transition:opacity .4s}#stage .e-line:is([data-gs="4"],[data-gs="5"]) .pt1{opacity:0}
 #stage .e-line :is(.b1,.b2,.call,.pt1){paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 #stage .e-line.sm .bnd .b1{font-size:10.5px}#stage .e-line.sm .bnd .b2{font-size:9.5px}#stage .e-line.sm .pt1{font-size:11px}
 @media (prefers-reduced-motion:reduce){#stage .e-line .dy rect{transition:none}}

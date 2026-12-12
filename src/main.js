@@ -182,6 +182,8 @@ function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').
   const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=5;press('#gsx button',e=>+e.dataset.gs===g);}
 function gsGo(g){g=Math.max(0,Math.min(5,g));S.gs=g;S.lk=-1;S.done=g>=5?1:0;halt();S.day=16;gsShow();showAct();wake();}
 const next=()=>waiting()?doAct():go(step(S.i,1));
+/* Back inside the October chart steps back one layer first (through its step button, so live viewers follow) */
+const stepBack=()=>{if(S.i===24&&(S.gs||0)>0){$(`#gsx [data-gs="${S.gs-1}"]`).click();return;}go(step(S.i,-1));};
 const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>S.day=12,9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;showStage();},14:()=>{S.day=4;S.ks=1;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
  18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;},21:()=>{LS.play=0;LS.sync&&LS.sync();},22:()=>S.day=11,
@@ -244,7 +246,7 @@ deck.addEventListener('scroll',()=>{wake();if(!cin&&CL){const t=deck.scrollLeft/
 addEventListener('resize',()=>go(S.i,1));
 const fromHash=()=>{const m=/^#adegan-(\d+)$/.exec(location.hash);return m?KEEP[Math.max(0,Math.min(NV-1,m[1]-1))]:0;};
 addEventListener('hashchange',()=>{const i=fromHash();if(i!==S.i)go(i,1);});
-$('#prev').onclick=()=>{sheet(0);go(step(S.i,-1));};$('#nextb').onclick=()=>{sheet(0);next();};
+$('#prev').onclick=()=>{sheet(0);stepBack();};$('#nextb').onclick=()=>{sheet(0);next();};
 /* Appendix: the full-data deck as slides (images in lampiran/). S.sheet = slide number, 0 = closed; live mode mirrors it. */
 const SVT=0;const SVN=SVT.length,svSrc=n=>`lampiran/s${String(n).padStart(2,'0')}.webp`;
 function sheet(n){n=Math.max(0,Math.min(SVN,+n||0));if(S.sheet!==n)liveTell({k:'sheet',n});S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
@@ -269,7 +271,7 @@ addEventListener('keydown',e=>{if(root.classList.contains('locked')||e.target.cl
   if(e.target.matches('input[type=range],[role=slider]')&&e.key.startsWith('Arrow'))return;
   if(S.sheet&&/^(ArrowRight|ArrowLeft|PageDown|PageUp|Home|End)$/.test(e.key)){e.preventDefault();sheet(e.key==='Home'?1:e.key==='End'?SVN:S.sheet+(/Right|Down/.test(e.key)?1:-1)||1);}
   else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();sheet(0);next();}
-  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);go(step(S.i,-1));}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);stepBack();}
   else if(e.key==='Escape'){if(S.sheet)sheet(0);else{S.sel=null;api.card();api.home();}}else if(e.key==='p'||e.key==='P')setFilm(film?0:1);else if(e.key==='l'||e.key==='L')$('#lb').click();
 });
 /* one version only: always the light theme */

@@ -435,19 +435,16 @@
 #stage .e-kt.sm .kx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#stage .e-kt.sm .kx>b{grid-column:1/-1;padding:5px 10px}
 #stage .e-kt.sm .kx>*{padding:7px 9px;font-size:12px}#stage .e-kt.sm .k-h>b{display:none}#stage .e-kt.sm .ktq{font-size:13.5px;padding:10px 12px}#stage .e-kt.sm .kick{display:none}
 
-/* ---------- Stock line, then sales in and out (scene 24) ---------- */
-#stage .e-line{grid-template-columns:minmax(0,1fr) minmax(170px,30%);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:12px 16px}
-#stage .lp1,#stage .lp2{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;border-radius:14px;background:color-mix(in srgb,var(--surface) 82%,transparent);padding:8px 10px 4px}
-#stage .lp2{position:relative;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--line) 70%,transparent);background:transparent;transition:background .5s}
-#stage .lp2>*{opacity:0;translate:0 12px;transition:opacity .6s,translate .8s cubic-bezier(.2,.75,.2,1)}
-#stage .lp2::after{content:'Sales in dan sales out muncul di sini';position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mute);transition:opacity .4s}
-#stage .e-line.go .lp2{background:color-mix(in srgb,var(--surface) 82%,transparent);box-shadow:none}#stage .e-line.go .lp2>*{opacity:1;translate:0 0}#stage .e-line.go .lp2::after{opacity:0}
-#stage .l-as{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:8px;min-height:0}
-#stage .lt{margin:0 0 2px;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;color:var(--mute)}
-#stage .lt i{display:inline-block;vertical-align:middle;margin-right:6px}
-#stage .k1{width:18px;height:3px;background:var(--red);border-radius:2px}#stage .k2{width:18px;border-top:2px dashed var(--mute)}
-#stage .k3{width:10px;height:10px;border-radius:2px;background:var(--in)}#stage .k4{width:10px;height:10px;border-radius:2px;background:var(--out)}
+/* ---------- One chart, four steps (scene 24) ---------- */
+#stage .e-line{grid-template-columns:minmax(0,1fr) minmax(170px,28%);grid-template-rows:minmax(0,1.2fr) minmax(0,1fr);gap:12px 16px}
+#stage .lp1,#stage .lp2{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;border-radius:14px;background:color-mix(in srgb,var(--surface) 82%,transparent);padding:8px 10px 4px;transition:background .5s,box-shadow .5s}
+#stage .e-line[data-gs="0"] .lp2{background:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--line) 70%,transparent)}
+#stage .lp2::after{content:'Langkah berikutnya muncul di sini';position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--mute);opacity:0;transition:opacity .4s;pointer-events:none}
+#stage .e-line[data-gs="0"] .lp2::after{opacity:1}
+#stage .lt{margin:0 0 2px;font:600 12px "Libre Franklin",sans-serif;color:var(--mute);min-height:1.2em}
 #stage .sv1,#stage .sv2{width:100%;height:100%;min-height:0;display:block;overflow:visible;touch-action:pan-y}
+#stage .e-line .gL,#stage .e-line .gD,#stage .e-line .gS,#stage .e-line .gK,#stage .e-line .gT{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+#stage .e-line[data-gs="0"] .gL,#stage .e-line[data-gs="1"] .gL,#stage .e-line[data-gs="2"] .gD,#stage .e-line[data-gs="3"] .gD,#stage .e-line[data-gs="1"] .gS,#stage .e-line[data-gs="2"] .gK,#stage .e-line[data-gs="3"] .gT{opacity:1;visibility:visible;transition:opacity .7s .15s,visibility 0s}
 #stage .e-line .l-gl{stroke:var(--line);stroke-width:1}
 #stage .e-line .yl{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute);text-anchor:end}
 #stage .e-line .xl{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute);text-anchor:middle}
@@ -458,28 +455,47 @@
 #stage .e-line .ln{fill:none;stroke:var(--red);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 #stage .e-line.fresh .ln{stroke-dasharray:100;animation:draw 1.8s cubic-bezier(.4,0,.2,1) .2s backwards}
 @keyframes draw{from{stroke-dashoffset:100}}
-#stage .e-line .dt{fill:var(--surface);stroke:var(--red);stroke-width:2;transition:r .2s}
-#stage .e-line .dt.sel{r:6;fill:var(--red)}
-#stage .e-line.fresh .dt{animation:pop .4s calc(.2s + var(--d,0)*1ms) backwards}
+#stage .e-line .dt{fill:var(--surface);stroke:var(--red);stroke-width:2}
+#stage .e-line .dt.sel{fill:var(--red)}
 #stage .m17 line{stroke:light-dark(#1f9d5a,#43d184);stroke-width:2;stroke-dasharray:4 4}
 #stage .m17 text{font:600 12px "Libre Franklin",sans-serif;fill:light-dark(#1d6b42,#5fd08e);text-anchor:end}
 #stage .m17 .pu{fill:none;stroke:light-dark(#1f9d5a,#43d184);stroke-width:2.5;animation:pulse2 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse2{0%{scale:.6;opacity:1}100%{scale:2.2;opacity:0}}
-#stage .e-line.go .m17 .pu{animation:none;opacity:0}
-#stage .e-line .l-cur{stroke:var(--ink);stroke-width:1;opacity:0;transition:opacity .2s}
+#stage .e-line:not([data-gs="0"]) .m17 .pu{animation:none;opacity:0}
+#stage .e-line .l-cur{stroke:var(--ink);stroke-width:1;opacity:0;transition:opacity .2s;pointer-events:none}
+#stage .e-line .sb2{fill:var(--s0);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s,fill .4s}
+#stage .e-line .sb2[data-l="1"]{fill:var(--s1)}#stage .e-line .sb2[data-l="2"]{fill:var(--s2)}#stage .e-line .sb2[data-l="3"]{fill:var(--s3)}
+#stage .e-line .sb2.fut,#stage .e-line .kir.fut{opacity:.12}
+#stage .e-line[data-gs="2"] .sb2,#stage .e-line[data-gs="2"] .kir{animation:barup .6s cubic-bezier(.2,.75,.2,1) calc(.1s + var(--k)*.03s) backwards}
+#stage .e-line .thl{stroke-width:1.5;stroke-dasharray:5 4}#stage .e-line .thl.t1{stroke:#d9a400}#stage .e-line .thl.t2{stroke:var(--s2)}#stage .e-line .thl.t3{stroke:var(--s3)}
+#stage .e-line .tht{font:600 11px "Libre Franklin",sans-serif;text-anchor:end}#stage .e-line .tht.t1{fill:light-dark(#8a6400,#f2c94c)}#stage .e-line .tht.t2{fill:var(--s2)}#stage .e-line .tht.t3{fill:var(--s3)}
+#stage .e-line .an4 text,#stage .e-line .an11 text,#stage .e-line .kpc{font:700 12px Jost,sans-serif;fill:var(--ink);text-anchor:middle}
+#stage .e-line .an4,#stage .e-line .an11{opacity:0;transition:opacity .5s}
+#stage .e-line[data-gs="2"] .an4,#stage .e-line[data-gs="2"] .an11,#stage .e-line[data-gs="3"] .an4,#stage .e-line[data-gs="3"] .an11{opacity:1;transition-delay:.9s}
 #stage .e-line .l-bd.y{fill:color-mix(in srgb,#f2b705 22%,transparent)}#stage .e-line .l-bd.g{fill:color-mix(in srgb,#2e8b57 18%,transparent)}
 #stage .e-line .bdt{font:600 11px "Libre Franklin",sans-serif;text-anchor:middle}#stage .e-line .bdt.y{fill:light-dark(#8a6400,#f2c94c)}#stage .e-line .bdt.g{fill:light-dark(#1d6b42,#5fd08e)}
 #stage .e-line .bi{fill:var(--in)}#stage .e-line .bo{fill:var(--out)}
-#stage .e-line .dy rect{transform-box:fill-box;transform-origin:50% 100%}
-#stage .e-line.go .dy rect{animation:barup .6s cubic-bezier(.2,.75,.2,1) calc(.15s + var(--k)*.035s) backwards}
+#stage .e-line .dy rect{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .25s}
+#stage .e-line[data-gs="1"] .dy rect{animation:barup .6s cubic-bezier(.2,.75,.2,1) calc(.15s + var(--k)*.035s) backwards}
 @keyframes barup{from{scale:1 0}}
-#stage .e-line.hl .dy:not(.sel) rect{opacity:.35}#stage .e-line.hl .dt:not(.sel){opacity:.5}
-#stage .e-line .dy rect{transition:opacity .25s}
+#stage .e-line .kir{fill:var(--in);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s}#stage .e-line .kir.lo{fill:var(--red)}
+#stage .e-line.hl .dy:not(.sel) rect,#stage .e-line.hl .sb2:not(.sel),#stage .e-line.hl .kir:not(.sel){opacity:.3}#stage .e-line.hl .dt:not(.sel){opacity:.5}
+#stage .e-line .tax{stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:2.5}
+#stage .e-line .tl0{font:600 11.5px "Libre Franklin",sans-serif;fill:var(--mute);letter-spacing:.06em;text-transform:uppercase}#stage .e-line .tl0.p{fill:light-dark(#1d6b42,#5fd08e)}
+#stage .e-line .tev circle{fill:var(--c);stroke:var(--surface);stroke-width:3}
+#stage .e-line .tev.y{--c:#f2b705}#stage .e-line .tev.o{--c:#e8731a}#stage .e-line .tev.g{--c:#2e8b57}#stage .e-line .tev.d{--c:var(--s3)}#stage .e-line .tev.n{--c:#4b8ae0}
+#stage .e-line .tev .tb{font:600 12px Jost,sans-serif;fill:var(--ink)}#stage .e-line .tev .ts{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}
+#stage .e-line[data-gs="3"] .tev{animation:pop .5s cubic-bezier(.2,.75,.2,1) calc(.2s + var(--q)*.05s) backwards;transform-box:fill-box;transform-origin:center}
+#stage .e-line .tbr path{fill:none;stroke-width:2}#stage .e-line .tbr text{font:500 11.5px "Libre Franklin",sans-serif;text-anchor:middle;fill:var(--text)}
+#stage .e-line .tbr.r path{stroke:var(--red)}#stage .e-line .tbr.r text{fill:var(--red)}#stage .e-line .tbr.g path{stroke:light-dark(#1f9d5a,#43d184)}#stage .e-line .tbr.g text{fill:light-dark(#1d6b42,#5fd08e);font-weight:700}
+#stage .e-line[data-gs="3"] .tbr{animation:up .6s 1s backwards}
+#stage .l-as{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:8px;min-height:0}
+#stage .l-as .l-st{margin:0;font:600 12px "Libre Franklin",sans-serif;letter-spacing:.12em;color:var(--mute)}
 #stage .l-as .l-q{margin:0;border-radius:14px;padding:12px 14px;background:var(--navy);color:#fff;font:500 clamp(15px,2.1cqw,18px)/1.3 Jost,sans-serif}
-#stage .l-as .l-h{margin:0 2px;font-size:13px;line-height:1.35;color:var(--mute);transition:opacity .4s}
-#stage .e-line.go .l-as .l-h{opacity:.6}
-#stage .lcd{display:grid;gap:3px;text-align:left;border-radius:12px;padding:9px 12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .5s,translate .7s cubic-bezier(.2,.75,.2,1),box-shadow .25s}
-#stage .e-line.go .lcd{opacity:1;translate:0 0;pointer-events:auto;transition-delay:calc(.9s + var(--q)*.35s),calc(.9s + var(--q)*.35s),0s}
+#stage .l-as .l-h{margin:0 2px;font-size:13px;color:var(--mute)}
+#stage .e-line:not([data-gs="0"]) .l-q,#stage .e-line:not([data-gs="0"]) .l-h{display:none}
+#stage .l-cards{display:grid;gap:8px}
+#stage .lcd{display:grid;gap:3px;text-align:left;border-radius:12px;padding:9px 12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);transition:box-shadow .25s;animation:up .5s cubic-bezier(.2,.75,.2,1) calc(.5s + var(--q)*.25s) backwards}
 #stage .lcd b{font:600 14px/1.2 Jost,sans-serif;color:var(--ink);display:flex;align-items:center;gap:7px}
 #stage .lcd b i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 #stage .lcd span{font-size:12.5px;line-height:1.35;color:var(--text)}
@@ -487,10 +503,13 @@
 #stage .lcd[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px var(--c)}
 #stage .l-as .rdo{margin:auto 2px 0;font-size:12.5px;line-height:1.35;color:var(--mute);min-height:2.7em}
 #stage .l-as .rdo b{color:var(--ink);font:600 14px Jost,sans-serif;margin-right:4px}
-#stage .e-line.sm{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.2fr) minmax(0,1fr) auto;gap:6px}
+#stage .e-line.sm{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.1fr) minmax(0,1fr) auto;gap:6px}
 #stage .e-line.sm .l-as{grid-column:1;grid-row:3;flex-direction:row;flex-wrap:wrap;gap:5px}
-#stage .e-line.sm .l-as .l-q{font-size:13px;padding:7px 10px;flex:1 1 100%}#stage .e-line.sm .l-h,#stage .e-line.sm .rdo,#stage .e-line.sm .lcd span{display:none}
-#stage .e-line.sm .lcd{padding:5px 9px;flex:1}#stage .e-line.sm .lt{font-size:10.5px}#stage .e-line.sm .bt{display:none}
+#stage .e-line.sm .l-as .l-q{font-size:13px;padding:7px 10px;flex:1 1 100%}#stage .e-line.sm .l-h,#stage .e-line.sm .rdo,#stage .e-line.sm .lcd span,#stage .e-line.sm .l-st{display:none}
+#stage .e-line.sm .l-cards{display:flex;gap:5px;flex:1}#stage .e-line.sm .lcd{padding:5px 9px;flex:1}#stage .e-line.sm .lt{font-size:10.5px}#stage .e-line.sm .bt,#stage .e-line.sm .tev .ts{display:none}
+
+/* labels keep a halo so bars and lines never hide them */
+#stage .e-line :is(.tht,.bt,.an4 text,.an11 text,.kpc,.tev .tb,.tev .ts,.tbr text,.m17 text,.bdt){paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
 
 /* ---------- How Might We (scene 25): from what Bali showed, through two questions, to the answers ---------- */
 #stage .e-hmw{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);column-gap:clamp(22px,5cqw,56px);align-content:center;align-items:center;position:relative}
@@ -597,3 +616,14 @@
 #stage .e-kt.sm,#stage .e-panel.sm{overflow:auto;align-content:start;overscroll-behavior:contain}
 #stage .e-panel.sm .lh,#stage .e-panel.sm .gc header small{display:none}
 #stage .e-kt.sm .ktq{font-size:12.5px}
+
+/* action cards: Normal and Darurat colours (Waspada and Krisis keep theirs) */
+#stage .e-card[data-l="0"]{--sc:var(--s0);--sf:#fff}#stage .e-card[data-l="3"]{--sc:var(--s3);--sf:#fff}
+#stage .kc footer b{color:var(--ink)}
+#stage .kc header .kt2{display:grid;gap:1px}#stage .kc header .kt2 small{margin:0;font:500 12px "Libre Franklin",sans-serif;letter-spacing:0;text-transform:none;opacity:.85}
+#stage .hck{margin-left:auto;display:flex;align-items:center;gap:8px}
+#stage .hck svg{width:42px;height:42px;rotate:-90deg;flex:none;order:2}
+#stage .hck .bg{fill:color-mix(in srgb,var(--sf) 16%,transparent);stroke:color-mix(in srgb,var(--sf) 30%,transparent);stroke-width:12}
+#stage .hck .fg{fill:none;stroke:var(--sf);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1s cubic-bezier(.2,.75,.2,1)}
+#stage .hck b{font:600 20px Jost,sans-serif;color:var(--sf);font-variant-numeric:tabular-nums;white-space:nowrap}
+#stage .e-card[data-l="2"]{padding-left:clamp(14px,4cqw,60px)}

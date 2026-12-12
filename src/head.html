@@ -147,6 +147,8 @@ a{color:inherit}
 #live.view.on i{background:var(--s0);box-shadow:none;animation:none}#live span{font-weight:400;color:var(--mute)}#live.op{cursor:pointer}
 @keyframes lvp{70%{box-shadow:0 0 0 7px transparent}}@media(prefers-reduced-motion:reduce){#live.on i{animation:none}}
 .locked .deck,.locked #stage,.locked .labp,.locked #sheet,.locked #zoom,.locked canvas{pointer-events:none!important}
+.steps button{font-variant-numeric:tabular-nums}
+#gsb[hidden]{display:none}
 /* rooms sit under the deck: let taps outside the caption fall through to them (captions stay live) */
 :root[data-env=room] .deck{pointer-events:none}
 /* cover (deck slide 1) and caption pieces of the outline */
@@ -338,7 +340,7 @@ body{font-size:16px}
 
 <section class="s">
 <div class="cap">
-<div class="chain" data-at="4"></div>
+<div class="chain" data-at="2"></div>
 <p class="when">12–16 Oktober</p>
 <h2>Truk normal. Antrean tetap.</h2>
 <p>Khawatir → isi penuh → stok turun → antre.</p>
@@ -439,11 +441,10 @@ body{font-size:16px}
 </style>
 <section class="s">
 <div class="cap">
-<p class="when">4 Oktober · kartu Waspada</p>
-<h2>7 hari dipakai untuk mencegah.</h2>
-<ol class="clock" id="clock14"></ol>
+<p class="when">Kartu aksi</p>
+<h2>4 status. Setiap tindakan bertenggat.</h2>
+<div class="row chips" id="ksx"><button data-ks="0">Normal</button><button data-ks="1">Waspada</button><button data-ks="2">Krisis</button><button data-ks="3">Darurat</button></div>
 <div class="row"><button class="btn alt replay">Putar lagi</button></div>
-<p class="src">Dipimpin SBM · lapor SAM ≤ 30 menit</p>
 </div><div class="view"></div>
 </section>
 
@@ -566,14 +567,13 @@ body{font-size:16px}
 <section class="s">
 <div class="cap">
 <div class="chain" data-at="1"></div>
-<p class="when">4–17 Oktober</p>
-<h2>14 hari stok di bawah rata-rata.</h2>
-<p>Dugaan pertama: pembatasan 17 Okt yang menolong.</p>
-<div class="rv"><button class="btn" data-act>Lihat sales in vs sales out</button><div class="late">
-<div class="flows"><p><b>111–154%</b><span>sales in, 13–17 Okt</span></p><p><b>+35%</b><span>sales out · panic buying</span></p></div>
-<p>Benarkah masalahnya di tanggal 17?</p>
-<p class="src">ATG Bali 1–22 Okt · ganjil-genap 17–19 Okt</p>
-</div></div>
+<p class="when" id="gsw">4–17 Oktober</p>
+<h2 id="gsh">14 hari stok di bawah rata-rata.</h2>
+<p id="gsp">Dugaan pertama: pembatasan 17 Okt yang menolong.</p>
+<div class="flows" id="gsf" hidden></div>
+<button class="btn" data-act id="gsb">Lihat sales in vs sales out</button>
+<div class="row chips steps" id="gsx"><button data-gs="0">1 · Stok</button><button data-gs="1">2 · Sales</button><button data-gs="2">3 · Tanda</button><button data-gs="3">4 · Keputusan</button></div>
+<p class="src">ATG seluruh SPBU Bali, 1–22 Okt 2026</p>
 </div><div class="view"></div>
 </section>
 <section class="s">

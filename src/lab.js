@@ -71,7 +71,7 @@ function labPanel(){const el=$('.labp');if(!el||el.dataset.on)return;el.dataset.
     const cd=$('.lp-cards',el);if(cd.dataset.k!==ch){cd.innerHTML=ch;cd.dataset.k=ch;}
     const L=[P.usul,P.putus,LS.mode?P.laku:(17-LAB.D0)*24+6];$$('.lp-flow p',el).forEach((p,k)=>{const h=L[k];p.classList.toggle('on',h!=null&&t>=h);$('span',p).textContent=h!=null?hm(h):LS.mode?'menunggu':k?'—':'tidak tercatat';});
     const M=r=>({q:r.Q.slice(0,t+1).reduce((x,y)=>x+y,0),w:Math.max(...r.W.slice(0,t+1)),e:r.S.slice(0,t+1).filter(v=>v*LAB.DV*8<8.5).length}),a=M(LS.A),b=M(LS.B),
-      wt=v=>v<1?Math.round(v*60)+' mnt':de1(v)+' jam',rp=q=>`Rp${jt(q*9300/1e6)}–${jt(q*18500/1e6)} jt`,
+      wt=v=>v<1?Math.round(v*60)+' mnt':de1(v)+' jam',rp=q=>q<1?'—':`Rp${jt(q*9300/1e6)}–${jt(q*18500/1e6)} jt`,
       cell=(l,va,vb)=>`<p><small>${l}</small>${LS.mode===2?`<b class="o">${va}</b><b>${vb}</b>`:`<b>${LS.mode?vb:va}</b>`}</p>`;
     $('.lp-met',el).innerHTML=cell('Jam antre',jt(a.q),jt(b.q))+cell('Tunggu terlama',wt(a.w),wt(b.w))+cell('Stok habis',a.e+' jam',b.e+' jam')+cell('Nilai waktu hilang',rp(a.q),rp(b.q));
     if(S.i===21){S.day=d;wake();}}

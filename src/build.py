@@ -11,7 +11,7 @@ lib=cut('const T=THREE,cv=','/* Scenes */')
 lib=lib.replace("SC.add(g)","SC.add(g)")
 lib=lib.replace("left:-27,right:27,top:27,bottom:-27,near:1,far:130","left:-33,right:33,top:33,bottom:-33,near:1,far:150")
 stage=open('stage.js').read().replace('@@LAB@@',open('lab.js').read()).replace('@@PHOTO@@',base64.b64encode(open('assets/queue.webp','rb').read()).decode())
-for k,v in dict(STAGE=stage,CHARTS=charts,LIB=lib,ISLAND=open('island.js').read(),LOOP=open('life.js').read()+open('loop.js').read()).items():
+for k,v in dict(STAGE=stage,CHARTS=charts,LIB=lib,ISLAND=open('island.js').read(),LOOP=open('life.js').read()+open('loop.js').read()+open('road.js').read()).items():
     assert m.count('@@'+k+'@@')==1,k; m=m.replace('@@'+k+'@@',v)
 m=m.rstrip();assert m.endswith('}');m=m[:-1]+open('live.js').read().replace('@@LIVEKEY@@',json.dumps(json.load(open('live_key.json')),separators=(',',':')))+'\n}\n'
 m=m.replace('const GRPX=0;\n','').replace("const bukti=i=>i===7;\n",'')

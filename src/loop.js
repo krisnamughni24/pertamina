@@ -28,7 +28,7 @@ let paused=false,lastC=null;
 api.pause=v=>{if(paused===v)return;paused=v;if(!v){last=performance.now();wake();}};
 api.project=id=>{const o=OBJ[id];if(!o||!lastC)return null;const p=o[3]().clone().sub(F);return[p.dot(RT)*px+lastC.x,lastC.y-p.dot(UP)*px];};
 function frame(now){
-  raf=0;if(paused)return;const real=(now-last)/1000||.016,dt=Math.min(.2,real);if(real<.5)pace(real);last=now;time+=dt;let move=false;
+  raf=0;if(paused||roadOwn)return;const real=(now-last)/1000||.016,dt=Math.min(.2,real);if(real<.5)pace(real);last=now;time+=dt;let move=false;
   const t=Math.max(0,Math.min(NV-1,deck.scrollLeft/deck.clientWidth)),p0=Math.floor(t+1e-4),fr=Math.max(0,t-p0),i0=KEEP[p0],i1=KEEP[Math.min(NV-1,p0+1)];
   if(tick(dt,time))move=true;
   let c,bk=0;

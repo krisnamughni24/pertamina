@@ -135,7 +135,17 @@ let tlKey='';
 /* Disturb the system by hand (scene 2) */
 const BR={k:['Kapal terlambat','truk berkurang','stok menipis','warga khawatir','antrean memanjang'],t:['Truk tidak lewat','stok menipis','warga khawatir','antrean memanjang'],w:['Kabar "BBM habis" beredar','warga khawatir','antrean memanjang','stok menipis, padahal truk tetap lewat']};
 function showBr(){press('#br [data-br]',b=>!!S.br&&b.dataset.br===S.br);$('#brt').innerHTML=S.br?BR[S.br].map((t,i)=>`<span class="${i<=S.bs?'on':''}">${esc(t)}</span>`).join(''):'';$('#br [data-br=""]').disabled=!S.br;wake();}
-function runBr(k){halt();S.br=k;S.bs=0;showBr();if(!k)return;const n=BR[k].length-1;if(calm.matches){S.bs=n;showBr();}else play(1250,()=>{S.bs++;showBr();return S.bs<n;});}
+/* Cover → "Satu pulau, satu sistem": while the camera pulls back, the October case lights up point by point, then calms down */
+/* from the symptom the camera starts on to the cause it pulls back to */
+const MTG=[['spbu','Stok tinggal 0,53 hari',0,-40],['spbu','Antrean 4–8 jam',0,28],['warga','Kabar "BBM habis" menyebar',0,-34],['truck','Kiriman tinggal 49%',0,-30],['ship','Kapal terlambat sandar · 11 Okt',0,-34],['pemda','Pembatasan baru 17 Okt',0,-30]];
+let mtOn=0,mtT=0;S.mt=-1;
+function montage(on){mtOn=on&&lively()?1:0;S.mt=mtOn?0:-1;mtT=performance.now();const el=$('#mtg');el.innerHTML=mtOn?MTG.map((x,i)=>`<span data-k="${i}"><i></i>${esc(x[1])}</span>`).join(''):'';el.hidden=!mtOn;document.body.classList.toggle('mtg',!!mtOn);if(mtOn)requestAnimationFrame(mtTick);wake();}
+function mtTick(){if(!mtOn)return;const t=(performance.now()-mtT)/1000,el=$('#mtg');
+  /* one disruption every 0.65 s from 0.9 s; all visible until 6.1 s; the island calms from 6.4 s */
+  const k=t<6.4?Math.max(0,Math.min(MTG.length,Math.floor((t-.9)/.65)+1)):-1;if(k!==S.mt){S.mt=k;wake();}
+  $$('span',el).forEach((sp,i)=>{const x=MTG[i],p=api.project&&api.project(x[0]);const on=k>i&&t<6.1;sp.classList.toggle('on',on);if(p){const w=sp.offsetWidth/2+8,h=sp.offsetHeight/2+6,X=Math.max(w,Math.min(el.clientWidth-w,p[0]+x[2])),Y=Math.max(h,Math.min(el.clientHeight-h,p[1]+x[3]));sp.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) translate(-50%,-50%)`;}});
+  if(t>7){mtOn=0;S.mt=-1;el.hidden=true;el.innerHTML='';document.body.classList.remove('mtg');wake();return;}requestAnimationFrame(mtTick);}
+function runBr(k){if(k)montage(0);halt();S.br=k;S.bs=0;showBr();if(!k)return;const n=BR[k].length-1;if(calm.matches){S.bs=n;showBr();}else play(1250,()=>{S.bs++;showBr();return S.bs<n;});}
 function showOpt(){press('#opt button',b=>+b.dataset.o===S.opt);wake();}
 function showClock(){press('#ksx button',b=>+b.dataset.ks===(S.ks||0));$$('.clock button').forEach(b=>{const i=+b.dataset.c;b.classList.toggle('on',i===S.step);b.classList.toggle('past',i<S.step);});wake();}
 function showMon(){$('#mond').textContent=MON[S.mon][0]+': '+MON[S.mon][1].toLowerCase().replace('bali','Bali');press('#mon button',b=>+b.dataset.mon===S.mon);wake();}
@@ -180,9 +190,9 @@ function runH(){show4();play(1500,()=>{S.h++;show4();return S.h<6;});}
 
 /* Film: the story plays by itself, including the events and the controls. Any touch or key hands it back to the viewer */
 let film=0,ft=[];const tap_=s=>()=>{const e=$(s);if(!e)return;if(typeof e.click==='function')e.click();else e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));},later=(ms,f)=>ft.push(setTimeout(f,ms));
-const DEMO={1:[3500,'#br [data-br="k"]'],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2500,'.pre button:nth-child(1)',5500,'.pre button:nth-child(2)',8500,'.pre button:nth-child(3)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
+const DEMO={1:[7800,'#br [data-br="k"]'],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2500,'.pre button:nth-child(1)',5500,'.pre button:nth-child(2)',8500,'.pre button:nth-child(3)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
  24:[5600,'.e-line [data-lk="1"]',8600,()=>doAct(),12600,'.e-line [data-lk="0"]',15600,()=>doAct(),19600,'.e-line [data-lk="1"]'],14:[6200,'#ksx [data-ks="2"]',12600,'#ksx [data-ks="3"]'],25:[2400,'.e-hmw [data-hm="0"]',7400,'.e-hmw [data-hm="1"]'],26:[18600,'.e-cycle [data-cs="1"]'],27:[6200,'.e-risk [data-uv="100"]',9200,'.e-risk [data-uv="50"]']},
- LEN_={1:13,4:11,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:19,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:24,25:13,26:21,27:15};
+ LEN_={1:17,4:11,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:19,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:24,25:13,26:21,27:15};
 function plan(){ft.forEach(clearTimeout);ft=[];if(!film)return;const i=S.i,d=DEMO[i]||[];let t=(LEN_[i]||Math.min(13,5+$$('.s')[i].querySelector('.cap').textContent.split(/\s+/).length/7))*1000;
   if(ACT[i])later(2600,doAct);if(i===20)$$('#dec input').forEach(c=>c.checked&&c.click());
   for(let k=0;k<d.length;k+=2)later(d[k],typeof d[k+1]==='string'?tap_(d[k+1]):d[k+1]);
@@ -195,13 +205,13 @@ function setMotion(v,save){MO=v;root.dataset.motion=v;if(save)try{localStorage.s
 function showMo(){$('#mot').textContent=MO==='full'?'Matikan animasi':'Nyalakan animasi penuh';$('#moi').textContent=MO==='soft'?'Perangkat ini meminta animasi dikurangi, jadi penerbangan kamera dimatikan.':'';}
 /* Navigation */
 const deck=$('#deck');let quiet=0;
-function go(i,jump){i=snap(Math.max(0,Math.min(N-1,i)));quiet=performance.now()+250;const ch=i!==S.i;deck.scrollTo({left:POS[i]*deck.clientWidth,behavior:'auto'});mark(i);
-  if(ch||first0){first0=0;$$('.s').forEach((s,k)=>s.classList.toggle('fresh',k===i));if(ch)api.fly();counts();}}
+function go(i,jump){i=snap(Math.max(0,Math.min(N-1,i)));quiet=performance.now()+250;const ch=i!==S.i,rv=S.i===0&&i===1;deck.scrollTo({left:POS[i]*deck.clientWidth,behavior:'auto'});mark(i);
+  if(ch||first0){first0=0;$$('.s').forEach((s,k)=>s.classList.toggle('fresh',k===i));if(ch&&!rv)api.fly();counts();}}
 let first0=1;
 let first=true;
 function mark(i){
-  const ch=first||i!==S.i;first=false;S.i=i;
-  if(ch){halt();S.done=0;S.sel=null;api.home();api.card();ENTER[i]?.();showDay();show4();plan();liveTell({k:'go',i});}
+  const ch=first||i!==S.i,pv=S.i;first=false;S.i=i;
+  if(ch){const rv=pv===0&&i===1&&!first0;montage(0);halt();S.done=0;S.sel=null;api.home();api.card();ENTER[i]?.();showDay();show4();plan();if(rv){api.reveal&&api.reveal();montage(1);}liveTell({k:'go',i});}
   showAct();
   $$('#acts button').forEach((b,k)=>{KEEP[k]===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.classList.toggle('done',k<POS[i]);});
   let k=0;const p=POS[i];$$('#acts div').forEach((d,a)=>{d.classList.toggle('cur',p>=k&&p<k+ACTS[a][1]);k+=ACTS[a][1];});

@@ -21,6 +21,8 @@ const mix=(a,b,t)=>({f:a.f.clone().lerp(b.f,t),s:a.s+(b.s-a.s)*t,x:a.x+(b.x-a.x)
 /* One flight from wherever the camera is now to the new scene */
 api.fly=intro=>{if(!lively()){G=null;fl=null;wake();return;}const g=camOf(S.i);if(intro||!G)G={f:g.f.clone().add(E(-26,34)),s:g.s-1.15,x:g.x,y:g.y,p:84,a:-.9};
   const d=G.f.distanceTo(g.f)*Math.exp(Math.min(G.s,g.s))/Math.max(Wd,400);fl={a:{f:G.f.clone(),s:G.s,x:G.x,y:G.y,p:G.p},z:G.a||0,t:0,d:intro?4.6:clip(1.25+d*.5+Math.abs(G.s-g.s)*.35,1.3,3),up:intro?0:Math.min(1,d*.55),b:intro?0:clip((g.f.x-G.f.x-(g.f.z-G.f.z))*.006,-.3,.3)};wake();};
+/* From the cover: start close on the main station, then pull back over the whole island, turning as it goes */
+api.reveal=()=>{if(!lively()){G=null;fl=null;wake();return;}const a=camOf(0);G={f:a.f.clone(),s:a.s,x:a.x,y:a.y,p:a.p,a:.85};fl={a:{f:a.f.clone(),s:a.s,x:a.x,y:a.y,p:a.p},z:.85,t:0,d:5.4,up:.3,b:0};wake();};
 api.sun=()=>{if(MO!=='off'){sunP=0;sunA=tm?.22:.36;}};
 /* Slow graphics: give up sharpness before giving up motion */
 function pace(d){if(window.__Q===0||lq>2)return;rawT+=(d-rawT)*.08;slow=rawT>.048?slow+d:0;if(slow>1.6){slow=0;rawT=.03;lq++;R.setPixelRatio(Math.min(fpr(),[1,1,.8,.6][lq]));R.setSize(Wd,Hd,false);}}
@@ -32,7 +34,8 @@ function frame(now){
   const t=Math.max(0,Math.min(NV-1,deck.scrollLeft/deck.clientWidth)),p0=Math.floor(t+1e-4),fr=Math.max(0,t-p0),i0=KEEP[p0],i1=KEEP[Math.min(NV-1,p0+1)];
   if(tick(dt,time))move=true;
   let c,bk=0;
-  if(fr>.0005){const A=camOf(i0),B=camOf(i1),q=fr*fr*(3-2*fr);c=mix(A,B,q);const d=A.f.distanceTo(B.f)*Math.exp(Math.min(A.s,B.s))/Math.max(Wd,400);c.s-=Math.min(.9,d*.55)*Math.sin(Math.PI*q);fl=null;move=true;}
+  if(fr>.0005&&i0===0){c=camOf(0);bk=.85;move=true;}   /* leaving the cover: hold close on the station until the reveal starts */
+  else if(fr>.0005){const A=camOf(i0),B=camOf(i1),q=fr*fr*(3-2*fr);c=mix(A,B,q);const d=A.f.distanceTo(B.f)*Math.exp(Math.min(A.s,B.s))/Math.max(Wd,400);c.s-=Math.min(.9,d*.55)*Math.sin(Math.PI*q);fl=null;move=true;}
   else{const g=camOf(S.i);
     if(fl){fl.t=Math.min(1,fl.t+dt/fl.d);const u=fl.t,q=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;c=mix(fl.a,g,q);c.s-=fl.up*Math.sin(Math.PI*q);bk=fl.z*(1-q)+fl.b*Math.sin(Math.PI*q);if(u>=1)fl=null;move=true;}
     else if(G&&!calm.matches){const far=G.f.distanceTo(g.f)*Math.exp(Math.min(G.s,g.s))/Math.max(Wd,Hd);c=mix(G,g,1-Math.exp(-dt*(far>.4?3:5)));if(c.f.distanceTo(g.f)<.01&&Math.abs(c.s-g.s)<.002&&Math.abs(c.y-g.y)<.2&&Math.abs(c.x-g.x)<.2)c=g;else move=true;}

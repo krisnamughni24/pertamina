@@ -862,7 +862,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <canvas id="world" aria-hidden="true"></canvas>
 <canvas id="road" aria-hidden="true"></canvas>
 <div class="scrim"></div><div class="scrim h"></div>
-<div id="tags" aria-hidden="true"></div>
+<div id="tags" aria-hidden="true"></div><div id="mtg" aria-hidden="true" hidden></div>
 <div id="stage"></div><div id="pring" aria-hidden="true"></div>
 <div id="hud" hidden><div id="hs"></div><div id="tl" role="slider" tabindex="0" aria-label="Geser tanggal, 1 sampai 22 Oktober" aria-valuemin="1" aria-valuemax="22"></div></div>
 <main class="deck" id="deck" tabindex="-1">
@@ -874,6 +874,14 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #road{position:fixed;inset:0 0 56px;width:100%;height:calc(100% - 56px);display:block;opacity:0;pointer-events:none}
 .locked #road{bottom:0;height:100%}
 .rdon #tags,.rdon #zoom,.rdon #pring{visibility:hidden}
+/* the reveal's disruption labels: small red-dot pills that pop in over the island, then fade */
+#mtg{position:fixed;inset:0 0 56px;pointer-events:none;z-index:1}#mtg[hidden]{display:none}
+#mtg span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;color:#0b2d5b;font:600 13px/1 "Libre Franklin",sans-serif;padding:7px 11px 7px 9px;border-radius:999px;box-shadow:0 4px 16px #0410242e;opacity:0;scale:.6;transition:opacity .35s,scale .45s cubic-bezier(.2,1.4,.4,1)}
+#mtg span.on{opacity:1;scale:1}#mtg i{width:9px;height:9px;border-radius:50%;background:#e31e24;box-shadow:0 0 0 0 #e31e2466;animation:mtp 1.2s infinite}
+@keyframes mtp{to{box-shadow:0 0 0 10px #e31e2400}}
+.mtg #tags{opacity:0;transition:opacity .4s}#tags{transition:opacity .6s}
+.locked #mtg{bottom:0}
+@media(max-width:819px){html:not(.fx) #mtg span{font-size:11.5px;padding:5px 9px 5px 7px}}
 .stg{display:flex;gap:6px;margin:0}.stg i{width:38px;height:4px;border-radius:2px;background:var(--s0)}.stg i:nth-child(2){background:var(--s1)}.stg i:nth-child(3){background:var(--s2)}.stg i:nth-child(4){background:var(--s3)}
 </style>
 <section class="s h">
@@ -1558,7 +1566,17 @@ let tlKey='';
 /* Disturb the system by hand (scene 2) */
 const BR={k:['Kapal terlambat','truk berkurang','stok menipis','warga khawatir','antrean memanjang'],t:['Truk tidak lewat','stok menipis','warga khawatir','antrean memanjang'],w:['Kabar "BBM habis" beredar','warga khawatir','antrean memanjang','stok menipis, padahal truk tetap lewat']};
 function showBr(){press('#br [data-br]',b=>!!S.br&&b.dataset.br===S.br);$('#brt').innerHTML=S.br?BR[S.br].map((t,i)=>`<span class="${i<=S.bs?'on':''}">${esc(t)}</span>`).join(''):'';$('#br [data-br=""]').disabled=!S.br;wake();}
-function runBr(k){halt();S.br=k;S.bs=0;showBr();if(!k)return;const n=BR[k].length-1;if(calm.matches){S.bs=n;showBr();}else play(1250,()=>{S.bs++;showBr();return S.bs<n;});}
+/* Cover → "Satu pulau, satu sistem": while the camera pulls back, the October case lights up point by point, then calms down */
+/* from the symptom the camera starts on to the cause it pulls back to */
+const MTG=[['spbu','Stok tinggal 0,53 hari',0,-40],['spbu','Antrean 4–8 jam',0,28],['warga','Kabar "BBM habis" menyebar',0,-34],['truck','Kiriman tinggal 49%',0,-30],['ship','Kapal terlambat sandar · 11 Okt',0,-34],['pemda','Pembatasan baru 17 Okt',0,-30]];
+let mtOn=0,mtT=0;S.mt=-1;
+function montage(on){mtOn=on&&lively()?1:0;S.mt=mtOn?0:-1;mtT=performance.now();const el=$('#mtg');el.innerHTML=mtOn?MTG.map((x,i)=>`<span data-k="${i}"><i></i>${esc(x[1])}</span>`).join(''):'';el.hidden=!mtOn;document.body.classList.toggle('mtg',!!mtOn);if(mtOn)requestAnimationFrame(mtTick);wake();}
+function mtTick(){if(!mtOn)return;const t=(performance.now()-mtT)/1000,el=$('#mtg');
+  /* one disruption every 0.65 s from 0.9 s; all visible until 6.1 s; the island calms from 6.4 s */
+  const k=t<6.4?Math.max(0,Math.min(MTG.length,Math.floor((t-.9)/.65)+1)):-1;if(k!==S.mt){S.mt=k;wake();}
+  $$('span',el).forEach((sp,i)=>{const x=MTG[i],p=api.project&&api.project(x[0]);const on=k>i&&t<6.1;sp.classList.toggle('on',on);if(p){const w=sp.offsetWidth/2+8,h=sp.offsetHeight/2+6,X=Math.max(w,Math.min(el.clientWidth-w,p[0]+x[2])),Y=Math.max(h,Math.min(el.clientHeight-h,p[1]+x[3]));sp.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) translate(-50%,-50%)`;}});
+  if(t>7){mtOn=0;S.mt=-1;el.hidden=true;el.innerHTML='';document.body.classList.remove('mtg');wake();return;}requestAnimationFrame(mtTick);}
+function runBr(k){if(k)montage(0);halt();S.br=k;S.bs=0;showBr();if(!k)return;const n=BR[k].length-1;if(calm.matches){S.bs=n;showBr();}else play(1250,()=>{S.bs++;showBr();return S.bs<n;});}
 function showOpt(){press('#opt button',b=>+b.dataset.o===S.opt);wake();}
 function showClock(){press('#ksx button',b=>+b.dataset.ks===(S.ks||0));$$('.clock button').forEach(b=>{const i=+b.dataset.c;b.classList.toggle('on',i===S.step);b.classList.toggle('past',i<S.step);});wake();}
 function showMon(){$('#mond').textContent=MON[S.mon][0]+': '+MON[S.mon][1].toLowerCase().replace('bali','Bali');press('#mon button',b=>+b.dataset.mon===S.mon);wake();}
@@ -1625,9 +1643,9 @@ function runH(){show4();play(1500,()=>{S.h++;show4();return S.h<6;});}
 
 /* Film: the story plays by itself, including the events and the controls. Any touch or key hands it back to the viewer */
 let film=0,ft=[];const tap_=s=>()=>{const e=$(s);if(!e)return;if(typeof e.click==='function')e.click();else e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));},later=(ms,f)=>ft.push(setTimeout(f,ms));
-const DEMO={1:[3500,'#br [data-br="k"]'],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2500,'.pre button:nth-child(1)',5500,'.pre button:nth-child(2)',8500,'.pre button:nth-child(3)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
+const DEMO={1:[7800,'#br [data-br="k"]'],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2500,'.pre button:nth-child(1)',5500,'.pre button:nth-child(2)',8500,'.pre button:nth-child(3)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
  24:[5600,'.e-line [data-lk="1"]',8600,()=>doAct(),12600,'.e-line [data-lk="0"]',15600,()=>doAct(),19600,'.e-line [data-lk="1"]'],14:[6200,'#ksx [data-ks="2"]',12600,'#ksx [data-ks="3"]'],25:[2400,'.e-hmw [data-hm="0"]',7400,'.e-hmw [data-hm="1"]'],26:[18600,'.e-cycle [data-cs="1"]'],27:[6200,'.e-risk [data-uv="100"]',9200,'.e-risk [data-uv="50"]']},
- LEN_={1:13,4:11,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:19,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:24,25:13,26:21,27:15};
+ LEN_={1:17,4:11,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:19,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:24,25:13,26:21,27:15};
 function plan(){ft.forEach(clearTimeout);ft=[];if(!film)return;const i=S.i,d=DEMO[i]||[];let t=(LEN_[i]||Math.min(13,5+$$('.s')[i].querySelector('.cap').textContent.split(/\s+/).length/7))*1000;
   if(ACT[i])later(2600,doAct);if(i===20)$$('#dec input').forEach(c=>c.checked&&c.click());
   for(let k=0;k<d.length;k+=2)later(d[k],typeof d[k+1]==='string'?tap_(d[k+1]):d[k+1]);
@@ -1640,13 +1658,13 @@ function setMotion(v,save){MO=v;root.dataset.motion=v;if(save)try{localStorage.s
 function showMo(){$('#mot').textContent=MO==='full'?'Matikan animasi':'Nyalakan animasi penuh';$('#moi').textContent=MO==='soft'?'Perangkat ini meminta animasi dikurangi, jadi penerbangan kamera dimatikan.':'';}
 /* Navigation */
 const deck=$('#deck');let quiet=0;
-function go(i,jump){i=snap(Math.max(0,Math.min(N-1,i)));quiet=performance.now()+250;const ch=i!==S.i;deck.scrollTo({left:POS[i]*deck.clientWidth,behavior:'auto'});mark(i);
-  if(ch||first0){first0=0;$$('.s').forEach((s,k)=>s.classList.toggle('fresh',k===i));if(ch)api.fly();counts();}}
+function go(i,jump){i=snap(Math.max(0,Math.min(N-1,i)));quiet=performance.now()+250;const ch=i!==S.i,rv=S.i===0&&i===1;deck.scrollTo({left:POS[i]*deck.clientWidth,behavior:'auto'});mark(i);
+  if(ch||first0){first0=0;$$('.s').forEach((s,k)=>s.classList.toggle('fresh',k===i));if(ch&&!rv)api.fly();counts();}}
 let first0=1;
 let first=true;
 function mark(i){
-  const ch=first||i!==S.i;first=false;S.i=i;
-  if(ch){halt();S.done=0;S.sel=null;api.home();api.card();ENTER[i]?.();showDay();show4();plan();liveTell({k:'go',i});}
+  const ch=first||i!==S.i,pv=S.i;first=false;S.i=i;
+  if(ch){const rv=pv===0&&i===1&&!first0;montage(0);halt();S.done=0;S.sel=null;api.home();api.card();ENTER[i]?.();showDay();show4();plan();if(rv){api.reveal&&api.reveal();montage(1);}liveTell({k:'go',i});}
   showAct();
   $$('#acts button').forEach((b,k)=>{KEEP[k]===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.classList.toggle('done',k<POS[i]);});
   let k=0;const p=POS[i];$$('#acts div').forEach((d,a)=>{d.classList.toggle('cur',p>=k&&p<k+ACTS[a][1]);k+=ACTS[a][1];});
@@ -2453,7 +2471,9 @@ function actual(d,R){const q=x=>QD[Math.min(x,16)]||2,w=x=>WD[Math.min(x,16)]||0
 /* What-if state: the same island, driven by the levers */
 function simState(d){const A=S.sim,L=S.L,r=k=>k<11?1:Math.min(1.35,A.W[k-1]/SIM0.W[k-1]),R=L.R,ok=k=>k<11||A.W[k-1]>.02,q=k=>k<11?(QD[k]||2):ok(k)?(QD[Math.min(k,16)]||2)*r(Math.min(k,16)):3,w=k=>k<11||!ok(k)?0:(WD[Math.min(k,16)]||0)*r(Math.min(k,16)),on=d>=R&&A.W[R-2]>.05,f=on?FADE[Math.min(4,d-R)]:1,e=on?R-1:d;
  return{truck:Math.round(A.I[d-1]/500),ghost:A.I[d-1]<.7*NIN,stock:A.S[d-1]/NOUT,queue:Math.max(2,q(e)*f),worry:w(e)*f,ship:d>=11&&d<11+L.ship?0:1,bar:on&&d<R+5?1:0,dec:on?1:0,data:on||L.quota&&d>11||L.msg&&d>11?1:0,prop:on?1:0,pin:lv5(A.S,A.I)[d-1],stage:-1,sens:0,board:L.msg&&d>11?1:0,load:0,penjor:0,busy:0};}
-function brState(){const a=actual(3,17),o={k:['s','t','c','w','q'],t:['t','c','w','q'],w:['w','q','c']}[S.br]||[],on=x=>o.indexOf(x)>=0&&o.indexOf(x)<=S.bs+(S.br==='w'?-1:0)+(S.br==='w'&&x==='w'?1:0);
+function brState(){if(S.mt>0){const a=actual(3,17),k=S.mt;   /* the reveal from the cover: the case's disruptions one by one */
+   if(k>=1){a.stock=.5;a.pin=2;}if(k>=2)a.queue=30;if(k>=3)a.worry=16;if(k>=4){a.truck=3;a.ghost=true;}if(k>=5)a.ship=0;if(k>=6)a.bar=1;return a;}
+ const a=actual(3,17),o={k:['s','t','c','w','q'],t:['t','c','w','q'],w:['w','q','c']}[S.br]||[],on=x=>o.indexOf(x)>=0&&o.indexOf(x)<=S.bs+(S.br==='w'?-1:0)+(S.br==='w'&&x==='w'?1:0);
  if(on('s'))a.ship=0;if(on('t')){a.truck=3;a.ghost=true;}if(on('c')){a.stock=.5;a.pin=2;}if(on('w'))a.worry=16;if(on('q'))a.queue=30;return a;}
 function target(){const i=S.i,d=S.day;let a=i===11?simState(d):i===1?brState():i===21?labState():actual(d,17);
  if(i===5&&!S.done){a.stock=STOCK[9]/NOUT;a.pin=1;a.queue=3;}
@@ -2542,7 +2562,9 @@ function tick(dt,t){const a=cur=target(),sp=calm.matches?1e3:3.2;let m=false;
 /* Camera per beat: e, n, visible width, visible depth, height of content, pitch, small-screen width factor */
 const ISO=35.264,C=(e,n,w,d,h=5,p=ISO,k=1)=>({e,n,w,d,h,p,k});
 const HELI=C(-4,2,200,116,4,56,.8),SYS=C(27,-9,116,66,6,50,.84);
-const CAMS=[HELI,SYS,C(42,-10,25,14,4),C(19,-7,40,26,6,42),C(71,-20,42,32,8),C(13,-6,20,16,6),C(-3,2,42,30,5),C(13.5,-8.5,34,30,6),C(2.5,0,48,42,6,42),C(31,-7,40,46,8,42),C(23,-11,48,42,7,42),C(12,-4,146,96,4,55,.82),
+/* the cover now shows its own road; under it the island waits close on the main station, ready for the reveal */
+const CLOSE=C(14.5,-8.5,15,10,4,30,.8);
+const CAMS=[CLOSE,SYS,C(42,-10,25,14,4),C(19,-7,40,26,6,42),C(71,-20,42,32,8),C(13,-6,20,16,6),C(-3,2,42,30,5),C(13.5,-8.5,34,30,6),C(2.5,0,48,42,6,42),C(31,-7,40,46,8,42),C(23,-11,48,42,7,42),C(12,-4,146,96,4,55,.82),
 ()=>[SYS,C(38,-8,34,20,5),C(28,-8,44,46,7,42)][S.opt],C(15.5,1,68,46,7,42),()=>[C(35,8,21,14,8),C(64,-13,34,26,7),C(14,-9,34,28,6),C(-2,7,28,19,5)][S.step],()=>[C(36,6.5,22,15,8),C(38,7,20,14,8),C(56,-5,26,16,5),C(14,-8,30,24,6),C(28,-22,20,14,6)][S.step],C(14,-3,68,50,7,44),C(-1,0,64,46,7,46),
 ()=>[C(13,-6,20,16,6),C(34,5,20,12,8),C(28,-22,20,14,6),C(13,-9,26,20,6),C(13.5,-8.5,34,30,6),C(37.5,7,22,14,8)][S.qa],()=>[C(37,6,24,16,8),C(26,-1,50,30,7,42),C(13,-9,32,26,7),C(33,4,18,10,8),C(0,4,330,170,4,60,.62)][S.mon],()=>S.last<0?SYS:[C(35,5.5,22,15,8),C(6,1,50,38,7,42),HELI,C(33,-9,36,40,7,42)][S.last],C(9,-5,30,24,6),C(8,-4,176,104,4,54,.74)];
 /* rooms added later (23 Kepner-Tregoe, 24 stock line, 25 How Might We, 26 six steps, 27 risk): the field behind them during the portal */
@@ -2614,6 +2636,8 @@ const mix=(a,b,t)=>({f:a.f.clone().lerp(b.f,t),s:a.s+(b.s-a.s)*t,x:a.x+(b.x-a.x)
 /* One flight from wherever the camera is now to the new scene */
 api.fly=intro=>{if(!lively()){G=null;fl=null;wake();return;}const g=camOf(S.i);if(intro||!G)G={f:g.f.clone().add(E(-26,34)),s:g.s-1.15,x:g.x,y:g.y,p:84,a:-.9};
   const d=G.f.distanceTo(g.f)*Math.exp(Math.min(G.s,g.s))/Math.max(Wd,400);fl={a:{f:G.f.clone(),s:G.s,x:G.x,y:G.y,p:G.p},z:G.a||0,t:0,d:intro?4.6:clip(1.25+d*.5+Math.abs(G.s-g.s)*.35,1.3,3),up:intro?0:Math.min(1,d*.55),b:intro?0:clip((g.f.x-G.f.x-(g.f.z-G.f.z))*.006,-.3,.3)};wake();};
+/* From the cover: start close on the main station, then pull back over the whole island, turning as it goes */
+api.reveal=()=>{if(!lively()){G=null;fl=null;wake();return;}const a=camOf(0);G={f:a.f.clone(),s:a.s,x:a.x,y:a.y,p:a.p,a:.85};fl={a:{f:a.f.clone(),s:a.s,x:a.x,y:a.y,p:a.p},z:.85,t:0,d:5.4,up:.3,b:0};wake();};
 api.sun=()=>{if(MO!=='off'){sunP=0;sunA=tm?.22:.36;}};
 /* Slow graphics: give up sharpness before giving up motion */
 function pace(d){if(window.__Q===0||lq>2)return;rawT+=(d-rawT)*.08;slow=rawT>.048?slow+d:0;if(slow>1.6){slow=0;rawT=.03;lq++;R.setPixelRatio(Math.min(fpr(),[1,1,.8,.6][lq]));R.setSize(Wd,Hd,false);}}
@@ -2625,7 +2649,8 @@ function frame(now){
   const t=Math.max(0,Math.min(NV-1,deck.scrollLeft/deck.clientWidth)),p0=Math.floor(t+1e-4),fr=Math.max(0,t-p0),i0=KEEP[p0],i1=KEEP[Math.min(NV-1,p0+1)];
   if(tick(dt,time))move=true;
   let c,bk=0;
-  if(fr>.0005){const A=camOf(i0),B=camOf(i1),q=fr*fr*(3-2*fr);c=mix(A,B,q);const d=A.f.distanceTo(B.f)*Math.exp(Math.min(A.s,B.s))/Math.max(Wd,400);c.s-=Math.min(.9,d*.55)*Math.sin(Math.PI*q);fl=null;move=true;}
+  if(fr>.0005&&i0===0){c=camOf(0);bk=.85;move=true;}   /* leaving the cover: hold close on the station until the reveal starts */
+  else if(fr>.0005){const A=camOf(i0),B=camOf(i1),q=fr*fr*(3-2*fr);c=mix(A,B,q);const d=A.f.distanceTo(B.f)*Math.exp(Math.min(A.s,B.s))/Math.max(Wd,400);c.s-=Math.min(.9,d*.55)*Math.sin(Math.PI*q);fl=null;move=true;}
   else{const g=camOf(S.i);
     if(fl){fl.t=Math.min(1,fl.t+dt/fl.d);const u=fl.t,q=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;c=mix(fl.a,g,q);c.s-=fl.up*Math.sin(Math.PI*q);bk=fl.z*(1-q)+fl.b*Math.sin(Math.PI*q);if(u>=1)fl=null;move=true;}
     else if(G&&!calm.matches){const far=G.f.distanceTo(g.f)*Math.exp(Math.min(G.s,g.s))/Math.max(Wd,Hd);c=mix(G,g,1-Math.exp(-dt*(far>.4?3:5)));if(c.f.distanceTo(g.f)<.01&&Math.abs(c.s-g.s)<.002&&Math.abs(c.y-g.y)<.2&&Math.abs(c.x-g.x)<.2)c=g;else move=true;}
@@ -2949,7 +2974,10 @@ function draw(c,dt){const s=sOfT(c),a=at(s,AQ[0]),md=mudAt(s);paint(md);
   let ds_=lastS<0?0:s-lastS;if(ds_<-LEN/2)ds_+=LEN;if(ds_>LEN/2)ds_-=LEN;lastS=s;spin-=ds_/.56;WHEELS.forEach(w=>w.rotation.z=spin);TRK.updateMatrixWorld(true);
   /* camera: a pure function of where the truck is, so a lap ends exactly where it began */
   const sh=CAMO?(SH.p.set(...CAMO[0]),SH.l.set(...CAMO[1]),SH):frame_(s,SH);if(PL&&!CAMO){sh.l.lerp(tp,.5);sh.p.sub(sh.l).multiplyScalar(1.65).add(sh.l);}   /* upright phones: pull back so the truck fits the strip above the text */
-  camP.copy(sh.p);camL.copy(sh.l);CAM.position.copy(camP);CAM.lookAt(camL);SKY_.position.copy(camP);
+  camP.copy(sh.p);camL.copy(sh.l);
+  /* leaving the cover: push in on the truck while the road fades to the island */
+  const zf=ss(0,1,1-vis());if(zf>0||zl){camP.lerp(tp,zf*.6);CAM.fov=FOV0*(1-.32*zf);CAM.updateProjectionMatrix();zl=zf>0;}
+  CAM.position.copy(camP);CAM.lookAt(camL);SKY_.position.copy(camP);
   SUN.position.copy(tp).add(off.set(-40,70,30));SUN.target.position.copy(tp);
   /* moving bits */
   FLAME.scale.set(1+.08*Math.sin(c*9),1+.22*Math.sin(c*13)+.12*Math.sin(c*31),1);FLAME.rotation.z=.08*Math.sin(c*3);
@@ -2964,8 +2992,8 @@ function draw(c,dt){const s=sOfT(c),a=at(s,AQ[0]),md=mudAt(s);paint(md);
   RR.render(SCN,CAM);}
 
 /* ---- size, framing, loop ---- */
-let Wd=0,Hd=0,PL=false;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
-  const pl=PL=layW()<820;CAM.fov=pl?58:42;if(pl)CAM.setViewOffset(w,h,0,h*.31,w,h);else CAM.setViewOffset(w,h,-w*.15,0,w,h);CAM.updateProjectionMatrix();}
+let Wd=0,Hd=0,PL=false,FOV0=42,zl=false;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
+  const pl=PL=layW()<820;CAM.fov=FOV0=pl?58:42;if(pl)CAM.setViewOffset(w,h,0,h*.31,w,h);else CAM.setViewOffset(w,h,-w*.15,0,w,h);CAM.updateProjectionMatrix();}
 let ready=0,fin=0,raf_=0,lastT=0,lastO=-1,lastK='';
 const vis=()=>{const t=deck.scrollLeft/Math.max(1,deck.clientWidth);return cl(1-t*1.35,0,1);};
 function step(now){raf_=0;const real=Math.min(.1,(now-lastT)/1000||.016);lastT=now;if(!ready)return;

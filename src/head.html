@@ -237,7 +237,7 @@ body{font-size:16px}
 <canvas id="world" aria-hidden="true"></canvas>
 <canvas id="road" aria-hidden="true"></canvas>
 <div class="scrim"></div><div class="scrim h"></div>
-<div id="tags" aria-hidden="true"></div>
+<div id="tags" aria-hidden="true"></div><div id="mtg" aria-hidden="true" hidden></div>
 <div id="stage"></div><div id="pring" aria-hidden="true"></div>
 <div id="hud" hidden><div id="hs"></div><div id="tl" role="slider" tabindex="0" aria-label="Geser tanggal, 1 sampai 22 Oktober" aria-valuemin="1" aria-valuemax="22"></div></div>
 <main class="deck" id="deck" tabindex="-1">
@@ -249,6 +249,14 @@ body{font-size:16px}
 #road{position:fixed;inset:0 0 56px;width:100%;height:calc(100% - 56px);display:block;opacity:0;pointer-events:none}
 .locked #road{bottom:0;height:100%}
 .rdon #tags,.rdon #zoom,.rdon #pring{visibility:hidden}
+/* the reveal's disruption labels: small red-dot pills that pop in over the island, then fade */
+#mtg{position:fixed;inset:0 0 56px;pointer-events:none;z-index:1}#mtg[hidden]{display:none}
+#mtg span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;color:#0b2d5b;font:600 13px/1 "Libre Franklin",sans-serif;padding:7px 11px 7px 9px;border-radius:999px;box-shadow:0 4px 16px #0410242e;opacity:0;scale:.6;transition:opacity .35s,scale .45s cubic-bezier(.2,1.4,.4,1)}
+#mtg span.on{opacity:1;scale:1}#mtg i{width:9px;height:9px;border-radius:50%;background:#e31e24;box-shadow:0 0 0 0 #e31e2466;animation:mtp 1.2s infinite}
+@keyframes mtp{to{box-shadow:0 0 0 10px #e31e2400}}
+.mtg #tags{opacity:0;transition:opacity .4s}#tags{transition:opacity .6s}
+.locked #mtg{bottom:0}
+@media(max-width:819px){#mtg span{font-size:11.5px;padding:5px 9px 5px 7px}}
 .stg{display:flex;gap:6px;margin:0}.stg i{width:38px;height:4px;border-radius:2px;background:var(--s0)}.stg i:nth-child(2){background:var(--s1)}.stg i:nth-child(3){background:var(--s2)}.stg i:nth-child(4){background:var(--s3)}
 </style>
 <section class="s h">

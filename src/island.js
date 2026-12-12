@@ -149,7 +149,9 @@ function actual(d,R){const q=x=>QD[Math.min(x,16)]||2,w=x=>WD[Math.min(x,16)]||0
 /* What-if state: the same island, driven by the levers */
 function simState(d){const A=S.sim,L=S.L,r=k=>k<11?1:Math.min(1.35,A.W[k-1]/SIM0.W[k-1]),R=L.R,ok=k=>k<11||A.W[k-1]>.02,q=k=>k<11?(QD[k]||2):ok(k)?(QD[Math.min(k,16)]||2)*r(Math.min(k,16)):3,w=k=>k<11||!ok(k)?0:(WD[Math.min(k,16)]||0)*r(Math.min(k,16)),on=d>=R&&A.W[R-2]>.05,f=on?FADE[Math.min(4,d-R)]:1,e=on?R-1:d;
  return{truck:Math.round(A.I[d-1]/500),ghost:A.I[d-1]<.7*NIN,stock:A.S[d-1]/NOUT,queue:Math.max(2,q(e)*f),worry:w(e)*f,ship:d>=11&&d<11+L.ship?0:1,bar:on&&d<R+5?1:0,dec:on?1:0,data:on||L.quota&&d>11||L.msg&&d>11?1:0,prop:on?1:0,pin:lv5(A.S,A.I)[d-1],stage:-1,sens:0,board:L.msg&&d>11?1:0,load:0,penjor:0,busy:0};}
-function brState(){const a=actual(3,17),o={k:['s','t','c','w','q'],t:['t','c','w','q'],w:['w','q','c']}[S.br]||[],on=x=>o.indexOf(x)>=0&&o.indexOf(x)<=S.bs+(S.br==='w'?-1:0)+(S.br==='w'&&x==='w'?1:0);
+function brState(){if(S.mt>0){const a=actual(3,17),k=S.mt;   /* the reveal from the cover: the case's disruptions one by one */
+   if(k>=1){a.stock=.5;a.pin=2;}if(k>=2)a.queue=30;if(k>=3)a.worry=16;if(k>=4){a.truck=3;a.ghost=true;}if(k>=5)a.ship=0;if(k>=6)a.bar=1;return a;}
+ const a=actual(3,17),o={k:['s','t','c','w','q'],t:['t','c','w','q'],w:['w','q','c']}[S.br]||[],on=x=>o.indexOf(x)>=0&&o.indexOf(x)<=S.bs+(S.br==='w'?-1:0)+(S.br==='w'&&x==='w'?1:0);
  if(on('s'))a.ship=0;if(on('t')){a.truck=3;a.ghost=true;}if(on('c')){a.stock=.5;a.pin=2;}if(on('w'))a.worry=16;if(on('q'))a.queue=30;return a;}
 function target(){const i=S.i,d=S.day;let a=i===11?simState(d):i===1?brState():i===21?labState():actual(d,17);
  if(i===5&&!S.done){a.stock=STOCK[9]/NOUT;a.pin=1;a.queue=3;}
@@ -238,7 +240,9 @@ function tick(dt,t){const a=cur=target(),sp=calm.matches?1e3:3.2;let m=false;
 /* Camera per beat: e, n, visible width, visible depth, height of content, pitch, small-screen width factor */
 const ISO=35.264,C=(e,n,w,d,h=5,p=ISO,k=1)=>({e,n,w,d,h,p,k});
 const HELI=C(-4,2,200,116,4,56,.8),SYS=C(27,-9,116,66,6,50,.84);
-const CAMS=[HELI,SYS,C(42,-10,25,14,4),C(19,-7,40,26,6,42),C(71,-20,42,32,8),C(13,-6,20,16,6),C(-3,2,42,30,5),C(13.5,-8.5,34,30,6),C(2.5,0,48,42,6,42),C(31,-7,40,46,8,42),C(23,-11,48,42,7,42),C(12,-4,146,96,4,55,.82),
+/* the cover now shows its own road; under it the island waits close on the main station, ready for the reveal */
+const CLOSE=C(14.5,-8.5,15,10,4,30,.8);
+const CAMS=[CLOSE,SYS,C(42,-10,25,14,4),C(19,-7,40,26,6,42),C(71,-20,42,32,8),C(13,-6,20,16,6),C(-3,2,42,30,5),C(13.5,-8.5,34,30,6),C(2.5,0,48,42,6,42),C(31,-7,40,46,8,42),C(23,-11,48,42,7,42),C(12,-4,146,96,4,55,.82),
 ()=>[SYS,C(38,-8,34,20,5),C(28,-8,44,46,7,42)][S.opt],C(15.5,1,68,46,7,42),()=>[C(35,8,21,14,8),C(64,-13,34,26,7),C(14,-9,34,28,6),C(-2,7,28,19,5)][S.step],()=>[C(36,6.5,22,15,8),C(38,7,20,14,8),C(56,-5,26,16,5),C(14,-8,30,24,6),C(28,-22,20,14,6)][S.step],C(14,-3,68,50,7,44),C(-1,0,64,46,7,46),
 ()=>[C(13,-6,20,16,6),C(34,5,20,12,8),C(28,-22,20,14,6),C(13,-9,26,20,6),C(13.5,-8.5,34,30,6),C(37.5,7,22,14,8)][S.qa],()=>[C(37,6,24,16,8),C(26,-1,50,30,7,42),C(13,-9,32,26,7),C(33,4,18,10,8),C(0,4,330,170,4,60,.62)][S.mon],()=>S.last<0?SYS:[C(35,5.5,22,15,8),C(6,1,50,38,7,42),HELI,C(33,-9,36,40,7,42)][S.last],C(9,-5,30,24,6),C(8,-4,176,104,4,54,.74)];
 /* rooms added later (23 Kepner-Tregoe, 24 stock line, 25 How Might We, 26 six steps, 27 risk): the field behind them during the portal */

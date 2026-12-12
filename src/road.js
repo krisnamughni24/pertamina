@@ -248,7 +248,10 @@ function draw(c,dt){const s=sOfT(c),a=at(s,AQ[0]),md=mudAt(s);paint(md);
   let ds_=lastS<0?0:s-lastS;if(ds_<-LEN/2)ds_+=LEN;if(ds_>LEN/2)ds_-=LEN;lastS=s;spin-=ds_/.56;WHEELS.forEach(w=>w.rotation.z=spin);TRK.updateMatrixWorld(true);
   /* camera: a pure function of where the truck is, so a lap ends exactly where it began */
   const sh=CAMO?(SH.p.set(...CAMO[0]),SH.l.set(...CAMO[1]),SH):frame_(s,SH);if(PL&&!CAMO){sh.l.lerp(tp,.5);sh.p.sub(sh.l).multiplyScalar(1.65).add(sh.l);}   /* upright phones: pull back so the truck fits the strip above the text */
-  camP.copy(sh.p);camL.copy(sh.l);CAM.position.copy(camP);CAM.lookAt(camL);SKY_.position.copy(camP);
+  camP.copy(sh.p);camL.copy(sh.l);
+  /* leaving the cover: push in on the truck while the road fades to the island */
+  const zf=ss(0,1,1-vis());if(zf>0||zl){camP.lerp(tp,zf*.6);CAM.fov=FOV0*(1-.32*zf);CAM.updateProjectionMatrix();zl=zf>0;}
+  CAM.position.copy(camP);CAM.lookAt(camL);SKY_.position.copy(camP);
   SUN.position.copy(tp).add(off.set(-40,70,30));SUN.target.position.copy(tp);
   /* moving bits */
   FLAME.scale.set(1+.08*Math.sin(c*9),1+.22*Math.sin(c*13)+.12*Math.sin(c*31),1);FLAME.rotation.z=.08*Math.sin(c*3);
@@ -263,8 +266,8 @@ function draw(c,dt){const s=sOfT(c),a=at(s,AQ[0]),md=mudAt(s);paint(md);
   RR.render(SCN,CAM);}
 
 /* ---- size, framing, loop ---- */
-let Wd=0,Hd=0,PL=false;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
-  const pl=PL=layW()<820;CAM.fov=pl?58:42;if(pl)CAM.setViewOffset(w,h,0,h*.31,w,h);else CAM.setViewOffset(w,h,-w*.15,0,w,h);CAM.updateProjectionMatrix();}
+let Wd=0,Hd=0,PL=false,FOV0=42,zl=false;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
+  const pl=PL=layW()<820;CAM.fov=FOV0=pl?58:42;if(pl)CAM.setViewOffset(w,h,0,h*.31,w,h);else CAM.setViewOffset(w,h,-w*.15,0,w,h);CAM.updateProjectionMatrix();}
 let ready=0,fin=0,raf_=0,lastT=0,lastO=-1,lastK='';
 const vis=()=>{const t=deck.scrollLeft/Math.max(1,deck.clientWidth);return cl(1-t*1.35,0,1);};
 function step(now){raf_=0;const real=Math.min(.1,(now-lastT)/1000||.016);lastT=now;if(!ready)return;

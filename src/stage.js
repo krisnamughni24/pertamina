@@ -258,10 +258,10 @@ const KTI={what:'<path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5
  where:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
  when:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',
  how:'<path d="M6 3h12M6 21h12M7.5 3c0 5 9 5 9 9s-9 4-9 9M16.5 3c0 5-9 5-9 9s9 4 9 9"/>'};
-const KT=[['what','Apa','BBM kurang','masuk hingga 154%','Antrean bertahan','stok tipis 4–11 Okt',24],
- ['where','Di mana','Lonjakan terjadwal','Lebaran, Nataru','Gangguan mendadak','belum ada pedoman',4],
- ['when','Kapan','Setelah 17 Okt','','13–17 Okt','puncak 14–15 Okt',8],
- ['how','Sejauh apa','SPBU siap','','13 hari','antre 4–8 jam',16]];
+const KT=[['what','Apa','Pasokan BBM kurang','pasokan masuk hingga 154%','Warga tetap mengantre','stok SPBU tipis 4–11 Okt',24],
+ ['where','Di mana','Lonjakan musiman','Lebaran, Natal, Tahun Baru','Gangguan tak terduga','petugas SPBU belum berpedoman',4],
+ ['when','Kapan','Setelah 17 Oktober','','13–17 Oktober','puncak krisis 14–15 Okt',8],
+ ['how','Sejauh apa','SPBU siap melayani','','13 hari','warga menunggu 4–8 jam',16]];
 /* each card flips on its own; the reveal button flips the rest in sequence. Flipping all four counts as the reveal */
 const ktOn=q=>!!(S.kt&&S.kt[q]);
 function ktFlip(q){const k=(S.kt||[0,0,0,0]).slice();k[q]=k[q]?0:1;S.kt=k;S.ktSeq=null;S.done=k.every(Boolean)?1:0;showAct();counts();poke();wake();}
@@ -270,11 +270,11 @@ function ktRest(){const k=(S.kt||[0,0,0,0]).slice(),o=[];k.forEach((v,q)=>{if(!v
 const FLIP='<svg class="ktr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>';
 function ktRoom(){
   const el=el_('div','env e-kt');
-  el.innerHTML=`<ul class="ktg" aria-label="Kepner-Tregoe: bukan ini, tapi ini">${KT.map((r,q)=>`<li class="ktc" style="--q:${q}" data-q="${q}" role="button" tabindex="0" aria-pressed="false" aria-label="${r[1]}: balik kartu"><div class="ktin">
-    <div class="ktf"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Bukan</small><strong>${esc(r[2])}</strong>${r[3]?`<em>${esc(r[3])}</em>`:''}</div>
-    <div class="ktb"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Tapi <s>${esc(r[2])}</s></small><strong>${esc(r[4])}</strong><em>${esc(r[5])}</em><button class="go2" data-step="${r[6]}" aria-label="Lihat buktinya: ${esc(r[4])}">›</button></div>
+  el.innerHTML=`<ul class="ktg" aria-label="Kepner-Tregoe: dugaan dan kenyataan">${KT.map((r,q)=>`<li class="ktc" style="--q:${q}" data-q="${q}" role="button" tabindex="0" aria-pressed="false" aria-label="${r[1]}: balik kartu"><div class="ktin">
+    <div class="ktf"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Dugaan</small><strong>${esc(r[2])}</strong>${r[3]?`<em>${esc(r[3])}</em>`:''}</div>
+    <div class="ktb"><span class="kth"><svg viewBox="0 0 24 24" aria-hidden="true">${KTI[r[0]]}</svg>${r[1]}</span>${FLIP}<small>Kenyataan <s>${esc(r[2])}</s></small><strong>${esc(r[4])}</strong><em>${esc(r[5])}</em><button class="go2" data-step="${r[6]}" aria-label="Lihat buktinya: ${esc(r[4])}">›</button></div>
    </div></li>`).join('')}</ul>
-  <p class="ktq"><b>Pasokan normal sejak 12 Okt.</b> Kenapa stok tetap kosong?</p>`;
+  <p class="ktq"><b>Pasokan pulih sejak 12 Oktober.</b> Mengapa warga masih mengantre?</p>`;
   $$('.ktc',el).forEach(c=>{c.onclick=e=>{if(e.target.closest('.go2'))return;ktFlip(+c.dataset.q);};c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ktFlip(+c.dataset.q);}};});
   return{el,sync(){const all=[0,1,2,3].every(ktOn),sq=Array.isArray(S.ktSeq)?S.ktSeq:[];el.style.setProperty('--qd',(Math.max(0,sq.length-1)*.3+.75).toFixed(2)+'s');el.classList.toggle('all',all);
     $$('.ktc',el).forEach((c,q)=>{const on=ktOn(q),n=sq.indexOf(q);$('.ktin',c).style.setProperty('--d',(n>0?n*.3:0)+'s');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);$('.ktf',c).setAttribute('aria-hidden',on);const b=$('.ktb',c);b.setAttribute('aria-hidden',!on);$('.go2',b).tabIndex=on?0:-1;});}};}

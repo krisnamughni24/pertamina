@@ -74,7 +74,7 @@ const SIM0=simRun(LV0),sim=L=>simRun(L,SIM0);
 const LEV={ship:['Kapal',['tepat waktu','telat 1 hari','telat 2 hari'],10],rumor:['Kabar "BBM habis"',['tidak ada','viral 11 Okt'],10],extra:['Pesanan tambahan saat Waspada',['tidak ada','+10%, 7–10 Okt','+20%, 7–10 Okt'],6],quota:['Kuota QR',['tidak ada','sejak 12 Okt, lonjakan −25%'],11],msg:['Pesan resmi',['tidak ada','sejak 12 Okt, lonjakan −25%'],11],R:['Pembatasan Pemda',['17 Okt','16 Okt','15 Okt','14 Okt','13 Okt'],12]};
 const levI=k=>k==='R'?17-S.L.R:S.L[k],levT=k=>LEV[k][1][levI(k)];
 /* Story events: the presenter or the audience sets each one off */
-const ACT={2:'Jalankan 4 Oktober',3:'Putar seminggu',4:'Sandarkan kapal',5:'Buka SPBU hari itu',6:'Lanjut ke 12 Oktober',7:'Biarkan orang mengisi penuh',8:'Coba tambah truk',9:'Ulang dengan protokol',10:'Berlakukan pembatasan',23:'Ungkap yang terjadi',24:'Lihat sales in dan sales out',26:'Putar contoh Bali',27:'Terapkan protokol'};
+const ACT={2:'Jalankan 4 Oktober',3:'Putar seminggu',4:'Sandarkan kapal',5:'Buka SPBU hari itu',6:'Lanjut ke 12 Oktober',7:'Biarkan orang mengisi penuh',8:'Coba tambah truk',9:'Ulang dengan protokol',10:'Berlakukan pembatasan',23:'Lihat kenyataannya',24:'Lihat sales in dan sales out',26:'Putar contoh Bali',27:'Terapkan protokol'};
 $$('.cap h1,.cap h2').forEach(h=>{const w=h.innerHTML.trim().split(/ +/);h.innerHTML=w.map((t,i)=>`<span class="w" style="--i:${i}">${t}</span>`).join(' ');});
 $$('.cap').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));$$('.late').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));
 /* Static lists */
@@ -133,11 +133,11 @@ function replay(from){S.day=calm.matches?17:from;showDay();if(!calm.matches)play
 function pull(k){const n=LEV[k][1].length,i=(levI(k)+1)%n;S.L[k]=k==='R'?17-i:i;showSim();replay(k==='R'?Math.min(S.L.R,13)-1:LEV[k][2]);}
 let tlKey='';
 /* Disturb the system by hand (scene 2) */
-const BR={k:['Kapal terlambat','truk berkurang','stok menipis','warga khawatir','antrean memanjang'],t:['Truk tidak lewat','stok menipis','warga khawatir','antrean memanjang'],w:['Kabar "BBM habis" beredar','warga khawatir','antrean memanjang','stok menipis, padahal truk tetap lewat']};
+const BR={k:['Kapal terlambat sandar','pengiriman truk berkurang','stok SPBU menipis','warga khawatir','antrean memanjang'],t:['Pengiriman truk terhambat','stok SPBU menipis','warga khawatir','antrean memanjang'],w:['Isu kelangkaan BBM beredar','warga khawatir','antrean memanjang','stok menipis meski pengiriman normal']};
 function showBr(){press('#br [data-br]',b=>!!S.br&&b.dataset.br===S.br);$('#brt').innerHTML=S.br?BR[S.br].map((t,i)=>`<span class="${i<=S.bs?'on':''}">${esc(t)}</span>`).join(''):'';wake();}
 /* Cover → "Satu pulau, satu sistem": while the camera pulls back, the October case lights up point by point, then calms down */
 /* from the symptom the camera starts on to the cause it pulls back to */
-const MTG=[['spbu','Stok tinggal 0,53 hari',0,-40],['spbu','Antrean 4–8 jam',0,28],['warga','Kabar "BBM habis" menyebar',0,-34],['truck','Kiriman tinggal 49%',0,-30],['ship','Kapal terlambat sandar · 11 Okt',0,-34],['pemda','Pembatasan baru 17 Okt',0,-30]];
+const MTG=[['spbu','Stok hanya 0,53 hari',0,-40],['spbu','Antrean 4–8 jam',0,28],['warga','Kabar "BBM habis" menyebar',0,-34],['truck','Pengiriman hanya 49%',0,-30],['ship','Kapal terlambat sandar · 11 Okt',0,-34],['pemda','Pembatasan baru berlaku 17 Okt',0,-30]];
 let mtOn=0,mtT=0;S.mt=-1;
 function montage(on){mtOn=on&&lively()?1:0;S.mt=mtOn?0:-1;mtT=performance.now();const el=$('#mtg');el.innerHTML=mtOn?MTG.map((x,i)=>`<span data-k="${i}"><i></i>${esc(x[1])}</span>`).join(''):'';el.hidden=!mtOn;document.body.classList.toggle('mtg',!!mtOn);if(mtOn)requestAnimationFrame(mtTick);wake();}
 function mtTick(){if(!mtOn)return;const t=(performance.now()-mtT)/1000,el=$('#mtg');

@@ -74,7 +74,7 @@ const SIM0=simRun(LV0),sim=L=>simRun(L,SIM0);
 const LEV={ship:['Kapal',['tepat waktu','telat 1 hari','telat 2 hari'],10],rumor:['Kabar "BBM habis"',['tidak ada','viral 11 Okt'],10],extra:['Pesanan tambahan saat Waspada',['tidak ada','+10%, 7–10 Okt','+20%, 7–10 Okt'],6],quota:['Kuota QR',['tidak ada','sejak 12 Okt, lonjakan −25%'],11],msg:['Pesan resmi',['tidak ada','sejak 12 Okt, lonjakan −25%'],11],R:['Pembatasan Pemda',['17 Okt','16 Okt','15 Okt','14 Okt','13 Okt'],12]};
 const levI=k=>k==='R'?17-S.L.R:S.L[k],levT=k=>LEV[k][1][levI(k)];
 /* Story events: the presenter or the audience sets each one off */
-const ACT={2:'Jalankan 4 Oktober',3:'Putar seminggu',4:'Sandarkan kapal',5:'Buka SPBU hari itu',6:'Lanjut ke 12 Oktober',7:'Biarkan orang mengisi penuh',8:'Coba tambah truk',9:'Ulang dengan protokol',10:'Berlakukan pembatasan',23:'Lihat kenyataannya',24:'Gali lebih dalam',26:'Putar contoh Bali',27:'Terapkan protokol'};
+const ACT={2:'Jalankan 4 Oktober',3:'Putar seminggu',4:'Sandarkan kapal',5:'Buka SPBU hari itu',6:'Lanjut ke 12 Oktober',7:'Biarkan orang mengisi penuh',8:'Coba tambah truk',9:'Ulang dengan protokol',10:'Berlakukan pembatasan',23:'Lihat kenyataannya',24:'Gali lebih dalam',25:'Rumuskan pertanyaan',26:'Putar contoh Bali',27:'Terapkan protokol'};
 $$('.cap h1,.cap h2').forEach(h=>{const w=h.innerHTML.trim().split(/ +/);h.innerHTML=w.map((t,i)=>`<span class="w" style="--i:${i}">${t}</span>`).join(' ');});
 $$('.cap').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));$$('.late').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));
 /* Static lists */
@@ -160,14 +160,14 @@ let tm=0;const halt=()=>{clearInterval(tm);tm=0;};
 const play=(ms,f)=>{halt();tm=setInterval(()=>{if(!f())halt();},ms);};
 const run=(from,to,ms)=>{S.day=calm.matches?to:from;showDay();if(!calm.matches&&from<to)play(ms,()=>{S.day++;showDay();return S.day<to;});};
 const DO={2:()=>run(4,4),3:()=>run(5,10,900),4:()=>{halt();S.sh=2;api.fly();},5:()=>run(4,11,750),6:()=>run(12,12),7:()=>run(13,16,1500),8:()=>{S.tq=2;tqShow();},9:()=>{},10:()=>run(17,20,1500),23:()=>ktRest(),24:()=>{},26:()=>runCycle(0),27:()=>{S.rk=1;}};
-const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<5:S.i===23?!(S.kt&&S.kt.length===4&&S.kt.every(Boolean)):!S.done);
+const waiting=()=>!!ACT[S.i]&&(S.i===24?(S.gs||0)<5:S.i===25?(S.hw||0)<2:S.i===23?!(S.kt&&S.kt.length===4&&S.kt.every(Boolean)):!S.done);
 function showAct(){$$('.s').forEach((e,k)=>e.classList.toggle('wait',k===S.i&&waiting()));$('#nextb').classList.toggle('run',waiting());$('#nextb').setAttribute('aria-label',waiting()?ACT[S.i]:'Adegan berikutnya');}
 /* Numbers run up to their value when they appear */
 const cnts=new Map();
 function count(el){const s=el.dataset.v||(el.dataset.v=el.textContent);cancelAnimationFrame(cnts.get(el));if(calm.matches){el.textContent=s;return;}
   const p=s.split(/(\d[\d.]*(?:,\d+)?)/),t0=performance.now(),f=n=>{const q=Math.min(1,(n-t0)/1100),e=1-Math.pow(1-q,3);el.textContent=q===1?s:p.map((x,i)=>{if(i%2===0)return x;const d=(x.split(',')[1]||'').length;return(parseFloat(x.replace(/\./g,'').replace(',','.'))*e).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});}).join('');if(q<1)cnts.set(el,requestAnimationFrame(f));};f(t0);}
 const counts=()=>{if(!waiting())$$('.fact b,.flows b',$$('.s')[S.i]).forEach(count);};
-function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});if(S.i===24){gsGo((S.gs||0)+1);return;}S.done=1;showAct();counts();DO[S.i]();wake();}
+function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});if(S.i===24){gsGo((S.gs||0)+1);return;}if(S.i===25){hwGo((S.hw||0)+1);return;}S.done=1;showAct();counts();DO[S.i]();wake();}
 /* Chart scene (24): [when, headline, line, numbers] per step, and the button that opens the next step */
 /* October in one chart, six short steps; the speaker tells the rest */
 const GSX=[['Stok SPBU Bali · 1–22 Oktober','Stok turun dua minggu.','',[]],
@@ -180,16 +180,20 @@ const GSX=[['Stok SPBU Bali · 1–22 Oktober','Stok turun dua minggu.','',[]],
 function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').textContent=x[1];$('#gsp').textContent=x[2];$('#gsp').hidden=!x[2];
   const f=$('#gsf');f.className='flows'+(x[3].length>2?' f3':'');f.innerHTML=x[3].map(n=>`<p><b>${n[0]}</b><span>${n[1]}</span></p>`).join('');f.hidden=!x[3].length;$$('b',f).forEach(count);
   const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=5;press('#gsx button',e=>+e.dataset.gs===g);}
+/* scene 25: what is seen, then the two questions, then the answers */
+const HWB=['Rumuskan pertanyaan','Lihat jawaban'];
+function hwShow(){const g=S.hw||0,b=$('#hwb');if(!b)return;b.textContent=HWB[g]||'';b.hidden=g>=2;press('#hwx button',e=>+e.dataset.hw===g);}
+function hwGo(g){g=Math.max(0,Math.min(2,g));S.hw=g;S.hm=-1;S.done=g>=2?1:0;halt();hwShow();showAct();poke();wake();}
 function gsGo(g){g=Math.max(0,Math.min(5,g));S.gs=g;S.lk=-1;S.done=g>=5?1:0;halt();S.day=16;gsShow();showAct();wake();}
 const next=()=>waiting()?doAct():go(step(S.i,1));
 /* Back inside the October chart steps back one layer first (through its step button, so live viewers follow) */
 /* scene 8: more trucks on top of 12–16 Oct, absorbed as the real extra was */
 function tqShow(){const q=S.tq||0,x=TQ[q],kept=Math.round(x*KEPT);press('#tqx button',b=>+b.dataset.tq===q);const r=$('#tqr');if(r)r.innerHTML=x?`<b>+${nf(x)} KL</b> kiriman → stok 16 Okt naik ±${nf(kept)} KL. <b>Antrean tetap.</b>`:`Aktual: kiriman ekstra <b>${nf(Math.round(XTRA))} KL</b>, stok hanya naik <b>${nf(STOCK[15]-STOCK[10])} KL</b>.`;poke();wake();}
-const stepBack=()=>{if(S.i===24&&(S.gs||0)>0){$(`#gsx [data-gs="${S.gs-1}"]`).click();return;}go(step(S.i,-1));};
-const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>{S.day=12;S.tq=0;tqShow();},9:()=>S.day=16,10:()=>S.day=16,
+const stepBack=()=>{if(S.i===24&&(S.gs||0)>0){$(`#gsx [data-gs="${S.gs-1}"]`).click();return;}if(S.i===25&&(S.hw||0)>0){$(`#hwx [data-hw="${S.hw-1}"]`).click();return;}go(step(S.i,-1));};
+const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;if(cameBack){S.sh=2;S.done=1;api.shipIn&&api.shipIn();return;}S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>{S.day=12;S.tq=cameBack?2:0;S.done=cameBack?1:0;tqShow();},9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;S.lv=[0,0,0,0,0,0,0];S.stage=0;S.safe=0;showStage();},14:()=>{S.day=4;S.ks=0;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
  18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;},21:()=>{LS.play=0;LS.sync&&LS.sync();},22:()=>S.day=11,
- 23:()=>{S.day=11;S.kt=cameBack?[1,1,1,1]:[0,0,0,0];S.done=cameBack?1:0;S.ktSeq=null;},24:()=>{S.day=16;S.gs=cameBack?5:0;S.done=cameBack?1:0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;},26:()=>{S.day=4;S.ce=-1;S.cy=-1;},27:()=>{S.day=16;S.rk=0;S.uv=0;}};
+ 23:()=>{S.day=11;S.kt=cameBack?[1,1,1,1]:[0,0,0,0];S.done=cameBack?1:0;S.ktSeq=null;},24:()=>{S.day=16;S.gs=cameBack?5:0;S.done=cameBack?1:0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;S.hw=cameBack?2:0;S.done=cameBack?1:0;hwShow();},26:()=>{S.day=4;S.ce=cameBack?5:-1;S.cy=-1;S.done=cameBack?1:0;},27:()=>{S.day=16;S.rk=cameBack?1:0;S.done=cameBack?1:0;S.uv=0;}};
 /* Six steps (scene 26): the Bali example, one event of the deck's timeline per turn of the loop */
 function runCycle(from){S.ce=from;S.cy=-1;wake();if(calm.matches){S.ce=5;wake();return;}play(2900,()=>{S.ce++;wake();return S.ce<5;});}
 function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(1900,()=>{S.step++;showClock();return S.step<n;});}
@@ -198,8 +202,8 @@ function runH(){show4();play(1500,()=>{S.h++;show4();return S.h<6;});}
 /* Film: the story plays by itself, including the events and the controls. Any touch or key hands it back to the viewer */
 let film=0,ft=[];const tap_=s=>()=>{const e=$(s);if(!e)return;if(typeof e.click==='function')e.click();else e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));},later=(ms,f)=>ft.push(setTimeout(f,ms));
 const DEMO={1:[7800,'#br [data-br="k"]'],24:[6800,()=>gsGo(2),11600,()=>gsGo(3),16000,()=>gsGo(4),21000,()=>gsGo(5)],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2000,'.pre button:nth-child(2)',4800,'.pre button:nth-child(3)',7600,'.pre button:nth-child(4)',10400,'.pre button:nth-child(5)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
- 14:[6000,'#ksx [data-ks="1"]',12000,'#ksx [data-ks="2"]',18000,'#ksx [data-ks="3"]'],25:[2400,'.e-hmw [data-hm="0"]',7400,'.e-hmw [data-hm="1"]'],26:[18600,'.e-cycle [data-cs="1"]'],27:[]},
- LEN_={1:17,4:14,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:24,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:27,25:13,26:21,27:15};
+ 14:[6000,'#ksx [data-ks="1"]',12000,'#ksx [data-ks="2"]',18000,'#ksx [data-ks="3"]'],25:[4500,'.e-hmw [data-hm="0"]',7500,'.e-hmw [data-hm="1"]',10000,()=>hwGo(2),12000,'.e-hmw [data-hm="0"]'],26:[18600,'.e-cycle [data-cs="1"]'],27:[]},
+ LEN_={1:17,4:14,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:24,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:27,25:15,26:21,27:15};
 function plan(){ft.forEach(clearTimeout);ft=[];if(!film)return;const i=S.i,d=DEMO[i]||[];let t=(LEN_[i]||Math.min(13,5+$$('.s')[i].querySelector('.cap').textContent.split(/\s+/).length/7))*1000;
   if(ACT[i])later(i===4?7600:2600,doAct);if(i===20)$$('#dec input').forEach(c=>c.checked&&c.click());
   for(let k=0;k<d.length;k+=2)later(d[k],typeof d[k+1]==='string'?tap_(d[k+1]):d[k+1]);
@@ -287,7 +291,7 @@ $$('#lev button').forEach(b=>b.onclick=()=>pull(b.dataset.lev));$('#rst').onclic
 $$('[data-act]').forEach(b=>b.onclick=doAct);$$('#br [data-br]').forEach(b=>b.onclick=()=>runBr(S.br===b.dataset.br?'':b.dataset.br));   /* second click on the same disruption undoes it */
 $$('#opt button').forEach(b=>b.onclick=()=>{S.opt=+b.dataset.o;showOpt();});
 $$('.clock button').forEach(b=>b.onclick=()=>{halt();S.step=+b.dataset.c;showClock();});$$('.replay').forEach(b=>b.onclick=runClock);
-$$('#gsx [data-gs]').forEach(b=>b.onclick=()=>gsGo(+b.dataset.gs));$$('#tqx [data-tq]').forEach(b=>b.onclick=()=>{S.tq=+b.dataset.tq;tqShow();});$$('#ksx [data-ks]').forEach(b=>b.onclick=()=>{S.ks=+b.dataset.ks;runClock();});
+$$('#gsx [data-gs]').forEach(b=>b.onclick=()=>gsGo(+b.dataset.gs));$$('#hwx [data-hw]').forEach(b=>b.onclick=()=>hwGo(+b.dataset.hw));$$('#tqx [data-tq]').forEach(b=>b.onclick=()=>{S.tq=+b.dataset.tq;tqShow();});$$('#ksx [data-ks]').forEach(b=>b.onclick=()=>{S.ks=+b.dataset.ks;runClock();});
 $$('#prot button').forEach(b=>b.onclick=()=>{S.prot=+b.dataset.v;S.sv=0;showProt();});$$('.qa details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open){S.qa=i;wake();}}));
 $('#hh').oninput=e=>{halt();S.h=+e.target.value;show4();};$('#p4').onclick=()=>{S.h=0;runH();};
 $$('#mon button').forEach(b=>b.onclick=()=>{S.mon=+b.dataset.mon;showMon();});

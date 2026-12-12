@@ -10,18 +10,18 @@ const sg_=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 /* A loop that runs only while the environment on screen asks for it */
 let ticking=0,tLast=0;const tickers=new Set();
 function tickOn(f){tickers.add(f);if(!ticking){ticking=1;tLast=performance.now();requestAnimationFrame(tick);}}
-function tick(t){const dt=Math.min(.05,(t-tLast)/1000);tLast=t;tickers.forEach(f=>{if(!f(dt,t/1000))tickers.delete(f);});if(tickers.size&&!document.hidden)requestAnimationFrame(tick);else ticking=0;}
+function tick(t){const dt=Math.max(0,Math.min(.05,(t-tLast)/1000));tLast=t;tickers.forEach(f=>{if(!f(dt,t/1000))tickers.delete(f);});if(tickers.size&&!document.hidden)requestAnimationFrame(tick);else ticking=0;}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tickers.size&&!ticking){ticking=1;tLast=performance.now();requestAnimationFrame(tick);}});
 
 /* Portal between the field and the other rooms: a circle that opens from the place being talked about */
 const eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function pApply(){const W=stg.clientWidth,H=stg.clientHeight,[x,y]=pO,R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+6,r=eIO(pz)*R,soft=MO!=='full';
-  stg.style.visibility=pz>0?'visible':'hidden';if(pz<=0)$$('#stage>.env.on').forEach(e=>e.classList.remove('on'));stg.style.opacity=soft?pz:1;
+  stg.style.visibility=pz>0?'visible':'hidden';if(pz<=0&&pg<=0)$$('#stage>.env.on').forEach(e=>e.classList.remove('on'));stg.style.opacity=soft?pz:1;
   stg.style.clipPath=soft||pz>=1?'none':`circle(${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`;
   const on=!soft&&pz>0&&pz<1;pring.style.opacity=on?Math.min(1,Math.sin(Math.PI*pz)*1.8):0;if(on){pring.style.width=pring.style.height=2*r+'px';pring.style.transform=`translate(${(x-r).toFixed(1)}px,${(y-r).toFixed(1)}px)`;}
   api.pause?.(pz>=1);}
 function pTo(v){pg=v;if(MO==='off'){pz=v;pApply();return;}if(!pRaf){pT=performance.now();pRaf=requestAnimationFrame(pStep);}}
-function pStep(t){pRaf=0;const dt=Math.min(.25,(t-pT)/1000),sp=pg>pz?1/1.05:1/.85;pT=t;pz=pg>pz?Math.min(pg,pz+dt*sp):Math.max(pg,pz-dt*sp);pApply();if(pz!==pg)pRaf=requestAnimationFrame(pStep);}
+function pStep(t){pRaf=0;/* a frame stamp can precede pT when the page is busy: never step backwards */const dt=Math.max(0,Math.min(.25,(t-pT)/1000)),sp=pg>pz?1/1.05:1/.85;pT=t;pz=pg>pz?Math.min(pg,pz+dt*sp):Math.max(pg,pz-dt*sp);pApply();if(pz!==pg)pRaf=requestAnimationFrame(pStep);}
 function origin(i){const b=vb(i),c=[b[0]+b[2]/2,b[1]+b[3]/2],p=api.project?.(ANCH[i]);if(!p)return c;return[clip(p[0],b[0]+20,b[0]+b[2]-20)||c[0],clip(p[1],b[1]+20,b[1]+b[3]-20)||c[1]];}
 
 function envSync(){
@@ -32,6 +32,7 @@ function envSync(){
     if(n==='map'){const b=vb(i);pO=[b[0]+b[2]/2,b[1]+b[3]/2];pTo(0);}else if(was==='map'){pO=origin(i);pTo(1);}}
   if(n==='map'){envAt=i;return;}
   const e=EV[n],b=vb(i);Object.assign(e.el.style,{left:b[0]+'px',top:b[1]+'px',width:b[2]+'px',height:b[3]+'px'});
+  if(!e.el.classList.contains('on'))$$('#stage>.env').forEach(x=>x.classList.toggle('on',x===e.el));
   e.el.classList.toggle('inv',$$('.s')[i].classList.contains('inv'));e.el.classList.toggle('sm',b[2]<560||b[3]<380);
   if(envAt!==i){envAt=i;e.el.classList.remove('fresh');void e.el.offsetWidth;e.el.classList.add('fresh');e.enter?.(i);}
   e.sync(i);}
@@ -226,7 +227,7 @@ function cardRoom(){
 /* ---------- Room: before and after, four numbers ---------- */
 /* ---------- Room: the price of the queue, actual vs protocol (group simulation) ---------- */
 // Figures are the group's model results as reported in the deck; none are computed here.
-const SG={a:{k:'Aktual',h:39,hv:'3,9 juta',cv:'Rp47–83 miliar'},b:{k:'Dengan protokol',h:20,hv:'2,0 juta',cv:'Rp24–43 miliar',sv:'hemat Rp23–40 miliar'},
+const SG={a:{k:'Aktual',h:39,hv:'3,9 juta',cv:'Rp47–82 miliar'},b:{k:'Dengan protokol',h:20,hv:'2,0 juta',cv:'Rp24–43 miliar',sv:'hemat Rp23–40 miliar'},
   s1:{k:'Kepekaan · lonjakan −25%',h:25,hv:'2,5 juta',cv:'Rp30–53 miliar',sv:'jam tunggu −36%'},s2:{k:'Kepekaan · pesanan +10%'}};
 const SM=[{t:'Tunggu, hari puncak',a:'2,0 jam',b:'1,5 jam',r:.75,d:'−24%'},{t:'Hari krisis',a:'6 hari',b:'3 hari',r:.5,d:'−3 hari',c:'0 hari',cr:0},{t:'Hari-SPBU kosong',a:'349',b:'229',r:229/349,d:'−34%'}];
 function kpiRoom(){
@@ -347,7 +348,7 @@ function lineRoom(){
     const x17=X(17),y17=Y(STOCK[16]);
     const pt=`<g class="p17"><circle class="pr" cx="${f1(x17)}" cy="${f1(y17)}" r="11"/><text class="pt1" x="${f1(sm?x17-12:x17+12)}" y="${f1(y17+(sm?24:30))}" text-anchor="${sm?'end':'start'}">17 Okt · pembatasan</text></g>`;
     /* indicator 5 of the protocol: deliveries under 70% of normal mean Waspada; the two red bars fall under it */
-    const yt=Y(.7*NIN),thr=`<g class="thg"><line class="thr" x1="${L}" x2="${W-R}" y1="${f1(yt)}" y2="${f1(yt)}"/><text class="thx" x="${W-R-4}" y="${f1(yt-6)}">${sm?'Waspada: BBM in < 70%':'Waspada: BBM in < 70% normal'}</text></g>`;
+    const yt=Y(.7*NIN),thr=`<g class="thg"><line class="thr" x1="${L}" x2="${W-R}" y1="${f1(yt)}" y2="${f1(yt)}"/><text class="thx" x="${W-R-4}" y="${f1(yt+15)}">${sm?'Waspada: BBM in < 70%':'Waspada: BBM in < 70% normal'}</text></g>`;
     const hi=`<g class="hi"><text class="call" x="${f1(X(4)-bw-3)}" y="${f1(Y(IN[3])-6)}">59%</text><text class="call" x="${f1(X(11)-bw-3)}" y="${f1(Y(IN[10])-6)}">49%</text></g>`;
     s1.innerHTML=`<g class="pl">${grid}<text class="yl u" x="${L-6}" y="${T-10}">KL/hari</text>${xl}
       ${band(13,16,'y pb','Panic buying',sm?'':'penjualan s.d. +35%')}${band(4,10,'y wa','7 hari Waspada',sm?'tanpa tindakan':'tanpa tindakan')}${band(11,17,'r mk','Minggu keputusan',sm?'akar masalah':'akar masalah, bukan panic buying')}
@@ -373,7 +374,7 @@ const HPB=[['4 Okt: kiriman 59%',24,0],['4–10 Okt: tanpa status',24,0],['SPBU 
  HQS=['Membaca tanda dini sebagai pemicu tindakan?','Siap tenaga, pasokan, koordinasi sebelum lonjakan?'],
  HAS=[['7 indikator · 4 status','',13],['Kartu aksi bertenggat','',14]];
 function hmwRoom(){
-  const el=el_('div','env e-hmw');let sz='';
+  const el=el_('div','env e-hmw');let sz='',hw=-1;
   el.innerHTML=`<svg class="wires" aria-hidden="true"></svg>
    <div class="hk h0"><small class="kick">Yang terlihat</small>${HPB.map((p,k)=>`<button class="hp" data-step="${p[1]}" data-g="${p[2]}" style="--q:${k}"><span>${esc(p[0])}</span><i>›</i></button>`).join('')}</div>
    <div class="hk h1"><small class="kick">How might we</small>${HQS.map((q,k)=>`<button class="hq" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>HMW ${k+1}</b><span>${esc(q)}</span></button>`).join('')}</div>
@@ -381,10 +382,11 @@ function hmwRoom(){
   $$('.hq',el).forEach(b=>b.onclick=()=>{const k=+b.dataset.hm;S.hm=S.hm===k?-1:k;poke();});
   const wires=$('.wires',el);
   function wire(){const rr=el.getBoundingClientRect(),sc=rr.width/el.offsetWidth||1,loc=e=>{const r=e.getBoundingClientRect();return{l:(r.left-rr.left)/sc,r:(r.right-rr.left)/sc,y:(r.top+r.height/2-rr.top)/sc};};
-    const P=$$('.hp',el).map(loc),Q=$$('.hq',el).map(loc),A=$$('.ha',el).map(loc),c=(a,b,g)=>{const m=(a.r+b.l)/2;return`<path class="hw" data-g="${g}" pathLength="100" d="M${a.r.toFixed(1)},${a.y.toFixed(1)} C${m.toFixed(1)},${a.y.toFixed(1)} ${m.toFixed(1)},${b.y.toFixed(1)} ${b.l.toFixed(1)},${b.y.toFixed(1)}"/>`;};
+    const P=$$('.hp',el).map(loc),Q=$$('.hq',el).map(loc),A=$$('.ha',el).map(loc),c=(a,b,g,w)=>{const m=(a.r+b.l)/2;return`<path class="hw" data-g="${g}" data-w="${w}" pathLength="100" d="M${a.r.toFixed(1)},${a.y.toFixed(1)} C${m.toFixed(1)},${a.y.toFixed(1)} ${m.toFixed(1)},${b.y.toFixed(1)} ${b.l.toFixed(1)},${b.y.toFixed(1)}"/>`;};
     wires.setAttribute('viewBox',`0 0 ${el.offsetWidth} ${el.offsetHeight}`);
-    wires.innerHTML=HPB.map((p,k)=>c(P[k],Q[p[2]],p[2])).join('')+HQS.map((q,k)=>c(Q[k],A[k],k)).join('');}
-  return{el,enter(){sz='';},sync(){const k=[el.offsetWidth,el.offsetHeight,el.classList.contains('sm')].join();if(k!==sz){sz=k;requestAnimationFrame(wire);}
+    wires.innerHTML=HPB.map((p,k)=>c(P[k],Q[p[2]],p[2],1)).join('')+HQS.map((q,k)=>c(Q[k],A[k],k,2)).join('');}
+  return{el,enter(){sz='';hw=-1;el.classList.remove('rvl');},sync(){const k=[el.offsetWidth,el.offsetHeight,el.classList.contains('sm')].join();if(k!==sz){sz=k;requestAnimationFrame(wire);}
+    const g=S.hw||0;if(g!==hw){if(hw>=0&&g>hw)el.classList.add('rvl');hw=g;el.dataset.hw=g;}
     el.dataset.hm=S.hm>=0?S.hm:'';$$('[data-g]',el).forEach(e=>e.classList.toggle('on',S.hm>=0&&+e.dataset.g===S.hm));$$('.hq',el).forEach((b,q)=>b.setAttribute('aria-pressed',S.hm===q));}};}
 
 /* ---------- Room: six steps, steps 2 to 6 repeated every day (deck slide 5) ---------- */

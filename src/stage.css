@@ -537,8 +537,15 @@
 #stage .hp:hover,#stage .hq:hover,#stage .ha:hover{translate:0 -1px}
 #stage .e-hmw[data-hm="0"] [data-g="1"],#stage .e-hmw[data-hm="1"] [data-g="0"]{opacity:.35}
 #stage .hp.on{box-shadow:inset 0 0 0 2px var(--red)}#stage .hq.on{box-shadow:inset 0 0 0 2.5px var(--red)}#stage .ha.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 55%,transparent)}
+/* scene 25 in three steps: seen, then the questions (data-hw=1), then the answers (data-hw=2) */
+#stage .e-hmw .hk .kick{animation:up .5s cubic-bezier(.2,.75,.2,1) backwards}
+#stage .e-hmw[data-hw="0"] .h1,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .h2{visibility:hidden}
+#stage .e-hmw[data-hw="0"] .h1>*,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .h2>*{animation:none}
+#stage .e-hmw[data-hw="0"] .hw[data-g],#stage .e-hmw[data-hw="1"] .hw[data-w="2"][data-g]{opacity:0;animation:none}
+#stage .e-hmw.rvl .hq,#stage .e-hmw.rvl .ha{animation-delay:calc(.15s + var(--q)*.12s)}
+#stage .e-hmw.rvl .hw{transition:opacity .5s .25s,stroke .3s,stroke-width .3s}
 #stage .e-hmw.sm{grid-template-columns:minmax(0,1fr);row-gap:6px;align-content:start;overflow:auto}
-#stage .e-hmw.sm .wires,#stage .e-hmw.sm .h0{display:none}#stage .e-hmw.sm .hk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}#stage .e-hmw.sm .hk .kick{grid-column:1/-1}
+#stage .e-hmw.sm .wires{display:none}#stage .e-hmw.sm .hp{padding:7px 10px;font-size:12px}#stage .e-hmw.sm .hk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}#stage .e-hmw.sm .hk .kick{grid-column:1/-1}
 #stage .e-hmw.sm .hq{padding:8px 10px}#stage .e-hmw.sm .hq span{font-size:12.5px}#stage .e-hmw.sm .ha{padding:8px 10px}#stage .e-hmw.sm .ha span{display:none}
 
 /* ---------- Six steps (scene 26) ---------- */

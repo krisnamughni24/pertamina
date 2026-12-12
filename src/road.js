@@ -293,15 +293,17 @@ function draw(c,dt){const s=sOfT(c),a=at(s,AQ[0]),md=mudAt(s);paint(md);
 /* ---- size, framing, loop ---- */
 let Wd=0,Hd=0,PL=false,FOV0=42,dive=0;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
   const pl=PL=layW()<820;CAM.fov=FOV0=pl?58:42;if(pl)CAM.setViewOffset(w,h,0,h*.31,w,h);else CAM.setViewOffset(w,h,-w*.15,0,w,h);CAM.updateProjectionMatrix();}
+/* cover playback speed: 0.7 of the original pace */
+const CSPD=.7;
 let ready=0,fin=0,raf_=0,lastT=0,lastO=-1,lastK='';
 const vis=()=>{const t=deck.scrollLeft/Math.max(1,deck.clientWidth);return cl(1-t*1.35,0,1);};
-function step(now){raf_=0;const real=Math.min(.1,(now-lastT)/1000||.016);lastT=now;if(!ready)return;
+function step(now){raf_=0;const real=Math.max(0,Math.min(.1,(now-lastT)/1000||.016));lastT=now;if(!ready)return;
   fin=Math.min(1,fin+real/.5);const o=vis()*fin;if(o!==lastO){RD.style.opacity=o.toFixed(3);document.body.classList.toggle('rdon',o>.02);lastO=o;}
   const own=vis()>=.999?1:0;if(own!==roadOwn){roadOwn=own;if(!own)wake();}
   if(o<=0)return;
   if(RD.clientWidth!==Wd||RD.clientHeight!==Hd)fit();
   const still=calm.matches,key=still?[Wd,Hd].join():'';
-  if(!S.sheet&&!document.hidden){if(still){if(key!==lastK){lastK=key;lastS=-1;draw(TS[Math.round((sSw+40)/dS)],0);}}else{const sp=film?2:1;clock+=real*sp;draw(clock,real*sp);}}
+  if(!S.sheet&&!document.hidden){if(still){if(key!==lastK){lastK=key;lastS=-1;draw(TS[Math.round((sSw+40)/dS)],0);}}else{const sp=(film?2:1)*CSPD;clock+=real*sp;draw(clock,real*sp);}}
   if(!still||fin<1)raf_=requestAnimationFrame(step);}
 const kick=()=>{if(!raf_)raf_=requestAnimationFrame(step);};
 deck.addEventListener('scroll',kick,{passive:true});setInterval(kick,400);document.addEventListener('visibilitychange',kick);

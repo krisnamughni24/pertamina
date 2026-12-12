@@ -131,7 +131,7 @@ const storm=(()=>{const g=new T.Group();g.visible=false;G0.add(g);
   for(let k=0;k<3;k++){const m=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false}),q=new T.Mesh(new T.RingGeometry(.92,1,48).rotateX(-Math.PI/2),m);q.position.y=-1.32;q.renderOrder=3;g.add(q);rings.push([q,m,k/3]);}
   g.position.copy(STORM).setY(0);
   return{g,cm,rm,rain,pos,sp,dm,caps,rings,flash:0,next:2.2};})();
-api.shipSea=()=>{v.ship=0;farNow.copy(STORM);};
+api.shipSea=()=>{v.ship=0;farNow.copy(STORM);};api.shipIn=()=>{v.ship=1;v.storm=0;};
 /* causal links */
 const chev=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(255,255,255,.42)';x.fillRect(0,12,64,40);x.strokeStyle='#fff';x.lineWidth=11;x.lineJoin='round';x.lineCap='round';x.beginPath();x.moveTo(20,14);x.lineTo(42,32);x.lineTo(20,50);x.stroke();return c;})();
 const links=[];function link(pts,w,y,n=80){const t=new T.CanvasTexture(chev);t.wrapS=T.RepeatWrapping;t.anisotropy=8;const m=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,side:T.DoubleSide,opacity:.5,polygonOffset:true,polygonOffsetFactor:-2});const o={m,t,mesh:ribbon(smooth(pts,n),w,y,m,false,.5),c:new T.Color(0xffffff),o:.5,v:0};o.mesh.receiveShadow=false;o.mesh.renderOrder=2;links.push(o);return o;}

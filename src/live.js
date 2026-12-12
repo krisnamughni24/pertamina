@@ -88,7 +88,7 @@ function liveBadge(){const b=$('#live');if(!b||!LIVE)return;const up=liveUp();
   const on=liveOnAir();b.hidden=!up&&!on;b.className='lv view'+(on?' on':'');
   b.innerHTML=on?'<i></i><b>Mengikuti operator</b>':'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Masuk operator</b>';
   b.title=on?'Tampilan ini mengikuti operator.':'Masukkan PIN untuk menjadi operator.';}
-function liveRefresh(){[showDay,show4,tqShow,gsShow,showStage,showSim,showBr,showProt,showOpt,showClock,showMon,show5,show6,showAct,labUI].forEach(f=>{try{f();}catch(e){}});try{LS.sync&&LS.sync();}catch(e){}poke();wake();}
+function liveRefresh(){[showDay,show4,tqShow,gsShow,hwShow,showStage,showSim,showBr,showProt,showOpt,showClock,showMon,show5,show6,showAct,labUI].forEach(f=>{try{f();}catch(e){}});try{LS.sync&&LS.sync();}catch(e){}poke();wake();}
 function liveLab(m){const v=m.LV||{},ch=Object.keys(LVD).some(k=>typeof v[k]==='number'&&v[k]!==LV[k]);
   Object.keys(LVD).forEach(k=>{if(typeof v[k]==='number')LV[k]=v[k];});if(ch){labCalc();$$('#lvar .var').forEach(e=>{const i=$('input',e);if(i)i.value=LV[e.dataset.k];});}
   const L=m.LS||{};if([0,1,2].includes(L.mode))LS.mode=L.mode;if([1,3].includes(L.sp))LS.sp=L.sp;if(typeof L.t==='number')LS.t=Math.max(0,Math.min(LAB.HH-1,L.t|0));

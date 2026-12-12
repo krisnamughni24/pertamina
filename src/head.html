@@ -171,7 +171,7 @@ a{color:inherit}
 #tqr{margin:0;font-size:15px;line-height:1.45;color:var(--text);min-height:2.9em}#tqr b{color:var(--ink)}
 @media(max-width:819px){#tqr{font-size:13.5px;min-height:0}}
 .gdots{gap:6px}.gdots button{width:32px;height:32px;border-radius:50%;background:var(--surface);color:var(--ink);font:600 13px Jost,sans-serif;box-shadow:inset 0 0 0 1.5px var(--line)}.gdots button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
-#gsb[hidden]{display:none}
+#gsb[hidden],#hwb[hidden]{display:none}
 /* rooms sit under the deck: let taps outside the caption fall through to them (captions stay live) */
 :root[data-env=room] .deck{pointer-events:none}
 /* cover (deck slide 1) and caption pieces of the outline */
@@ -275,6 +275,7 @@ body{font-size:16px}
 #road{position:fixed;inset:0 0 56px;width:100%;height:calc(100% - 56px);display:block;opacity:0;pointer-events:none}
 .locked #road{bottom:0;height:100%}
 .rdon #tags,.rdon #zoom,.rdon #pring{visibility:hidden}
+.rdon #tags{opacity:0!important}
 /* the reveal's disruption labels: small red-dot pills that pop in over the island, then fade */
 #mtg{position:fixed;inset:0 0 56px;pointer-events:none;z-index:1}#mtg[hidden]{display:none}
 #mtg span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;white-space:nowrap;background:#fff;color:#0b2d5b;font:600 13px/1 "Libre Franklin",sans-serif;padding:7px 11px 7px 9px;border-radius:999px;box-shadow:0 4px 16px #0410242e;opacity:0;scale:.6;transition:opacity .35s,scale .45s cubic-bezier(.2,1.4,.4,1)}
@@ -616,6 +617,8 @@ body{font-size:16px}
 <p class="when">Masalah</p>
 <h2>Dua pertanyaan kunci.</h2>
 <p>Untuk SBM dan pengawas SPBU.</p>
+<button class="btn" data-act id="hwb">Rumuskan pertanyaan</button>
+<div class="row gdots" id="hwx" aria-label="Langkah"><button data-hw="0" aria-label="Langkah 1">1</button><button data-hw="1" aria-label="Langkah 2">2</button><button data-hw="2" aria-label="Langkah 3">3</button></div>
 <p class="src">SBM = Sales Branch Manager</p>
 </div><div class="view"></div>
 </section>

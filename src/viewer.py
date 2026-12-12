@@ -32,7 +32,11 @@ aside#sheet[hidden]{display:none}
 .sv-th i{position:absolute;left:3px;top:3px;font:600 10px/1.4 "Libre Franklin",sans-serif;font-style:normal;background:#0b2d5bd9;color:#fff;border-radius:3px;padding:0 4px}
 @media(max-width:819px){aside#sheet{left:0;right:0;top:0;border-radius:0}.sv-st{padding:4px 8px}.sv-ar{width:38px;height:38px;opacity:.9}.sv-ar.l{left:4px}.sv-ar.r{right:4px}.sv-th button{width:68px}.sv-t{font-size:14px}.sv-top{padding-left:12px}}
 </style>'''
+THEME_OLD='<button id="theme" aria-label="Ganti mode terang atau gelap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>'
+THEME_NEW='<button class="t" id="theme" aria-pressed="false" aria-label="Ganti ke mode malam"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span>Malam</span></button>'
 def apply(sh):
+    assert sh.count(THEME_OLD)==1
+    sh=sh.replace(THEME_OLD,THEME_NEW)
     a=sh.index('<aside id="sheet"');b=sh.index('</aside>',a)+len('</aside>')
     old=sh[a:b];o=old.index('<div class="body" id="sbody">');old=old[o:old.rindex('</aside>')]
     # the retired text appendix stays hidden: older scene code still writes into its elements

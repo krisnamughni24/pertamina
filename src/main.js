@@ -241,7 +241,10 @@ addEventListener('keydown',e=>{if(root.classList.contains('locked')||e.target.cl
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);go(step(S.i,-1));}
   else if(e.key==='Escape'){if(S.sheet)sheet(0);else{S.sel=null;api.card();api.home();}}else if(e.key==='p'||e.key==='P')setFilm(film?0:1);else if(e.key==='l'||e.key==='L')$('#lb').click();
 });
-$('#theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';};
+/* day or night: a labelled switch in the bar and on the cover; the choice is kept, and the audience follows the operator */
+function setTheme(v,quiet){root.dataset.theme=v;if(!quiet)try{localStorage.setItem('protokol-tema',v)}catch(e){}showTh();if(!quiet)liveTell({k:'theme',v});}
+function showTh(){const d=isDark();$('#theme').setAttribute('aria-pressed',d);$('#theme').setAttribute('aria-label',d?'Ganti ke mode siang':'Ganti ke mode malam');const s=$('#theme span');if(s)s.textContent=d?'Siang':'Malam';$('#thc').textContent=d?'Mode siang':'Mode malam';}
+$('#theme').onclick=$('#thc').onclick=()=>setTheme(isDark()?'light':'dark');matchMedia('(prefers-color-scheme:dark)').addEventListener('change',showTh);showTh();
 if(document.fullscreenEnabled)$('#full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();p?.catch?.(()=>{});};else $('#full').hidden=true;
 
 $('#film').onclick=()=>setFilm(film?0:1);$$('[data-film]').forEach(b=>b.onclick=()=>setFilm(1));$('#mot').onclick=()=>{setMotion(MO==='full'?'off':'full',1);if(MO==='full')api.fly(1);};showMo();

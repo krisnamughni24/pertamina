@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Interactive 3D story that presents the Protokol Pengendalian Krisis SPBU proposal by ALP Kelompok 9 to company leaders. One living model of Bali, opened from a helicopter view; the camera only zooms into the part of the causal chain being told, from tanker ship and trucks to stations, residents, queue and decision. Viewers set off each event, disturb the system, drag a day timeline, pull six what-if levers, tap any object to follow cause and effect, test seven indicators, replay the alert and crisis action cards and approve four decisions. Speaker script and an eleven-part appendix. Light and dark versions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem('protokol-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
 /* VOICE a strategist telling the board a true story, then asking for one decision
    IDEA one living island seen from a helicopter; every scene is the same world, closer or further
@@ -235,7 +236,7 @@ body{font-size:16px}
 }
 </style>
 <canvas id="world" aria-hidden="true"></canvas>
-<canvas id="road" aria-hidden="true"></canvas><div id="roaddip" aria-hidden="true" hidden></div><div id="rleg" aria-hidden="true" hidden></div>
+<canvas id="road" aria-hidden="true"></canvas><canvas id="roadx" aria-hidden="true" hidden></canvas><div id="rleg" aria-hidden="true" hidden></div>
 <div class="scrim"></div><div class="scrim h"></div>
 <div id="tags" aria-hidden="true"></div>
 <div id="stage"></div><div id="pring" aria-hidden="true"></div>
@@ -247,8 +248,8 @@ body{font-size:16px}
 .lead{font-size:clamp(17px,1.35vw,21px);line-height:1.45}
 /* cover road: its own canvas over the island, a dip for the cuts, and the route strip */
 #road{position:fixed;inset:0 0 56px;width:100%;height:calc(100% - 56px);display:block;opacity:0;pointer-events:none}
-#roaddip{position:fixed;inset:0 0 56px;pointer-events:none;opacity:0}
-.locked #road,.locked #roaddip{bottom:0;height:100%}
+#roadx{position:fixed;inset:0 0 56px;width:100%;height:calc(100% - 56px);display:block;pointer-events:none;opacity:0}#roadx[hidden]{display:none}
+.locked #road,.locked #roadx{bottom:0;height:100%}
 .rdon #tags,.rdon #zoom,.rdon #pring{visibility:hidden}
 #rleg{position:fixed;right:18px;bottom:70px;pointer-events:none;z-index:1}
 #rleg ol{list-style:none;margin:0;padding:7px 14px;display:flex;gap:16px;background:color-mix(in srgb,var(--surface) 84%,transparent);border-radius:999px;box-shadow:0 2px 14px #04102424;backdrop-filter:blur(6px)}
@@ -270,7 +271,7 @@ body{font-size:16px}
 <dl class="meta"><div><dt>BUMN</dt><dd>PT Pertamina Patra Niaga</dd></div><div><dt>Kelompok</dt><dd>ALP Kelompok 9 · Desember 2026</dd></div><div><dt>Mentor</dt><dd>Rahman Pramono Wibowo · Direktur Manajemen Risiko</dd></div><div><dt>Project owner</dt><dd>Bapak Daniel · VP Retail Business Support</dd></div></dl>
 <p class="stg" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
 <div class="row"><button class="btn" data-film>Putar cerita</button><button class="btn alt" data-step="1">Jelajahi</button></div>
-<p class="mot"><span id="moi"></span> <button id="mot"></button></p>
+<p class="mot"><span id="moi"></span> <button id="mot"></button> <span aria-hidden="true">·</span> <button id="thc"></button></p>
 </div><div class="view"></div>
 </section>
 

@@ -45,7 +45,7 @@ function liveSend(sub,m,retain){const body=JSON.stringify({...m,sid:LIVE.sid,os:
 function liveTell(m){if(!LIVE||LIVE.role!=='op'||!LIVE.on||LIVE.mute)return;m.seq=++LIVE.seq;liveSend('ev',m,false);liveSave();}
 function liveSave(){if(!LIVE||LIVE.role!=='op')return;clearTimeout(LIVE.st);
   LIVE.st=setTimeout(()=>{if(LIVE.role==='op')liveSend('st',{k:'snap',seq:LIVE.seq,s:liveSnap(),away:LIVE.on?0:1},true);},1200);}
-function liveSnap(){const s={};for(const k in S)if(k!=='sim'&&k!=='sel')s[k]=S[k];return{i:S.i,S:JSON.parse(JSON.stringify(s)),LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}};}
+function liveSnap(){const s={};for(const k in S)if(k!=='sim'&&k!=='sel')s[k]=S[k];return{i:S.i,th:isDark()?'dark':'light',S:JSON.parse(JSON.stringify(s)),LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}};}
 /* a stable address for an element: from the nearest id, or from the data room it lives in */
 function livePath(el){const p=[];while(el&&el!==document.body&&el!==document.documentElement){if(el.id){p.unshift('#'+CSS.escape(el.id));return p.join('>');}
   const par=el.parentElement;if(!par)break;if(par.id==='stage'){const c=[...el.classList].find(x=>x.startsWith('e-'));if(c){p.unshift('#stage>.'+c);return p.join('>');}}
@@ -94,12 +94,13 @@ function liveLab(m){const v=m.LV||{},ch=Object.keys(LVD).some(k=>typeof v[k]==='
   const L=m.LS||{};if([0,1,2].includes(L.mode))LS.mode=L.mode;if([1,3].includes(L.sp))LS.sp=L.sp;if(typeof L.t==='number')LS.t=Math.max(0,Math.min(LAB.HH-1,L.t|0));
   LS.play=0;labUI();LS.sync&&LS.sync();if(L.play)labPlay(1);}
 function liveApply(s){if(!s||typeof s!=='object'||typeof s.i!=='number')return;LIVE.mute=1;
-  try{if(s.i!==S.i)go(s.i,1);const v=s.S||{};for(const k in v)if(k in S&&k!=='i'&&k!=='sim'&&k!=='sel')S[k]=v[k];if(S.L)S.sim=sim(S.L);sheet(S.sheet||0);liveLab(s);liveRefresh();}catch(e){}
+  try{if(s.th==='dark'||s.th==='light')setTheme(s.th,1);if(s.i!==S.i)go(s.i,1);const v=s.S||{};for(const k in v)if(k in S&&k!=='i'&&k!=='sim'&&k!=='sel')S[k]=v[k];if(S.L)S.sim=sim(S.L);sheet(S.sheet||0);liveLab(s);liveRefresh();}catch(e){}
   LIVE.mute=0;}
 function liveDo(m){LIVE.mute=1;try{
   if(m.k==='go'&&typeof m.i==='number'){if(m.i!==S.i)go(m.i);}
   else if(m.k==='act'){if(m.i===S.i&&waiting())doAct();}
   else if(m.k==='sheet'&&typeof m.n==='number')sheet(m.n);
+  else if(m.k==='theme'&&(m.v==='dark'||m.v==='light'))setTheme(m.v,1);
   else if(m.k==='lab')liveLab(m);
   else if(m.k==='snap')liveApply(m.s);
   else if(m.k==='away'){LIVE.away=m.v?1:0;}

@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Interactive 3D story that presents the Protokol Pengendalian Krisis SPBU proposal by ALP Kelompok 9 to company leaders. One living model of Bali, opened from a helicopter view; the camera only zooms into the part of the causal chain being told, from tanker ship and trucks to stations, residents, queue and decision. Viewers set off each event, disturb the system, drag a day timeline, pull six what-if levers, tap any object to follow cause and effect, test seven indicators, replay the alert and crisis action cards and approve four decisions. Speaker script and an eleven-part appendix. Light and dark versions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem('protokol-tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
 /* VOICE a strategist telling the board a true story, then asking for one decision
    IDEA one living island seen from a helicopter; every scene is the same world, closer or further
@@ -860,7 +861,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 }
 </style>
 <canvas id="world" aria-hidden="true"></canvas>
-<canvas id="road" aria-hidden="true"></canvas><div id="roaddip" aria-hidden="true" hidden></div><div id="rleg" aria-hidden="true" hidden></div>
+<canvas id="road" aria-hidden="true"></canvas><canvas id="roadx" aria-hidden="true" hidden></canvas><div id="rleg" aria-hidden="true" hidden></div>
 <div class="scrim"></div><div class="scrim h"></div>
 <div id="tags" aria-hidden="true"></div>
 <div id="stage"></div><div id="pring" aria-hidden="true"></div>
@@ -872,8 +873,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .lead{font-size:clamp(17px,calc(1.35*var(--vw)),21px);line-height:1.45}
 /* cover road: its own canvas over the island, a dip for the cuts, and the route strip */
 #road{position:fixed;inset:0 0 56px;width:100%;height:calc(100% - 56px);display:block;opacity:0;pointer-events:none}
-#roaddip{position:fixed;inset:0 0 56px;pointer-events:none;opacity:0}
-.locked #road,.locked #roaddip{bottom:0;height:100%}
+#roadx{position:fixed;inset:0 0 56px;width:100%;height:calc(100% - 56px);display:block;pointer-events:none;opacity:0}#roadx[hidden]{display:none}
+.locked #road,.locked #roadx{bottom:0;height:100%}
 .rdon #tags,.rdon #zoom,.rdon #pring{visibility:hidden}
 #rleg{position:fixed;right:18px;bottom:70px;pointer-events:none;z-index:1}
 #rleg ol{list-style:none;margin:0;padding:7px 14px;display:flex;gap:16px;background:color-mix(in srgb,var(--surface) 84%,transparent);border-radius:999px;box-shadow:0 2px 14px #04102424;backdrop-filter:blur(6px)}
@@ -895,7 +896,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <dl class="meta"><div><dt>BUMN</dt><dd>PT Pertamina Patra Niaga</dd></div><div><dt>Kelompok</dt><dd>ALP Kelompok 9 · Desember 2026</dd></div><div><dt>Mentor</dt><dd>Rahman Pramono Wibowo · Direktur Manajemen Risiko</dd></div><div><dt>Project owner</dt><dd>Bapak Daniel · VP Retail Business Support</dd></div></dl>
 <p class="stg" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
 <div class="row"><button class="btn" data-film>Putar cerita</button><button class="btn alt" data-step="1">Jelajahi</button></div>
-<p class="mot"><span id="moi"></span> <button id="mot"></button></p>
+<p class="mot"><span id="moi"></span> <button id="mot"></button> <span aria-hidden="true">·</span> <button id="thc"></button></p>
 </div><div class="view"></div>
 </section>
 
@@ -1410,7 +1411,7 @@ aside#sheet[hidden]{display:none}
 <button id="nextb" aria-label="Adegan berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <button id="film" aria-pressed="false" aria-label="Putar sebagai film"><svg viewBox="0 0 24 24"><path class="a" d="M7 5l12 7-12 7z" fill="currentColor"/><path class="b" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
 <button class="t" id="lb" aria-pressed="false" aria-label="Lampiran"><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7zM10 8h4M10 12h4"/></svg><span>Lampiran</span></button>
-<button id="theme" aria-label="Ganti mode terang atau gelap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<button class="t" id="theme" aria-pressed="false" aria-label="Ganti ke mode malam"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg><span>Malam</span></button>
 <button id="full" aria-label="Layar penuh"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1696,7 +1697,10 @@ addEventListener('keydown',e=>{if(root.classList.contains('locked')||e.target.cl
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);go(step(S.i,-1));}
   else if(e.key==='Escape'){if(S.sheet)sheet(0);else{S.sel=null;api.card();api.home();}}else if(e.key==='p'||e.key==='P')setFilm(film?0:1);else if(e.key==='l'||e.key==='L')$('#lb').click();
 });
-$('#theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';};
+/* day or night: a labelled switch in the bar and on the cover; the choice is kept, and the audience follows the operator */
+function setTheme(v,quiet){root.dataset.theme=v;if(!quiet)try{localStorage.setItem('protokol-tema',v)}catch(e){}showTh();if(!quiet)liveTell({k:'theme',v});}
+function showTh(){const d=isDark();$('#theme').setAttribute('aria-pressed',d);$('#theme').setAttribute('aria-label',d?'Ganti ke mode siang':'Ganti ke mode malam');const s=$('#theme span');if(s)s.textContent=d?'Siang':'Malam';$('#thc').textContent=d?'Mode siang':'Mode malam';}
+$('#theme').onclick=$('#thc').onclick=()=>setTheme(isDark()?'light':'dark');matchMedia('(prefers-color-scheme:dark)').addEventListener('change',showTh);showTh();
 if(document.fullscreenEnabled)$('#full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();p?.catch?.(()=>{});};else $('#full').hidden=true;
 
 $('#film').onclick=()=>setFilm(film?0:1);$$('[data-film]').forEach(b=>b.onclick=()=>setFilm(1));$('#mot').onclick=()=>{setMotion(MO==='full'?'off':'full',1);if(MO==='full')api.fly(1);};showMo();
@@ -2716,8 +2720,10 @@ theme();size();if(S.i===0&&lively())api.fly(1);window.__world={R,step:(ms,n=1)=>
    moves on (loop.js checks roadOwn). */
 let roadOwn=0;
 try{(()=>{
-const RD=$('#road'),DIP=$('#roaddip'),LEG=$('#rleg');if(!RD)return;
+const RD=$('#road'),LEG=$('#rleg');if(!RD)return;
 let RR;try{RR=new T.WebGLRenderer({canvas:RD,antialias:true});}catch(e){return;}
+/* keep the island from flashing on the cover while this world is built */
+if(deck.scrollLeft<deck.clientWidth*.5)roadOwn=1;
 RR.shadowMap.enabled=true;RR.shadowMap.type=T.PCFSoftShadowMap;
 const SCN=new T.Scene(),CAM=new T.PerspectiveCamera(40,1.6,.5,1500),v3=(x,y,z)=>new T.Vector3(x,y,z);
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);},cl=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -2730,10 +2736,11 @@ let rs=7;const rnd=()=>(rs=Math.imul(rs^(rs>>>15),2246822519)+1013904223|0,(rs>>
 /* ---- the road: refinery (west) → plain → hairpins up the ridge → ravine bridge → descent → mud → town → station ---- */
 const PTS=[[-70,0,-1],[-20,0,-1],[40,0,1],[110,0,10],[190,.4,28],[270,1.5,22],[340,5,-10],[400,10,-36],[470,16,-44],[518,21,-32],[538,25,-10],[526,29,11],[492,33,22],[430,39,30],
  [393,43,48],[392,47,72],[420,51,90],[480,56,100],[550,61,108],[610,64,112],[660,62,108],[700,60,106],[745,59,105],[790,58,104],[840,52,112],[900,42,134],[950,30,170],[995,20,210],
- [1050,12,245],[1110,9,262],[1180,8,266],[1250,7,258],[1310,6,250],[1380,6,246],[1450,6,248],[1494,6,255],[1516,6,266],[1527,6,279]].map(p=>v3(p[0],p[1],p[2]));
+ [1050,12,245],[1110,9,262],[1180,8,266],[1250,7,258],[1310,6,250],[1380,6,246],[1450,6,248],[1492,6,250],[1514,6,240],[1526,6,226]].map(p=>v3(p[0],p[1],p[2]));
 const CRV=new T.CatmullRomCurve3(PTS,false,'centripetal'),LEN=CRV.getLength(),NS=Math.ceil(LEN/2),DS=LEN/NS,SP=CRV.getSpacedPoints(NS);
 const TAN=SP.map((p,k)=>SP[Math.min(NS,k+1)].clone().sub(SP[Math.max(0,k-1)]).normalize()),LFT=TAN.map(t=>v3(t.z,0,-t.x).normalize());
-const at=s=>{const f=cl(s/DS,0,NS-1e-6),k=Math.floor(f),u=f-k;return{p:SP[k].clone().lerp(SP[k+1],u),t:TAN[k].clone().lerp(TAN[k+1],u).normalize(),l:LFT[k].clone().lerp(LFT[k+1],u).normalize()};};
+const at=(s,o={p:v3(),t:v3(),l:v3()})=>{const f=cl(s/DS,0,NS-1e-6),k=Math.floor(f),u=f-k;o.p.copy(SP[k]).lerp(SP[k+1],u);o.t.copy(TAN[k]).lerp(TAN[k+1],u).normalize();o.l.copy(LFT[k]).lerp(LFT[k+1],u).normalize();return o;};
+const AQ=[0,1,2,3,4,5,6,7].map(()=>({p:v3(),t:v3(),l:v3()}));
 const sNear=(x,z)=>{let b=0,bd=1e18;SP.forEach((p,k)=>{const d=(p.x-x)**2+(p.z-z)**2;if(d<bd){bd=d;b=k;}});return b*DS;};
 const sB0=sNear(702,106),sB1=sNear(788,104),onBridge=s=>s>sB0+1&&s<sB1-1,sMud0=sNear(1062,250),sMud1=sNear(1262,256);
 const mudAt=s=>ss(sMud0-14,sMud0+10,s)*(1-ss(sMud1-10,sMud1+14,s));
@@ -2744,7 +2751,7 @@ function near(x,z){let bd=1e18,b=-1;const i=Math.floor(x/40),j=Math.floor(z/40);
 
 /* ---- ground ---- */
 const vf=(x,z)=>Math.exp(-(((x-745)/36)**2))*ss(-90,0,z);
-const inRef=(x,z)=>x<150&&x>-230&&Math.abs(z)<150,inTown=(x,z)=>x>1285&&x<1600&&z>196&&z<330;
+const inRef=(x,z)=>x<150&&x>-230&&Math.abs(z)<150,inTown=(x,z)=>x>1285&&x<1600&&z>176&&z<330;
 function base(x,z){
   const m=ss(300,430,x)*(1-ss(930,1110,x));let h=1.3*fbm(x/42,z/42)-.5+6*ss(900,1060,x);
   if(m>0){const ridge=78*Math.exp(-(((z-128)/125)**2))*(.62+.38*Math.cos((x-600)/270*Math.PI)),pk=95*Math.exp(-(((x-470)/150)**2+((z-300)/105)**2))+80*Math.exp(-(((x-780)/150)**2+((z-320)/120)**2));h+=m*(ridge+pk+16*fbm(x/55+3,z/55)-7);}
@@ -2839,8 +2846,8 @@ for(let i=0;i<40;i++){const z=-30+rnd()*480,x=745+(rnd()-.5)*30;W.add('ico',COL.
  for(const x of[-66,-60])W.add('cyl',0xe8731a,x,5.6,1.6,.25,3.4,.25,0,.5);
  for(let x=-70;x<=-54;x+=4)Lm.add('box',0xcfd7e2,x,7.25,-1,.8,.12,.8,0,0,0,0xfff3cf);
  /* pipe rack along the road */
- for(let x=-40;x<=132;x+=9){W.add('box',ST,x,3.2,18,.4,6.4,.4);W.add('box',ST,x,3.2,23,.4,6.4,.4);W.add('box',ST,x,6.3,20.5,.4,.4,5.4);}
- [[.35,T1,19],[.5,T2,20.3],[.3,YL,21.6],[.45,0xcfd7e2,22.4]].forEach(([r,c,z],i)=>W.add('cyl',c,46,6.7+(i%2)*.7,z,r*2,174,r*2,0,0,Math.PI/2));
+ for(let x=-40;x<=96;x+=8.5){W.add('box',ST,x,3.2,27,.4,6.4,.4);W.add('box',ST,x,3.2,32,.4,6.4,.4);W.add('box',ST,x,6.3,29.5,.4,.4,5.4);}
+ [[.35,T1,28],[.5,T2,29.3],[.3,YL,30.6],[.45,0xcfd7e2,31.4]].forEach(([r,c,z],i)=>W.add('cyl',c,28,6.7+(i%2)*.7,z,r*2,138,r*2,0,0,Math.PI/2));
  /* distillation columns and a cracker frame */
  for(const[x,z,r,h]of[[22,52,3.2,48],[38,66,2.4,40],[54,46,3.8,56],[70,70,2.2,34],[8,78,2.8,44]]){W.add('cyl16',T1,x,h/2,z,r*2,h,r*2);for(let y=6;y<h;y+=7){W.add('cyl16',T2,x,y,z,r*2+1,.45,r*2+1);lamp(x+r+.5,y+.6,z);lamp(x-r-.5,y+.6,z);}W.add('sph',T1,x,h,z,r*2,r*1.2,r*2);lamp(x,h+r*.6+.4,z);}
  for(const[x,z]of[[86,34],[100,58]]){for(const a of[-6,6])for(const c of[-5,5])W.add('box',ST,x+a,10,z+c,.6,20,.6);for(const y of[5,10,15,20])W.add('box',0xcfd7e2,x,y,z,13,.4,11);W.add('cyl',T1,x,8,z,4,8,4);W.add('cyl',T2,x+2,14,z-2,2.6,6,2.6,0,0,Math.PI/2);lamp(x+6,20.6,z+5);lamp(x-6,20.6,z-5);}
@@ -2872,14 +2879,14 @@ const car=(b,o,col)=>{b.rel(o,'box',col,0,.75,0,4.2,.8,1.8);b.rel(o,'box',col,-.
    if(rnd()<.5)scooter(W,{x:p.x-a.l.x*sd*5,y:6,z:p.z-a.l.z*sd*5,r:r+Math.PI/2},SHIRT[Math.floor(rnd()*8)],0);if(rnd()<.35)person(W,{x:p.x-a.l.x*sd*6,y:6,z:p.z-a.l.z*sd*6,r},SHIRT[Math.floor(rnd()*8)]);}
  for(let s=sNear(1300,250);s<sNear(1490,252);s+=26){const a=at(s);for(const sd of[1,-1]){const p=a.p.clone().addScaledVector(a.l,sd*8.2);W.add('box',0x8b9ab0,p.x,p.y+4.2,p.z,.22,8.4,.22);Lm.add('box',0xcfd7e2,p.x-a.l.x*sd*.8,p.y+8.4,p.z-a.l.z*sd*.8,1.2,.16,.42,Math.atan2(a.l.x,a.l.z),0,0,0xfff3cf);}}
  /* station */
- const sx=1500,sz=284;W.add('box',0xf4f6f9,sx,6.9+6,sz,26,1,18);W.add('box',0xe31e24,sx,6.6+6,sz,26.3,.6,18.3);W.add('box',0x2f6db5,sx,6.15+6,sz,26.35,.18,18.35);Lm.add('box',0xe4e9ef,sx,6.35+6,sz,24.5,.06,16.5,0,0,0,0xfff6dc);
+ const sx=1500,sz=214;W.add('box',0xf4f6f9,sx,6.9+6,sz,26,1,18);W.add('box',0xe31e24,sx,6.6+6,sz,26.3,.6,18.3);W.add('box',0x2f6db5,sx,6.15+6,sz,26.35,.18,18.35);Lm.add('box',0xe4e9ef,sx,6.35+6,sz,24.5,.06,16.5,0,0,0,0xfff6dc);
  for(const x of[-9,0,9])for(const z of[-5,5])W.add('box',0xf4f6f9,sx+x,6+3,sz+z,.7,6,.7);
  for(const x of[-9,0,9]){W.add('box',0xcfd7e2,sx+x,6.15,sz,1.4,.3,9);for(const z of[-2.4,2.4]){W.add('box',0xe31e24,sx+x,7.1,sz+z,.9,1.7,.7);W.add('box',0xf4f6f9,sx+x,8.05,sz+z,.95,.25,.75);}}
- W.add('box',0xf4f6f9,sx-2,8,sz+17,16,4,7);W.add('box',0x2f6db5,sx-2,10.2,sz+17,16.4,.5,7.4);W.add('box',0xe31e24,sx-2,10.55,sz+17,16.4,.2,7.4);Lm.add('box',0x3c5575,sx-2,8,sz+13.46,12,2,.06,0,0,0,0xffe7a8);
- W.add('box',0x8b9ab0,1478,6+6,265,.6,12,.6);W.add('box',0xe31e24,1478,6+12.5,265,3.6,4.4,.5);Lm.add('box',0xf4f6f9,1478,6+11.6,264.7,2.8,1.6,.06,0,0,0,0xffffff);W.add('box',0x1f9d5a,1478,6+13.9,264.7,2.8,.4,.06);W.add('box',0x2f6db5,1478,6+13.4,264.7,2.8,.4,.06);
- for(const z of[273,276,279])W.add('cyl',0x1f9d5a,1520,6.2,z,.8,.25,.8);
+ W.add('box',0xf4f6f9,sx-2,8,sz-17,16,4,7);W.add('box',0x2f6db5,sx-2,10.2,sz-17,16.4,.5,7.4);W.add('box',0xe31e24,sx-2,10.55,sz-17,16.4,.2,7.4);Lm.add('box',0x3c5575,sx-2,8,sz-13.46,12,2,.06,0,0,0,0xffe7a8);
+ W.add('box',0x8b9ab0,1480,6+6,233,.6,12,.6);W.add('box',0xe31e24,1480,6+12.5,233,3.6,4.4,.5);Lm.add('box',0xf4f6f9,1480,6+11.6,233.3,2.8,1.6,.06,0,0,0,0xffffff);W.add('box',0x1f9d5a,1480,6+13.9,233.3,2.8,.4,.06);W.add('box',0x2f6db5,1480,6+13.4,233.3,2.8,.4,.06);
+ for(const z of[211,214,217])W.add('cyl',0x1f9d5a,1518,6.2,z,.8,.25,.8);
  /* the queue of consumers along the truck's side of the road */
- for(let s=sNear(1420,247),n=0;s<sNear(1494,255);s+=2.6,n++){const a=at(s),p=a.p.clone().addScaledVector(a.l,7.2+(rnd()-.5)*.6),r=Math.atan2(a.t.x,a.t.z)-Math.PI/2;
+ for(let s=sNear(1414,247),n=0;s<sNear(1488,250);s+=2.6,n++){const a=at(s),p=a.p.clone().addScaledVector(a.l,7.2+(rnd()-.5)*.6),r=Math.atan2(a.t.x,a.t.z)-Math.PI/2;
    if(n%6===5){car(W,{x:p.x+a.l.x*.9,y:6,z:p.z+a.l.z*.9,r},[0xf4f6f9,0x8b9ab0,0xd0181e,0x23272f][Math.floor(rnd()*4)]);s+=2.4;}else scooter(W,{x:p.x,y:6,z:p.z,r},SHIRT[Math.floor(rnd()*8)],1);
    if(rnd()<.3)person(W,{x:p.x+a.l.x*1.6,y:6,z:p.z+a.l.z*1.6,r:r+1.4},SHIRT[Math.floor(rnd()*8)]);}
  for(let i=0;i<10;i++)person(W,{x:sx-14+rnd()*8,y:6,z:sz-8+rnd()*16,r:rnd()*6},SHIRT[i%8]);}
@@ -2927,89 +2934,90 @@ let palKey='',dark=false;const fogC=new T.Color(),zc=new T.Color(),hc=new T.Colo
 function paint(rain){dark=isDark();const a=dark?PAL.night:PAL.day,b=dark?PAL.nrain:PAL.rain,key=dark+':'+rain.toFixed(2);if(key===palKey)return;palKey=key;
   zc.set(a.z).lerp(c2.set(b.z),rain);hc.set(a.h).lerp(c2.set(b.h),rain);fogC.set(a.f).lerp(c2.set(b.f),rain);
   const P=SKYG.attributes.position,C=SKYG.attributes.color;for(let i=0;i<P.count;i++){const y=P.getY(i)/1000,t=Math.pow(cl(y,0,1),.55);cc.copy(hc).lerp(zc,t);C.setXYZ(i,cc.r,cc.g,cc.b);}C.needsUpdate=true;
-  SCN.fog.color.copy(fogC);SCN.fog.near=140-100*rain;SCN.fog.far=700-430*rain;RR.setClearColor(fogC);DIP.style.background='#'+fogC.getHexString();
+  SCN.fog.color.copy(fogC);SCN.fog.near=140-100*rain;SCN.fog.far=700-430*rain;RR.setClearColor(fogC);
   HEMI.intensity=(dark?.4:.8)*(1-.25*rain);HEMI.color.set(dark?0x8fb0ea:0xffffff);HEMI.groundColor.set(dark?0x32487a:0xc9d4e6);SUN.intensity=(dark?.16:.55)*(1-.6*rain);SUN.color.set(dark?0xa9c4ff:0xfff1e0);
   STARS.visible=dark&&rain<.5;LMm.geometry.setAttribute('color',dark?LMm.geometry.userData.n:LMm.geometry.userData.d);
   HEADM.color.set(dark||rain>.3?0xfff7d6:0xe9eef5);TAILM.color.set(dark?0xff3b3b:0xb5121a);SPOT.intensity=dark?2.2:rain*.9;FL.intensity=dark?2.4:.4;
   RIV.material.color.set(dark?0x1d3b5c:0x7fb2dc);PUDM.color.set(dark?0x2b3f5c:0x7d9cbd);}
 
-/* ---- five shots ---- */
-const prof={acc:(u,f=.4)=>(u<f?.5*u*u/f:u-f/2)/(1-f/2),lin:u=>u,stop:(u,f=.45)=>{const w=u-(1-f);return(u<1-f?u:(1-f)+w-w*w/(2*f))/(1-f/2);}};
-/* shots: n = leg on the route strip, k = camera; legs split into shots keep the truck's speed across the cut */
-const sp=(x0,z0,x1,z1,f)=>{const a=sNear(x0,z0),b=sNear(x1,z1);return[a,a+(b-a)*f,b];};
-const L1=sp(452,-43,452,26,4.5/11),L2=sp(648,109,850,115,3.5/10),L4a=sNear(1386,246),L4b=LEN-.6,MID4=(5.425*L4a+7*L4b)/12.425;
-const SEG=[{n:0,k:0,a:sNear(-63,-1),b:sNear(176,25),d:10,p:prof.acc},{n:1,k:1,a:L1[0],b:L1[1],d:4.5,p:prof.lin},{n:1,k:2,a:L1[1],b:L1[2],d:6.5,p:prof.lin},
- {n:2,k:3,a:L2[0],b:L2[1],d:3.5,p:prof.lin},{n:2,k:4,a:L2[1],b:L2[2],d:6.5,p:prof.lin},{n:3,k:5,a:sNear(1080,256),b:sNear(1212,265),d:11,p:prof.lin},
- {n:4,k:6,a:L4a,b:MID4,d:7,p:prof.lin},{n:4,k:7,a:MID4,b:L4b,d:7,p:prof.stop,hold:4.5}];
-let acc=0;SEG.forEach((g,i)=>{g.t0=acc;acc+=g.d+(g.hold||0);g.i=i;});const TOT=acc;
-const LEGT=[0,1,2,3,4].map(n=>{const L=SEG.filter(g=>g.n===n);return[L[0].t0,L.reduce((x,g)=>x+g.d+(g.hold||0),0)];});
-const camP=v3(0,30,40),camL=v3(0,0,0),tp=v3(0,0,0),tl=v3(0,0,0);let lastSeg=-1,lastS=0,spin=0,clock=0;
-const chase=(s,D,H,side,ah,o)=>{const a=at(Math.max(0,s-D)),b=at(Math.min(LEN,s+ah));o.p.copy(a.p).addScaledVector(a.l,2+side).setY(a.p.y+H);o.l.copy(b.p).addScaledVector(b.l,2).setY(b.p.y+1.4);return o;};
-const SH=[{p:v3(),l:v3()},{p:v3(),l:v3()}];
-function shot(g,u,s,tr){const A=SH[0],B=SH[1];
-  switch(g.k){
-  case 0:chase(s,16,6.2,0,14,B);A.p.set(tr.x-21+u*8,4.2+u*2,tr.z-23);A.l.set(tr.x+15,7.5,tr.z+19);return mixS(A,B,ss(.5,.85,u));
-  case 1:return chase(s,14,5.2,-.6,12,A);
-  case 2:A.p.set(590-u*6,50+u*2,-50+u*4);A.l.copy(tr).setY(tr.y+1.5);return A;
-  case 3:return chase(s,17,5.5,.4,14,A);
-  case 4:A.p.set(757-u*10,22,40);A.l.set(745,46,105).lerp(tr,.6);return A;
-  case 5:return chase(s,12.5,3.4,-3.4,12,A);
-  case 6:return chase(s,15,5.8,0,14,A);
-  default:A.p.set(1553-u*3,10.5+u*.5,258);A.l.set(1514,8.5,281).lerp(tr,.5);return A;}}
-const mixS=(A,B,w)=>(A.p.lerp(B.p,w),A.l.lerp(B.l,w),A);
+/* ---- five shots, one per leg, about 26 s; cuts are cross-dissolves ---- */
+const prof={acc:(u,f=.45)=>(u<f?.5*u*u/f:u-f/2)/(1-f/2),lin:u=>u,stop:(u,f=.5)=>{const w=u-(1-f);return(u<1-f?u:(1-f)+w-w*w/(2*f))/(1-f/2);}};
+const SEG=[{n:0,a:sNear(-63,-1),b:sNear(-4,0),d:5,p:prof.acc},{n:1,a:sNear(516,-32),b:sNear(498,20),d:5,p:prof.lin},{n:2,a:sNear(688,107),b:sNear(796,104),d:5,p:prof.lin},
+ {n:3,a:sNear(1110,262),b:sNear(1166,266),d:4.5,p:prof.lin},{n:4,a:sNear(1462,248),b:LEN-.6,d:6,p:prof.stop,hold:1.5}];
+let acc=0;SEG.forEach((g,i)=>{g.t0=acc;acc+=g.d+(g.hold||0);g.i=i;});const TOT=acc,XF=.7;
+const camP=v3(0,30,40),camL=v3(0,0,0),tp=v3(0,0,0),HC=v3(520,24,-10);let lastSeg=-1,lastS=0,spin=0,clock=0;
+const chase=(s,D,H,side,ah,o)=>{const a=at(Math.max(0,s-D),AQ[1]),b=at(Math.min(LEN,s+ah),AQ[2]);o.p.copy(a.p).addScaledVector(a.l,2+side).setY(a.p.y+H);o.l.copy(b.p).addScaledVector(b.l,2).setY(b.p.y+1.4);return o;};
+const SH={p:v3(),l:v3()},e2=u=>u*u*(3-2*u),ST4=v3(1502,7,232),S0T=sNear(1380,246);
+/* every camera keeps moving: a dolly, a crane orbit, a drone track, a low chase, a slow push-in */
+function shot(g,u,s,tr){const A=SH,q=e2(u);
+  switch(g.n){
+  case 0:A.p.set(tr.x-20+q*7,4.2+q*3.2,tr.z-23+q*5);A.l.set(tr.x+15,7.5-q*2,tr.z+19);return A;
+  case 1:{const an=-.52+q*.42,r=88-q*10;A.p.set(HC.x+Math.cos(an)*r,50-q*6,HC.z+Math.sin(an)*r);A.l.copy(tr).setY(tr.y+1.5).lerp(HC,.22);return A;}
+  case 2:A.p.set(tr.x-9-q*4,73-q*3,59+q*3);A.l.set(tr.x+7,48,105);return A;
+  case 3:return chase(s,12.5-q*1.5,3.4,-3.4,12,A);
+  default:A.p.set(1560-q*8,27-q*4,290-q*10);A.l.set(1494+q*12,6,236-q*7).lerp(tr,.22);return A;}}
 function pose(c){c=((c%TOT)+TOT)%TOT;let g=SEG[0];for(const x of SEG)if(c>=x.t0)g=x;const lt=c-g.t0,u=Math.min(1,lt/g.d);return{g,lt,u,s:g.a+(g.b-g.a)*g.p(u)};}
 
 /* ---- route strip ---- */
 const LEGN=['Kilang','Pegunungan','Jembatan','Jalan rusak','SPBU'];
-LEG.innerHTML='<ol>'+LEGN.map(n=>`<li><i></i><span>${n}</span></li>`).join('')+'</ol>';const LI=[...LEG.querySelectorAll('li')];let legK=-1;
+LEG.innerHTML='<ol>'+LEGN.map(n=>`<li><i></i><span>${n}</span></li>`).join('')+'</ol>';const LI=[...LEG.querySelectorAll('li')];let legK=-1,legP=-1;
+
+/* ---- cross-dissolve: the last frame of a shot is kept on a 2D canvas and fades over the next one ---- */
+const XC=$('#roadx'),XX=XC.getContext('2d');let xf=0;
+function freeze(){if(XC.width!==RD.width||XC.height!==RD.height){XC.width=RD.width;XC.height=RD.height;}XX.clearRect(0,0,XC.width,XC.height);XX.drawImage(RD,0,0);xf=1;XC.style.opacity='1';}
 
 /* ---- draw one moment ---- */
-const off=v3(),tmpV=v3();
-function draw(c,dt,cut){const{g,lt,u,s}=pose(c),a=at(s),md=mudAt(s),rain=g.k===5?ss(0,1.2,lt)*(1-ss(g.d-.8,g.d,lt)):0;paint(rain);
-  /* truck on the left lane, nose along the road, bouncing on bad ground */
-  const amp=md*1+(g.n===1?.35:.1),tt=c*1;tp.copy(a.p).addScaledVector(a.l,2);const fw=a.t;
-  TRK.position.copy(tp);TRK.rotation.set(0,Math.atan2(-fw.z,fw.x),Math.atan2(fw.y,Math.hypot(fw.x,fw.z)),'YZX');
-  BODY.position.y=amp*(.06*Math.sin(tt*17)+.04*Math.sin(tt*29+1));BODY.rotation.x=amp*.035*Math.sin(tt*11);BODY.rotation.z=amp*.02*Math.sin(tt*13+2);
-  const ds_=cut?0:s-lastS;lastS=s;spin-=ds_/.56;WHEELS.forEach(w=>w.rotation.z=spin);
+const off=v3(),tmpV=v3(),velV=v3(),FWD=v3();
+function draw(c,dt,cut){const{g,lt,u,s}=pose(c),a=at(s,AQ[0]),md=mudAt(s),rain=g.n===3?ss(0,1,lt)*(1-ss(g.d-.6,g.d+.2,lt)):0;
+  /* a new shot: render the old one once more, keep it, then move on */
+  if(!cut&&lastSeg!==-1&&lastSeg!==g.i&&!calm.matches){RR.render(SCN,CAM);freeze();}
+  paint(rain);
+  /* truck on the left lane, nose along the road, rocking gently on bad ground */
+  const amp=md*.9+(g.n===1?.3:.08);tp.copy(a.p).addScaledVector(a.l,2);FWD.copy(a.t);
+  TRK.position.copy(tp);TRK.rotation.set(0,Math.atan2(-FWD.z,FWD.x),Math.atan2(FWD.y,Math.hypot(FWD.x,FWD.z)),'YZX');
+  BODY.position.y=amp*(.05*Math.sin(c*9)+.03*Math.sin(c*15+1));BODY.rotation.x=amp*.03*Math.sin(c*6);BODY.rotation.z=amp*.018*Math.sin(c*7.5+2);
+  const newShot=cut||lastSeg!==g.i,ds_=newShot?0:s-lastS;lastS=s;spin-=ds_/.56;WHEELS.forEach(w=>w.rotation.z=spin);TRK.updateMatrixWorld(true);
+  SPOT.visible=g.n!==2;   /* on the bridge the beam would shine through the deck onto the piers */
   /* camera */
-  const sh=shot(g,u,s,tp);if(cut||lastSeg!==g.i){camP.copy(sh.p);camL.copy(sh.l);}else{const k=1-Math.exp(-dt*4.5);camP.lerp(sh.p,k);camL.lerp(sh.l,k);}lastSeg=g.i;
+  const sh=CAMO?(SH.p.set(...CAMO[0]),SH.l.set(...CAMO[1]),SH):shot(g,u,s,tp);if(PL&&!CAMO)sh.l.lerp(tp,g.n===2?.85:.6);   /* upright phones see a narrow strip: keep the truck in it */if(newShot){camP.copy(sh.p);camL.copy(sh.l);}else{const k=1-Math.exp(-dt*6);camP.lerp(sh.p,k);camL.lerp(sh.l,k);}lastSeg=g.i;
   CAM.position.copy(camP);CAM.lookAt(camL);SKY_.position.copy(camP);STARS.position.copy(camP);
   SUN.position.copy(tp).add(off.set(-40,70,30));SUN.target.position.copy(tp);
   /* moving bits */
-  BOOM.rotation.x=-1.3*ss(-34,-14,TRK.position.x-150)*(g.k===0?1:0);
   FLAME.scale.set(1+.08*Math.sin(c*9),1+.22*Math.sin(c*13)+.12*Math.sin(c*31),1);FLAME.rotation.z=.08*Math.sin(c*3);
   STEAM.forEach((m,i)=>{const f=(c*.09+i/STEAM.length)%1;m.position.set(124+f*26,47+f*22,42-f*8);m.scale.setScalar(2.4+f*9);m.material.opacity=.55*(1-f)*(dark?.5:1);});
-  TRAF.forEach((m,i)=>{const s2=L4a+40+((i*57-c*11)%180+180)%180,b=at(s2);m.position.copy(b.p).addScaledVector(b.l,-2).setY(b.p.y+.1);m.rotation.y=Math.atan2(-b.t.z,b.t.x)+Math.PI;});
-  if(dt>0){if(md>.3&&ds_>0)for(const x of[-2.35,-3.55])for(const sd of[1,-1])if(rnd()<.5){tmpV.set(x,.3,sd*1.25).applyMatrix4(TRK.matrixWorld);PART.emit(tmpV,v3((rnd()-.5)*3-fw.x*2,2+rnd()*3,(rnd()-.5)*3-fw.z*2),rnd()<.5?0x7a5c44:0x9b7a5a,.7,9);}
-    if(g.n===1&&rnd()<.6){tmpV.set(3.35,4.1,1).applyMatrix4(TRK.matrixWorld);PART.emit(tmpV,v3(rnd()-.5,2.5,rnd()-.5),dark?0x56627a:0x8b9ab0,1.6,-.4);}
+  TRAF.forEach((m,i)=>{const b=at(S0T+((i*27-c*10)%104+104)%104,AQ[3]);m.position.copy(b.p).addScaledVector(b.l,-2).setY(b.p.y+.1);m.rotation.y=Math.atan2(-b.t.z,b.t.x)+Math.PI;});
+  if(dt>0&&!newShot){if(md>.3&&ds_>0)for(const x of[-2.35,-3.55])for(const sd of[1,-1])if(rnd()<.45){tmpV.set(x,.3,sd*1.25).applyMatrix4(TRK.matrixWorld);PART.emit(tmpV,velV.set((rnd()-.5)*3-FWD.x*2,2+rnd()*3,(rnd()-.5)*3-FWD.z*2),rnd()<.5?0x7a5c44:0x9b7a5a,.6,9);}
+    if(g.n===1&&rnd()<.35){tmpV.set(3.35,4.1,1).applyMatrix4(TRK.matrixWorld);PART.emit(tmpV,velV.set(rnd()-.5,2.2,rnd()-.5),dark?0x56627a:0xb8c2d0,1.4,-.4);}
     PART.step(dt);}
   /* rain falls round the camera */
-  RAIN.m.material.opacity=.75*rain;RAIN.m.material.color.set(dark?0xcfd9e6:0x8e9fb4);RAIN.m.visible=rain>.01;if(RAIN.m.visible){const P=RAIN.P;RAIN.O.forEach((o,i)=>{o[1]-=dt*36;if(o[1]<0)o[1]+=28;const x=camP.x+o[0],y=camP.y-8+o[1],z=camP.z+o[2];P.set([x,y,z,x+.25,y+1.1,z+.1],i*6);});RAIN.m.geometry.attributes.position.needsUpdate=true;}
-  /* the cut: dip to the sky colour at each shot's ends */
-  const gd=g.d+(g.hold||0),pv=SEG[(g.i+SEG.length-1)%SEG.length],nx=SEG[(g.i+1)%SEG.length],di=pv.n===g.n?.22:.45,dq=nx.n===g.n?.22:.45,dip=calm.matches?0:Math.max(1-lt/di,(lt-(gd-dq))/dq);DIP.style.opacity=cl(dip,0,1).toFixed(3);
-  if(legK!==g.n){legK=g.n;LI.forEach((l,i)=>{l.classList.toggle('on',i===g.n);l.classList.toggle('past',i<g.n);});}LEG.style.setProperty('--p',cl((g.t0+lt-LEGT[g.n][0])/LEGT[g.n][1],0,1).toFixed(3));
+  RAIN.m.material.opacity=.75*rain;RAIN.m.material.color.set(dark?0xcfd9e6:0x8e9fb4);RAIN.m.visible=rain>.01;
+  if(RAIN.m.visible){const P=RAIN.P;RAIN.O.forEach((o,i)=>{o[1]-=dt*36;if(o[1]<0)o[1]+=28;const x=camP.x+o[0],y=camP.y-8+o[1],z=camP.z+o[2],j=i*6;P[j]=x;P[j+1]=y;P[j+2]=z;P[j+3]=x+.25;P[j+4]=y+1.1;P[j+5]=z+.1;});RAIN.m.geometry.attributes.position.needsUpdate=true;}
+  /* route strip */
+  if(legK!==g.n){legK=g.n;LI.forEach((l,i)=>{l.classList.toggle('on',i===g.n);l.classList.toggle('past',i<g.n);});}
+  const lp=Math.round(cl(lt/(g.d+(g.hold||0)),0,1)*40)/40;if(lp!==legP){legP=lp;LEG.style.setProperty('--p',lp);}
   RR.render(SCN,CAM);}
 
 /* ---- size, framing, loop ---- */
-let Wd=0,Hd=0;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
-  const pl=layW()<820;CAM.fov=pl?50:40;if(pl)CAM.setViewOffset(w,h,0,h*.31,w,h);else CAM.setViewOffset(w,h,-w*.16,0,w,h);CAM.updateProjectionMatrix();}
-let ready=0,fin=0,raf_=0,lastT=0,lastO=-1,lastK='',ro=0;
+let Wd=0,Hd=0,PL=false;function fit(){const w=RD.clientWidth,h=RD.clientHeight;if(!w||!h)return;Wd=w;Hd=h;RR.setPixelRatio(Math.min(fpr(),1.75));RR.setSize(w,h,false);CAM.aspect=w/h;
+  const pl=PL=layW()<820;CAM.fov=pl?50:40;if(pl)CAM.setViewOffset(w,h,0,h*.31,w,h);else CAM.setViewOffset(w,h,-w*.16,0,w,h);CAM.updateProjectionMatrix();}
+let ready=0,fin=0,raf_=0,lastT=0,lastO=-1,lastK='';
 const vis=()=>{const t=deck.scrollLeft/Math.max(1,deck.clientWidth);return cl(1-t*1.35,0,1);};
 function step(now){raf_=0;const real=Math.min(.1,(now-lastT)/1000||.016);lastT=now;if(!ready)return;
-  fin=Math.min(1,fin+real/.8);const o=vis()*fin;if(o!==lastO){RD.style.opacity=o.toFixed(3);DIP.hidden=o<=0;LEG.hidden=o<.5;document.body.classList.toggle('rdon',o>.02);lastO=o;}
-  const own=o>=.999?1:0;if(own!==roadOwn){roadOwn=own;if(!own)wake();}
-  if(o<=0){fin=fin;return;}
+  fin=Math.min(1,fin+real/.5);const o=vis()*fin;if(o!==lastO){RD.style.opacity=o.toFixed(3);XC.hidden=o<=0;LEG.hidden=o<.5;document.body.classList.toggle('rdon',o>.02);lastO=o;}
+  const own=vis()>=.999?1:0;if(own!==roadOwn){roadOwn=own;if(!own)wake();}
+  if(o<=0)return;
   if(RD.clientWidth!==Wd||RD.clientHeight!==Hd)fit();
-  const still=calm.matches,key=still?[isDark(),Wd,Hd,o>0].join():'';
-  if(!S.sheet&&!document.hidden){if(still){if(key!==lastK){lastK=key;draw(SEG[2].t0+SEG[2].d*.5,0,true);}}else{const sp=film?2:1;clock+=real*sp;draw(clock,real*sp,false);}}
-  if(!still||fin<1)raf_=requestAnimationFrame(step);}
+  const still=calm.matches,key=still?[isDark(),Wd,Hd].join():'';
+  if(!S.sheet&&!document.hidden){if(still){if(key!==lastK){lastK=key;xf=0;XC.style.opacity='0';draw(SEG[1].t0+SEG[1].d*.55,0,true);}}else{const sp=film?2:1;clock+=real*sp;draw(clock,real*sp,false);}}
+  if(xf>0){xf=Math.max(0,xf-real/XF);XC.style.opacity=(xf*xf*(3-2*xf)).toFixed(3);}
+  if(!still||fin<1||xf>0)raf_=requestAnimationFrame(step);}
 const kick=()=>{if(!raf_)raf_=requestAnimationFrame(step);};
 deck.addEventListener('scroll',kick,{passive:true});setInterval(kick,400);document.addEventListener('visibilitychange',kick);
 new MutationObserver(()=>{palKey='';lastK='';kick();}).observe(root,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{palKey='';lastK='';kick();});
 addEventListener('resize',()=>{Wd=0;kick();});
-api.road={info:()=>[RR.info.render.triangles,RR.info.render.calls],at:(c)=>{clock=c;lastSeg=-1;draw(c,0,true);},restart:()=>{clock=0;lastSeg=-1;},dbg:()=>[TRK.position.toArray().map(Math.round),camP.toArray().map(Math.round),camL.toArray().map(Math.round)]};if(window.__world)window.__world.road=api.road;
+let CAMO=null;api.road={cam:(p,l)=>{CAMO=p?[p,l]:null;},play:(c)=>{const d=Math.max(0,Math.min(.25,c-clock));clock=c;draw(c,d,false);if(xf>0){xf=Math.max(0,xf-d/XF);XC.style.opacity=(xf*xf*(3-2*xf)).toFixed(3);}},info:()=>[RR.info.render.triangles,RR.info.render.calls],at:(c)=>{clock=c;lastSeg=-1;draw(c,0,true);},restart:()=>{clock=0;lastSeg=-1;},dbg:()=>[TRK.position.toArray().map(Math.round),camP.toArray().map(Math.round),camL.toArray().map(Math.round)]};if(window.__world)window.__world.road=api.road;
 fit();ready=1;kick();
-})();}catch(e){roadOwn=0;}
+})();}catch(e){roadOwn=0;wake();}
 
 }
 showStage();showSim();showBr();showProt();showOpt();showClock();showMon();show5();show6();
@@ -3063,7 +3071,7 @@ function liveSend(sub,m,retain){const body=JSON.stringify({...m,sid:LIVE.sid,os:
 function liveTell(m){if(!LIVE||LIVE.role!=='op'||!LIVE.on||LIVE.mute)return;m.seq=++LIVE.seq;liveSend('ev',m,false);liveSave();}
 function liveSave(){if(!LIVE||LIVE.role!=='op')return;clearTimeout(LIVE.st);
   LIVE.st=setTimeout(()=>{if(LIVE.role==='op')liveSend('st',{k:'snap',seq:LIVE.seq,s:liveSnap(),away:LIVE.on?0:1},true);},1200);}
-function liveSnap(){const s={};for(const k in S)if(k!=='sim'&&k!=='sel')s[k]=S[k];return{i:S.i,S:JSON.parse(JSON.stringify(s)),LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}};}
+function liveSnap(){const s={};for(const k in S)if(k!=='sim'&&k!=='sel')s[k]=S[k];return{i:S.i,th:isDark()?'dark':'light',S:JSON.parse(JSON.stringify(s)),LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}};}
 /* a stable address for an element: from the nearest id, or from the data room it lives in */
 function livePath(el){const p=[];while(el&&el!==document.body&&el!==document.documentElement){if(el.id){p.unshift('#'+CSS.escape(el.id));return p.join('>');}
   const par=el.parentElement;if(!par)break;if(par.id==='stage'){const c=[...el.classList].find(x=>x.startsWith('e-'));if(c){p.unshift('#stage>.'+c);return p.join('>');}}
@@ -3112,12 +3120,13 @@ function liveLab(m){const v=m.LV||{},ch=Object.keys(LVD).some(k=>typeof v[k]==='
   const L=m.LS||{};if([0,1,2].includes(L.mode))LS.mode=L.mode;if([1,3].includes(L.sp))LS.sp=L.sp;if(typeof L.t==='number')LS.t=Math.max(0,Math.min(LAB.HH-1,L.t|0));
   LS.play=0;labUI();LS.sync&&LS.sync();if(L.play)labPlay(1);}
 function liveApply(s){if(!s||typeof s!=='object'||typeof s.i!=='number')return;LIVE.mute=1;
-  try{if(s.i!==S.i)go(s.i,1);const v=s.S||{};for(const k in v)if(k in S&&k!=='i'&&k!=='sim'&&k!=='sel')S[k]=v[k];if(S.L)S.sim=sim(S.L);sheet(S.sheet||0);liveLab(s);liveRefresh();}catch(e){}
+  try{if(s.th==='dark'||s.th==='light')setTheme(s.th,1);if(s.i!==S.i)go(s.i,1);const v=s.S||{};for(const k in v)if(k in S&&k!=='i'&&k!=='sim'&&k!=='sel')S[k]=v[k];if(S.L)S.sim=sim(S.L);sheet(S.sheet||0);liveLab(s);liveRefresh();}catch(e){}
   LIVE.mute=0;}
 function liveDo(m){LIVE.mute=1;try{
   if(m.k==='go'&&typeof m.i==='number'){if(m.i!==S.i)go(m.i);}
   else if(m.k==='act'){if(m.i===S.i&&waiting())doAct();}
   else if(m.k==='sheet'&&typeof m.n==='number')sheet(m.n);
+  else if(m.k==='theme'&&(m.v==='dark'||m.v==='light'))setTheme(m.v,1);
   else if(m.k==='lab')liveLab(m);
   else if(m.k==='snap')liveApply(m.s);
   else if(m.k==='away'){LIVE.away=m.v?1:0;}

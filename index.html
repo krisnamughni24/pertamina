@@ -1048,7 +1048,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <p>Ketuk. Status menyala.</p>
 <div class="now" aria-live="polite"><b class="nowt"></b><button class="next24">Maju 24 jam</button><span class="nowr"></span></div>
 <div class="row chips pre"><button data-p="0,0,0,0,1,0,0">4 Okt</button><button data-p="0,0,0,0,2,0,0">11 Okt</button><button data-p="0,0,0,0,2,3,3">13 Okt</button><button data-p="0,0,2,0,0,0,0">1 sinyal publik</button><button data-p="0,0,0,0,0,0,0">Normal</button></div>
-<button class="btn alt" data-sheet="4">Tabel</button>
+<button class="btn alt" data-sheet="9">Tabel</button>
 <p class="src"><b>Krisis</b>: indikator 4/5 atau 2 kelompok</p>
 </div><div class="view"></div>
 </section>
@@ -1150,7 +1150,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <label for="k4"><i>4</i>Kesepakatan Pemda sejak masa normal<input type="checkbox" role="switch" id="k4"></label>
 </div>
 <p id="okt" aria-live="polite" style="font-weight:600;color:var(--ink)"></p>
-<button class="btn alt" data-sheet="10">Rincian keputusan</button>
+<button class="btn alt" data-sheet="20">Rincian keputusan</button>
 </div><div class="view"></div>
 </section>
 
@@ -1315,8 +1315,30 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 .cards.one{grid-template-columns:minmax(0,1fr)}.cards.one .card p:nth-child(2){font-weight:400;color:var(--text);padding-bottom:2px}.cards.one ul{list-style:none;padding:4px 14px 12px;display:grid;gap:6px}.cards.one li b{color:var(--ink);font-weight:700;white-space:nowrap}.cards.one em{font-style:normal;color:var(--mute);font-size:14px}
 @media(max-width:600px){html:not(.fx) .stack thead{display:none}html:not(.fx) .stack,html:not(.fx) .stack tbody{display:block}html:not(.fx) .stack tr{display:grid;padding:10px 0;border-top:1px solid var(--line)}html:not(.fx) .stack.cmp td{border:0;padding:4px 8px 4px 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;text-align:left}html:not(.fx) .stack.cmp td[class^=t]{padding-left:8px;margin-left:-8px;border-radius:6px}html:not(.fx) .stack td::before{content:attr(data-l);color:var(--mute);font-weight:500;font-size:13px}}
 </style>
-<aside id="sheet" role="dialog" aria-label="Lampiran" hidden><div class="tabs"><div class="tb"><button data-sheet="1">Ringkasan</button><button data-sheet="2">Masalah</button><button data-sheet="3">Penyebab</button><button data-sheet="4">Usulan</button><button data-sheet="5">Bukti</button><button data-sheet="6">Telaah</button><button data-sheet="7">Biaya</button><button data-sheet="8">Risiko</button><button data-sheet="9">Asumsi</button><button data-sheet="10">Keputusan</button><button data-sheet="11">Sumber</button></div><button class="x" id="sx" aria-label="Tutup lampiran"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="body" id="sbody"><article id="a1" hidden><div class="cov"><p class="sub">Proposal protokol: Protokol Pengendalian Krisis SPBU</p><p>Tanda bahaya dini dan tindakan berbatas waktu untuk SPBU. Bali sebagai wilayah percontohan.</p><p class="hint">BUMN: PT Pertamina Patra Niaga. Kelompok: ALP Kelompok 9. Mentor: Rahman Pramono Wibowo, Direktur Manajemen Risiko. Project owner: Bapak Daniel, VP Retail Business Support. Tanggal: Desember 2026.</p></div><header><p class="sec">01 &nbsp;Executive summary</p><h2>Tanda bahaya terbaca <b>7 hari sebelum krisis</b></h2></header><div><p class="sub">Target bila disetujui</p><div class="kpis" id="kpis"></div></div><div class="sum">
+<style>
+aside#sheet{left:0;right:0;width:auto;top:0;border-radius:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:light-dark(#e9edf2,#081325);box-shadow:none;font-size:15px;z-index:6}
+aside#sheet[hidden]{display:none}
+.sv-top{display:flex;align-items:center;gap:14px;padding:6px 8px 2px 18px;min-width:0}
+.sv-n{margin:0;flex:none;font:600 13px "Libre Franklin",sans-serif;color:var(--mute);letter-spacing:.02em}.sv-n b{color:var(--ink)}
+.sv-t{margin:0;flex:1;min-width:0;font:500 16px/1.3 Jost,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv-st{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);min-height:0;padding:4px 68px}
+.sv-sc{min-height:0;min-width:0;height:100%;container-type:size;display:grid;place-items:center;overflow:hidden;border-radius:8px;touch-action:pan-y pinch-zoom}
+#svi{display:block;width:min(100cqw,177.78cqh);height:auto;aspect-ratio:16/9;background:#fff;border-radius:6px;box-shadow:0 8px 30px #04102438;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.sv-sc.z{place-items:start;overflow:auto;touch-action:auto}.sv-sc.z #svi{width:max(200cqw,1400px);cursor:zoom-out;border-radius:0}
+.sv-ar{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--ink);box-shadow:0 2px 10px #04102426;z-index:1}
+.sv-ar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.sv-ar.r svg{rotate:180deg}
+.sv-ar.l{left:10px}.sv-ar.r{right:10px}.sv-ar:disabled{opacity:.25;cursor:default}
+.sv-th{display:flex;gap:6px;overflow-x:auto;padding:6px 14px 8px;scrollbar-width:thin;overscroll-behavior:contain}
+.sv-th button{flex:none;width:92px;padding:0;border-radius:6px;border:2px solid transparent;position:relative;opacity:.62;transition:opacity .2s,border-color .2s;background:#fff}
+.sv-th button:hover{opacity:.9}.sv-th button[aria-current]{border-color:#e31e24;opacity:1}
+.sv-th img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px}
+.sv-th i{position:absolute;left:3px;top:3px;font:600 10px/1.4 "Libre Franklin",sans-serif;font-style:normal;background:#0b2d5bd9;color:#fff;border-radius:3px;padding:0 4px}
+@media(max-width:819px){html:not(.fx) aside#sheet{left:0;right:0;top:0;border-radius:0}html:not(.fx) .sv-st{padding:4px 8px}html:not(.fx) .sv-ar{width:38px;height:38px;opacity:.9}html:not(.fx) .sv-ar.l{left:4px}html:not(.fx) .sv-ar.r{right:4px}html:not(.fx) .sv-th button{width:68px}html:not(.fx) .sv-t{font-size:14px}html:not(.fx) .sv-top{padding-left:12px}}
+</style><aside id="sheet" role="dialog" aria-label="Lampiran: deck lengkap, 20 slide" hidden>
+<div class="sv-top"><p class="sv-n"><span id="svsec"></span> · <b id="svn">1</b> / 20</p><p class="sv-t" id="svt"></p><button class="x" id="sx" aria-label="Tutup lampiran"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sv-st" id="svs"><button class="sv-ar l" id="svp" data-sheet="1" aria-label="Slide sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sv-sc" id="svc"><img id="svi" alt="" decoding="async"></div><button class="sv-ar r" id="svx" data-sheet="2" aria-label="Slide berikutnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div class="sv-th" id="svth"><button data-sheet="1" aria-label="Slide 1: Protokol Pengendalian Krisis SPBU"><img src="lampiran/t01.webp" alt="" loading="lazy" width="320" height="180"><i>1</i></button><button data-sheet="2" aria-label="Slide 2: Tanda bahaya terbaca 7 hari sebelum krisis"><img src="lampiran/t02.webp" alt="" loading="lazy" width="320" height="180"><i>2</i></button><button data-sheet="3" aria-label="Slide 3: Pasokan tipis sejak 4 Oktober berkembang menjadi krisis 13 hari"><img src="lampiran/t03.webp" alt="" loading="lazy" width="320" height="180"><i>3</i></button><button data-sheet="4" aria-label="Slide 4: Data tersedia, tetapi keputusan bertumpu pada pengalaman"><img src="lampiran/t04.webp" alt="" loading="lazy" width="320" height="180"><i>4</i></button><button data-sheet="5" aria-label="Slide 5: Akar masalah: keputusan tanpa pemicu terukur"><img src="lampiran/t05.webp" alt="" loading="lazy" width="320" height="180"><i>5</i></button><button data-sheet="6" aria-label="Slide 6: Belum ada tanda bahaya dan mitigasi di tingkat SPBU"><img src="lampiran/t06.webp" alt="" loading="lazy" width="320" height="180"><i>6</i></button><button data-sheet="7" aria-label="Slide 7: Membaca tanda lebih awal dan menyiapkan sumber daya"><img src="lampiran/t07.webp" alt="" loading="lazy" width="320" height="180"><i>7</i></button><button data-sheet="8" aria-label="Slide 8: Enam langkah yang diulang setiap hari selama krisis"><img src="lampiran/t08.webp" alt="" loading="lazy" width="320" height="180"><i>8</i></button><button data-sheet="9" aria-label="Slide 9: Tujuh indikator menentukan tahap dan tindakan di SPBU"><img src="lampiran/t09.webp" alt="" loading="lazy" width="320" height="180"><i>9</i></button><button data-sheet="10" aria-label="Slide 10: Tahap naik cepat, turun pelan; ambang dihitung dari rumus"><img src="lampiran/t10.webp" alt="" loading="lazy" width="320" height="180"><i>10</i></button><button data-sheet="11" aria-label="Slide 11: Tindakan berbatas waktu per tahap, termasuk pencegahan"><img src="lampiran/t11.webp" alt="" loading="lazy" width="320" height="180"><i>11</i></button><button data-sheet="12" aria-label="Slide 12: Usulan pembatasan sampai ke Pemda 5 hari lebih cepat"><img src="lampiran/t12.webp" alt="" loading="lazy" width="320" height="180"><i>12</i></button><button data-sheet="13" aria-label="Slide 13: Pada data Bali, Waspada menyala 4–10 Okt sebelum Krisis"><img src="lampiran/t13.webp" alt="" loading="lazy" width="320" height="180"><i>13</i></button><button data-sheet="14" aria-label="Slide 14: Simulasi: kondisi aktual dibandingkan dengan protokol"><img src="lampiran/t14.webp" alt="" loading="lazy" width="320" height="180"><i>14</i></button><button data-sheet="15" aria-label="Slide 15: Keberhasilan diukur dari waktu tunggu dan kecepatan bertindak"><img src="lampiran/t15.webp" alt="" loading="lazy" width="320" height="180"><i>15</i></button><button data-sheet="16" aria-label="Slide 16: Telaah project owner: tidak ada aksi yang ditolak"><img src="lampiran/t16.webp" alt="" loading="lazy" width="320" height="180"><i>16</i></button><button data-sheet="17" aria-label="Slide 17: Krisis Bali diperkirakan menimbulkan biaya sosial Rp47–82 miliar"><img src="lampiran/t17.webp" alt="" loading="lazy" width="320" height="180"><i>17</i></button><button data-sheet="18" aria-label="Slide 18: Protokol mengisi format BCP dan menurunkan risiko utama"><img src="lampiran/t18.webp" alt="" loading="lazy" width="320" height="180"><i>18</i></button><button data-sheet="19" aria-label="Slide 19: Data, asumsi, dan batas kajian yang mendasari protokol"><img src="lampiran/t19.webp" alt="" loading="lazy" width="320" height="180"><i>19</i></button><button data-sheet="20" aria-label="Slide 20: Empat keputusan untuk memulai uji coba di Bali"><img src="lampiran/t20.webp" alt="" loading="lazy" width="320" height="180"><i>20</i></button></div>
+<div hidden class="sv-old"><div class="body" id="sbody"><article id="a1" hidden><div class="cov"><p class="sub">Proposal protokol: Protokol Pengendalian Krisis SPBU</p><p>Tanda bahaya dini dan tindakan berbatas waktu untuk SPBU. Bali sebagai wilayah percontohan.</p><p class="hint">BUMN: PT Pertamina Patra Niaga. Kelompok: ALP Kelompok 9. Mentor: Rahman Pramono Wibowo, Direktur Manajemen Risiko. Project owner: Bapak Daniel, VP Retail Business Support. Tanggal: Desember 2026.</p></div><header><p class="sec">01 &nbsp;Executive summary</p><h2>Tanda bahaya terbaca <b>7 hari sebelum krisis</b></h2></header><div><p class="sub">Target bila disetujui</p><div class="kpis" id="kpis"></div></div><div class="sum">
 <div><small>Masalah</small><b>Krisis Bali 13 hari, antrean 4–8 jam</b><span>Pasokan tipis sejak 4 Okt; antrean berlanjut karena lonjakan pembelian. Biaya sosial Rp47–83 miliar (simulasi).</span></div>
 <div><small>Usulan</small><b>4 tahap · 7 indikator · kartu aksi</b><span>Turunan PKD, berlaku di tingkat SPBU</span></div>
 <div><small>Bukti</small><b>Sinyal 4 Okt, usulan ke Pemda 12 Okt</b><span>Diuji dengan data stok harian Bali; 5 hari sebelum pembatasan nyata. Simulasi: jam tunggu −48%, hari krisis 6 → 3.</span></div>
@@ -1363,7 +1385,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 <li>Libur 6–15 Maret 2027: <a href="https://setneg.go.id/baca/index/inilah_skb_3_menteri_libur_nasional_dan_cuti_bersama_2027">Setneg</a>, <a href="https://www.antaranews.com/berita/5749784/jadwal-libur-lebaran-2027-ada-potensi-libur-panjang-10-hari">ANTARA</a></li>
 </ul></div>
 <p class="foot">Antrean 4–8 jam dan lama krisis 13 hari mengikuti proposal kelompok (wawancara SBM Retail Bali). Peta tidak berskala; jumlah kendaraan, SPBU, bangunan, dan orang pada model bersifat ilustratif.</p></article>
-</div></aside>
+</div></div>
+</aside>
 <div id="note" hidden></div>
 <nav class="nav" aria-label="Navigasi cerita">
 <button id="prev" aria-label="Adegan sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -1661,10 +1684,22 @@ addEventListener('resize',()=>go(S.i,1));
 const fromHash=()=>{const m=/^#adegan-(\d+)$/.exec(location.hash);return m?KEEP[Math.max(0,Math.min(NV-1,m[1]-1))]:0;};
 addEventListener('hashchange',()=>{const i=fromHash();if(i!==S.i)go(i,1);});
 $('#prev').onclick=()=>{sheet(0);go(step(S.i,-1));};$('#nextb').onclick=()=>{sheet(0);next();};
-function sheet(n){if(S.sheet!==n)liveTell({k:'sheet',n});S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
-  if(n){$$('#sbody article').forEach((a,k)=>a.hidden=k!==n-1);$$('.tb button').forEach(b=>+b.dataset.sheet===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#sbody').scrollTop=0;{const t=$('.tb'),q=$('.tb [aria-current]');t.scrollLeft=q.offsetLeft-t.offsetLeft-40;}draw1();draw2();}wake();}
+/* Appendix: the full-data deck as slides (images in lampiran/). S.sheet = slide number, 0 = closed; live mode mirrors it. */
+const SVT=["Protokol Pengendalian Krisis SPBU", "Tanda bahaya terbaca 7 hari sebelum krisis", "Pasokan tipis sejak 4 Oktober berkembang menjadi krisis 13 hari", "Data tersedia, tetapi keputusan bertumpu pada pengalaman", "Akar masalah: keputusan tanpa pemicu terukur", "Belum ada tanda bahaya dan mitigasi di tingkat SPBU", "Membaca tanda lebih awal dan menyiapkan sumber daya", "Enam langkah yang diulang setiap hari selama krisis", "Tujuh indikator menentukan tahap dan tindakan di SPBU", "Tahap naik cepat, turun pelan; ambang dihitung dari rumus", "Tindakan berbatas waktu per tahap, termasuk pencegahan", "Usulan pembatasan sampai ke Pemda 5 hari lebih cepat", "Pada data Bali, Waspada menyala 4–10 Okt sebelum Krisis", "Simulasi: kondisi aktual dibandingkan dengan protokol", "Keberhasilan diukur dari waktu tunggu dan kecepatan bertindak", "Telaah project owner: tidak ada aksi yang ditolak", "Krisis Bali diperkirakan menimbulkan biaya sosial Rp47–82 miliar", "Protokol mengisi format BCP dan menurunkan risiko utama", "Data, asumsi, dan batas kajian yang mendasari protokol", "Empat keputusan untuk memulai uji coba di Bali"],SVS=["Sampul", "01 Ringkasan", "02 Masalah", "02 Masalah", "03 Penyebab", "03 Penyebab", "03 Penyebab", "04 Usulan", "04 Usulan", "04 Usulan", "04 Usulan", "05 Bukti", "05 Bukti", "05 Bukti", "05 Bukti", "06 Telaah", "07 Biaya dan manfaat", "08 Keselarasan BCP", "09 Asumsi", "10 Keputusan"];const SVN=SVT.length,svSrc=n=>`lampiran/s${String(n).padStart(2,'0')}.webp`;
+function sheet(n){n=Math.max(0,Math.min(SVN,+n||0));if(S.sheet!==n)liveTell({k:'sheet',n});S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
+  if(n)svShow(n);wake();}
+function svShow(n){const im=$('#svi');if(im.dataset.n!=n){im.dataset.n=n;im.src=svSrc(n);}im.alt=`Slide ${n}: ${SVT[n-1]}`;$('#svn').textContent=n;$('#svsec').textContent=SVS[n-1];$('#svt').textContent=SVT[n-1];
+  const p=$('#svp'),x=$('#svx');p.dataset.sheet=Math.max(1,n-1);p.disabled=n<=1;x.dataset.sheet=Math.min(SVN,n+1);x.disabled=n>=SVN;$('#svc').classList.remove('z');
+  const th=$('#svth');$$('button',th).forEach(b=>+b.dataset.sheet===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  const q=$(`[data-sheet="${n}"]`,th);if(q)th.scrollTo({left:q.offsetLeft-th.clientWidth/2+q.offsetWidth/2,behavior:calm.matches?'auto':'smooth'});
+  [n+1,n-1].forEach(k=>{if(k>=1&&k<=SVN)new Image().src=svSrc(k);});}
+{const sc=$('#svc');let x0=null,y0=0;
+  $('#svi').addEventListener('click',e=>{if(root.classList.contains('locked'))return;const r=e.target.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,z=sc.classList.toggle('z');
+    if(z)requestAnimationFrame(()=>{sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2;});});
+  sc.addEventListener('pointerdown',e=>{x0=sc.classList.contains('z')||e.pointerType==='mouse'?null:e.clientX;y0=e.clientY;});
+  sc.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))sheet(S.sheet+(dx<0?1:-1)||1);});}
 const note=v=>{$('#note').hidden=!v;$('#nb').setAttribute('aria-pressed',v);};
-$('#nb').onclick=()=>note($('#note').hidden);$('#lb').onclick=()=>sheet(S.sheet?0:[1,3,2,2,11,2,11,2,3,3,11,5,4,4,4,4,5,5,6,10,10,7,1,3,2,2,4,7][S.i]);$('#sx').onclick=()=>sheet(0);
+$('#nb').onclick=()=>note($('#note').hidden);$('#lb').onclick=()=>sheet(S.sheet?0:S.i===24?[3,3,13,12][S.gs||0]:[1,2,3,3,3,13,4,3,4,12,3,14,12,9,11,11,14,12,16,20,20,14,2,5,3,7,8,17][S.i]);$('#sx').onclick=()=>sheet(0);
 document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e.target.closest('.cap button,.cap summary,.cap label')){S.sel=null;api.card();api.home();}const t=e.target.closest('[data-step],[data-sheet],[data-p],[data-m],.next24');if(!t)return;const d=t.dataset;
   if(d.step)sheet(0),go(+d.step);else if(d.sheet)sheet(+d.sheet);
   else if(d.p){S.lv=d.p.split(',').map(Number);S.stage=detect(S.lv);S.safe=0;showStage();}
@@ -1672,7 +1707,8 @@ document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e
   else if(t.matches('.next24')){S.safe++;if(S.stage>1||S.safe>1)S.stage=Math.max(detect(S.lv),S.stage-1);showStage();}});
 addEventListener('keydown',e=>{if(root.classList.contains('locked')||e.target.closest?.('#pind'))return;
   if(e.target.matches('input[type=range],[role=slider]')&&e.key.startsWith('Arrow'))return;
-  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();sheet(0);next();}
+  if(S.sheet&&/^(ArrowRight|ArrowLeft|PageDown|PageUp|Home|End)$/.test(e.key)){e.preventDefault();sheet(e.key==='Home'?1:e.key==='End'?SVN:S.sheet+(/Right|Down/.test(e.key)?1:-1)||1);}
+  else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();sheet(0);next();}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);go(step(S.i,-1));}
   else if(e.key==='Escape'){if(S.sheet)sheet(0);else{S.sel=null;api.card();api.home();}}else if(e.key==='p'||e.key==='P')setFilm(film?0:1);else if(e.key==='n'||e.key==='N')note($('#note').hidden);else if(e.key==='l'||e.key==='L')$('#lb').click();
 });

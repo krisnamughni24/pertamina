@@ -244,10 +244,22 @@ addEventListener('resize',()=>go(S.i,1));
 const fromHash=()=>{const m=/^#adegan-(\d+)$/.exec(location.hash);return m?KEEP[Math.max(0,Math.min(NV-1,m[1]-1))]:0;};
 addEventListener('hashchange',()=>{const i=fromHash();if(i!==S.i)go(i,1);});
 $('#prev').onclick=()=>{sheet(0);go(step(S.i,-1));};$('#nextb').onclick=()=>{sheet(0);next();};
-function sheet(n){if(S.sheet!==n)liveTell({k:'sheet',n});S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
-  if(n){$$('#sbody article').forEach((a,k)=>a.hidden=k!==n-1);$$('.tb button').forEach(b=>+b.dataset.sheet===n?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#sbody').scrollTop=0;{const t=$('.tb'),q=$('.tb [aria-current]');t.scrollLeft=q.offsetLeft-t.offsetLeft-40;}draw1();draw2();}wake();}
+/* Appendix: the full-data deck as slides (images in lampiran/). S.sheet = slide number, 0 = closed; live mode mirrors it. */
+const SVT=0;const SVN=SVT.length,svSrc=n=>`lampiran/s${String(n).padStart(2,'0')}.webp`;
+function sheet(n){n=Math.max(0,Math.min(SVN,+n||0));if(S.sheet!==n)liveTell({k:'sheet',n});S.sheet=n;const e=$('#sheet');e.hidden=!n;document.body.classList.toggle('sheeted',!!n);$('#lb').setAttribute('aria-pressed',!!n);
+  if(n)svShow(n);wake();}
+function svShow(n){const im=$('#svi');if(im.dataset.n!=n){im.dataset.n=n;im.src=svSrc(n);}im.alt=`Slide ${n}: ${SVT[n-1]}`;$('#svn').textContent=n;$('#svsec').textContent=SVS[n-1];$('#svt').textContent=SVT[n-1];
+  const p=$('#svp'),x=$('#svx');p.dataset.sheet=Math.max(1,n-1);p.disabled=n<=1;x.dataset.sheet=Math.min(SVN,n+1);x.disabled=n>=SVN;$('#svc').classList.remove('z');
+  const th=$('#svth');$$('button',th).forEach(b=>+b.dataset.sheet===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  const q=$(`[data-sheet="${n}"]`,th);if(q)th.scrollTo({left:q.offsetLeft-th.clientWidth/2+q.offsetWidth/2,behavior:calm.matches?'auto':'smooth'});
+  [n+1,n-1].forEach(k=>{if(k>=1&&k<=SVN)new Image().src=svSrc(k);});}
+{const sc=$('#svc');let x0=null,y0=0;
+  $('#svi').addEventListener('click',e=>{if(root.classList.contains('locked'))return;const r=e.target.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,z=sc.classList.toggle('z');
+    if(z)requestAnimationFrame(()=>{sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2;});});
+  sc.addEventListener('pointerdown',e=>{x0=sc.classList.contains('z')||e.pointerType==='mouse'?null:e.clientX;y0=e.clientY;});
+  sc.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))sheet(S.sheet+(dx<0?1:-1)||1);});}
 const note=v=>{$('#note').hidden=!v;$('#nb').setAttribute('aria-pressed',v);};
-$('#nb').onclick=()=>note($('#note').hidden);$('#lb').onclick=()=>sheet(S.sheet?0:[1,3,2,2,11,2,11,2,3,3,11,5,4,4,4,4,5,5,6,10,10,7,1,3,2,2,4,7][S.i]);$('#sx').onclick=()=>sheet(0);
+$('#nb').onclick=()=>note($('#note').hidden);$('#lb').onclick=()=>sheet(S.sheet?0:S.i===24?[3,3,13,12][S.gs||0]:[1,2,3,3,3,13,4,3,4,12,3,14,12,9,11,11,14,12,16,20,20,14,2,5,3,7,8,17][S.i]);$('#sx').onclick=()=>sheet(0);
 document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e.target.closest('.cap button,.cap summary,.cap label')){S.sel=null;api.card();api.home();}const t=e.target.closest('[data-step],[data-sheet],[data-p],[data-m],.next24');if(!t)return;const d=t.dataset;
   if(d.step)sheet(0),go(+d.step);else if(d.sheet)sheet(+d.sheet);
   else if(d.p){S.lv=d.p.split(',').map(Number);S.stage=detect(S.lv);S.safe=0;showStage();}
@@ -255,7 +267,8 @@ document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e
   else if(t.matches('.next24')){S.safe++;if(S.stage>1||S.safe>1)S.stage=Math.max(detect(S.lv),S.stage-1);showStage();}});
 addEventListener('keydown',e=>{if(root.classList.contains('locked')||e.target.closest?.('#pind'))return;
   if(e.target.matches('input[type=range],[role=slider]')&&e.key.startsWith('Arrow'))return;
-  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();sheet(0);next();}
+  if(S.sheet&&/^(ArrowRight|ArrowLeft|PageDown|PageUp|Home|End)$/.test(e.key)){e.preventDefault();sheet(e.key==='Home'?1:e.key==='End'?SVN:S.sheet+(/Right|Down/.test(e.key)?1:-1)||1);}
+  else if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();sheet(0);next();}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);go(step(S.i,-1));}
   else if(e.key==='Escape'){if(S.sheet)sheet(0);else{S.sel=null;api.card();api.home();}}else if(e.key==='p'||e.key==='P')setFilm(film?0:1);else if(e.key==='n'||e.key==='N')note($('#note').hidden);else if(e.key==='l'||e.key==='L')$('#lb').click();
 });

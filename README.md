@@ -12,7 +12,14 @@ The whole presentation is one self-contained page: **`index.html`**. Open it in 
 
 ## Live mode
 
-On its claude.ai link the page runs as a live presentation. **Masuk operator** asks for the operator PIN; the operator's scene changes, events, controls, appendix and lab are mirrored on every other open copy, which stays locked while the operator is on air and can be explored freely when nobody is. Only the artifact's owner or editors can broadcast; the PIN is kept as a salted PBKDF2 hash, never as the number. Outside claude.ai (for example on GitHub Pages) the page simply runs on its own.
+Anyone who knows the operator PIN can drive the presentation; no account is needed. Tap **Masuk operator**, enter the PIN, and your scene changes, events, controls, appendix and lab are mirrored on every other open copy of the page. Followers stay locked while an operator is on air and can explore freely when nobody is. Entering the PIN on a second device takes the broadcast over; **Keluar dari operator** ends it.
+
+How it works:
+
+- Messages travel through two free public MQTT relays over secure WebSocket (HiveMQ and EMQX), so the page needs no server of its own. If neither relay is reachable the button stays hidden and the page runs on its own. The claude.ai copy blocks outside connections, so live mode works on normal hosting such as Vercel.
+- Every operator message is signed with an ECDSA key. The page carries the public key and the private key sealed with the PIN (PBKDF2, 300,000 rounds, then AES-GCM). Followers act only on messages whose signature checks out, so knowing the channel is not enough to drive anyone's screen. The PIN itself is stored nowhere.
+- Relay traffic is public: anyone can see which scene is showing, but not change it. A short numeric PIN can still be brute-forced offline by someone determined, so use a longer PIN for higher stakes.
+- To change the PIN: from `src/`, run `node set_pin.mjs <new PIN>` (Node 18 or later, 4 to 8 digits), then `python3 build.py`, and commit both `src/live_key.json` and `index.html`.
 
 ## Building
 
@@ -30,6 +37,7 @@ python3 build.py     # writes ../index.html
 | `stage.js`, `stage.css` | the data "rooms" that replace the map for data scenes |
 | `lab.js` | the one-station lab model and its panel |
 | `live.js` | live mode: one operator (PIN), everyone else follows |
+| `set_pin.mjs`, `live_key.json` | makes and holds the PIN-sealed operator key |
 | `island.js`, `life.js`, `loop.js` | the 3D island (roads, buildings, traffic) and render loop |
 | `mk_sheet.py` | builds the appendix |
 | `base/` | earlier build parts that `build.py` and `mk_sheet.py` reuse |

@@ -5,7 +5,7 @@ const root=document.documentElement,nf=n=>n.toLocaleString('id-ID');
 const osCalm=matchMedia('(prefers-reduced-motion:reduce)');
 let MO=(()=>{try{return localStorage.getItem('protokol-gerak')}catch(e){}})()||(osCalm.matches?'soft':'full');
 const calm={get matches(){return MO==='off'}},lively=()=>MO==='full';root.dataset.motion=MO;
-const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const isDark=()=>false;
 /* Data: daily Bali series (KL), stages and FOMO values from the proposal */
 const STOCK=[4355,4113,3820,3061,2701,2679,3174,2686,2821,2585,1613,1756,2032,1654,1881,2040,2757,3631,4613,5734,5656,5631];
 const IN=[3217,3128,3281,1785,2808,2725,3647,2838,3752,2853,1471,2992,3991,3321,3889,4631,4545,4521,3990,3842,2641,2807];
@@ -241,10 +241,7 @@ addEventListener('keydown',e=>{if(root.classList.contains('locked')||e.target.cl
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();sheet(0);go(step(S.i,-1));}
   else if(e.key==='Escape'){if(S.sheet)sheet(0);else{S.sel=null;api.card();api.home();}}else if(e.key==='p'||e.key==='P')setFilm(film?0:1);else if(e.key==='l'||e.key==='L')$('#lb').click();
 });
-/* day or night: a labelled switch in the bar and on the cover; the choice is kept, and the audience follows the operator */
-function setTheme(v,quiet){root.dataset.theme=v;if(!quiet)try{localStorage.setItem('protokol-tema',v)}catch(e){}showTh();if(!quiet)liveTell({k:'theme',v});}
-function showTh(){const d=isDark();$('#theme').setAttribute('aria-pressed',d);$('#theme').setAttribute('aria-label',d?'Ganti ke mode siang':'Ganti ke mode malam');const s=$('#theme span');if(s)s.textContent=d?'Siang':'Malam';$('#thc').textContent=d?'Mode siang':'Mode malam';}
-$('#theme').onclick=$('#thc').onclick=()=>setTheme(isDark()?'light':'dark');matchMedia('(prefers-color-scheme:dark)').addEventListener('change',showTh);showTh();
+/* one version only: always the light theme */
 if(document.fullscreenEnabled)$('#full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();p?.catch?.(()=>{});};else $('#full').hidden=true;
 
 $('#film').onclick=()=>setFilm(film?0:1);$$('[data-film]').forEach(b=>b.onclick=()=>setFilm(1));$('#mot').onclick=()=>{setMotion(MO==='full'?'off':'full',1);if(MO==='full')api.fly(1);};showMo();

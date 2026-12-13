@@ -3386,6 +3386,11 @@ const LIVE_KEY={"topic":"protokol-krisis-spbu/f79eb772327538edca","it":300000,"s
 const LIVE_RELAYS=(Array.isArray(window.__relays)&&window.__relays.length&&window.__relays.every(u=>typeof u==='string'&&/^wss?:\/\//.test(u)))
   ?window.__relays:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 var LIVE=null;
+/* device clocks differ: measure this device's offset from the web server's clock (Date header) and use it to stamp
+   messages and to judge their age, so a phone a minute off still accepts the operator's state */
+let CLK=0;const nowC=()=>Date.now()+CLK;
+async function liveClock(){if(!/^https?:$/.test(location.protocol))return;try{const t0=Date.now(),r=await fetch('version.json?c='+t0,{cache:'no-store'}),t1=Date.now(),d=Date.parse(r.headers.get('date')||'');
+  if(d&&t1-t0<4000)CLK=d+500-(t0+t1)/2;}catch(e){}}
 const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64e=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const liveId=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>x.toString(16).padStart(2,'0')).join('');
 
@@ -3417,7 +3422,7 @@ function Relay(url,filter,onMsg,onUp){
   return{up:()=>up,pub(topic,payload,retain){if(!up)return;send(pkt(0x30|(retain?1:0),str(topic),te.encode(payload)));}};}
 
 /* sending (operator only): each message is signed, then published on every connected relay */
-function liveSend(sub,m,retain){const body=JSON.stringify({...m,sid:LIVE.sid,os:LIVE.since,at:Date.now()}),sk=LIVE.sk;
+function liveSend(sub,m,retain){const body=JSON.stringify({...m,sid:LIVE.sid,os:LIVE.since,at:nowC()}),sk=LIVE.sk;
   LIVE.q=LIVE.q.then(async()=>{try{const s=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},sk,new TextEncoder().encode(body));
     const w=JSON.stringify({b:body,s:b64e(s)});LIVE.relays.forEach(r=>r.pub(LIVE.T+'/'+sub,w,retain));}catch(e){}});}
 function liveTell(m){if(!LIVE||LIVE.role!=='op'||!LIVE.on||LIVE.mute)return;m.seq=++LIVE.seq;liveSend('ev',m,false);liveSave();}
@@ -3442,7 +3447,7 @@ function liveRecv(topic,txt,retained){
   LIVE.vq=LIVE.vq.then(async()=>{let ok=false;try{ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},LIVE.pk,b64d(w.s),new TextEncoder().encode(w.b));}catch(e){}
     if(!ok)return;let m;try{m=JSON.parse(w.b);}catch(e){return;}liveGot(m,retained);});}
 function liveGot(m,retained){if(!m||typeof m!=='object'||typeof m.seq!=='number'||typeof m.sid!=='string')return;
-  const now=Date.now(),age=now-(+m.at||0),os=+m.os||0;
+  const now=Date.now(),age=nowC()-(+m.at||0),os=+m.os||0;
   if(LIVE.mine.has(m.sid))return;                                    /* our own echo, now or from an earlier turn as operator */
   if(Math.abs(age)>300000)return;                                    /* stale, or replayed later */
   if(LIVE.role==='op'){                                              /* a newer operator session (PIN entered on another device): hand over */
@@ -3468,7 +3473,7 @@ function liveBadge(){const b=$('#live');if(!b||!LIVE)return;const up=liveUp();
   /* followers: only a dot at the top right. Green = following the operator, red = free (no operator on air); tap it to sign in */
   const on=liveOnAir();b.hidden=false;b.className='lv view'+(on?' on':'');
   b.innerHTML=`<i></i><b>${on?'Mengikuti operator':'Tanpa operator'}</b>`;
-  b.title=on?'Mengikuti operator':'Tanpa operator, bebas menjelajah. Ketuk untuk masuk sebagai operator.';}
+  b.title=on?'Mengikuti operator':(up?'Tanpa operator, bebas menjelajah.':'Belum tersambung ke server siaran.')+' Ketuk untuk masuk sebagai operator.';}
 function liveRefresh(){[showDay,show4,tqShow,gsShow,hwShow,showStage,showSim,showBr,showProt,showOpt,showClock,showMon,show5,show6,showAct,labUI].forEach(f=>{try{f();}catch(e){}});try{LS.sync&&LS.sync();}catch(e){}poke();wake();}
 function liveLab(m){const v=m.LV||{},ch=Object.keys(LVD).some(k=>typeof v[k]==='number'&&v[k]!==LV[k]);
   Object.keys(LVD).forEach(k=>{if(typeof v[k]==='number')LV[k]=v[k];});if(ch){labCalc();$$('#lvar .var').forEach(e=>{const i=$('input',e);if(i)i.value=LV[e.dataset.k];});}
@@ -3509,14 +3514,14 @@ async function pinSubmit(e){e.preventDefault();const p1=$('#pin1').value.trim(),
   pinTries=0;$('#pind').hidden=true;LIVE.sk=sk;liveBecomeOp();}
 function pinMenu(){const m=$('#pinmenu');m.hidden=!m.hidden;$('#pmon').textContent=LIVE.on?'Jeda siaran':'Lanjutkan siaran';}
 function liveToast(t){const e=$('#ltoast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,4200);}
-function liveBecomeOp(){LIVE.sid=liveId(8);LIVE.mine.add(LIVE.sid);LIVE.seq=0;LIVE.since=Date.now();LIVE.on=1;LIVE.hi.clear();liveRole('op');
+function liveBecomeOp(){LIVE.sid=liveId(8);LIVE.mine.add(LIVE.sid);LIVE.seq=0;LIVE.since=nowC();LIVE.on=1;LIVE.hi.clear();liveRole('op');
   if(!LIVE.capOn){LIVE.capOn=1;
     document.addEventListener('click',e=>{if(LIVE.role!=='op'||!LIVE.on||LIVE.mute)return;const t=e.target;if(!(t instanceof Element)||t.closest(LIVE_SKIP))return;
       const lb=t.closest('label');if(lb&&lb.control&&t!==lb.control)return;
       const r=t.getBoundingClientRect();liveTell({k:'click',p:livePath(t),fx:r.width?+((e.clientX-r.left)/r.width).toFixed(4):.5,fy:r.height?+((e.clientY-r.top)/r.height).toFixed(4):.5});},true);
     ['input','change'].forEach(tp=>document.addEventListener(tp,e=>{if(LIVE.role!=='op'||!LIVE.on||LIVE.mute)return;const t=e.target;if(!(t instanceof Element)||t.closest(LIVE_SKIP)||t.type==='checkbox'||t.type==='radio')return;
       liveTell({k:'in',t:tp,p:livePath(t),v:String(t.value)});},true));
-    setInterval(()=>{if(LIVE.role==='op'&&LIVE.on)liveTell({k:'snap',s:liveSnap()});},15000);}
+    setInterval(()=>{if(LIVE.role==='op'&&LIVE.on)liveTell({k:'snap',s:liveSnap()});},8000);}
   liveTell({k:'snap',s:liveSnap()});}
 /* quiet: another operator took over, so send nothing that would disturb their broadcast */
 function liveLeave(quiet){clearTimeout(LIVE.st);
@@ -3525,6 +3530,7 @@ function liveLeave(quiet){clearTimeout(LIVE.st);
 async function liveStart(){
   if(!window.WebSocket||!(window.crypto&&crypto.subtle)||!LIVE_KEY||!LIVE_KEY.pub||!LIVE_KEY.topic)return;
   LIVE={role:'view',on:1,seq:0,last:0,heard:0,mute:0,away:0,sid:'',fsid:'',fos:0,since:0,mine:new Set(),tick:0,sk:null,pk:null,T:LIVE_KEY.topic,relays:[],hi:new Map(),cid:liveId(8),q:Promise.resolve(),vq:Promise.resolve()};
+  await Promise.race([liveClock(),new Promise(r=>setTimeout(r,1500))]);
   try{LIVE.pk=await crypto.subtle.importKey('raw',b64d(LIVE_KEY.pub),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);}catch(e){LIVE=null;return;}
   const bd=document.createElement('button');bd.id='live';bd.hidden=true;bd.type='button';const f=$('#film');f&&f.parentNode.insertBefore(bd,f);bd.onclick=pinOpen;
   const ui=document.createElement('div');ui.innerHTML=`<div id="pind" class="pind" role="dialog" aria-modal="true" aria-labelledby="pint" hidden><form id="pinf" class="pinc" autocomplete="off"><h3 id="pint"></h3><p id="pins"></p>
@@ -3544,7 +3550,7 @@ setTimeout(liveStart,0);
 /* ---------- Self-update (the copy served from GitHub through Vercel). Each build writes version.json beside index.html and
    stamps the same id here. When a newer build is online, the page reloads itself at a quiet moment and resumes the same
    scene and step. A live operator is never reloaded mid-broadcast: a small notice offers it instead. ---------- */
-const BUILD='b1b9959c7d2e';
+const BUILD='d0bfee19fe77';
 (()=>{if(!/^https?:$/.test(location.protocol)||/claude/i.test(location.hostname))return;
   const KR='protokol-resume',KT='protokol-upd';let pend=0,quiet=Date.now(),off=0,tried='';try{tried=sessionStorage.getItem(KT)||'';}catch(e){}
   ['pointerdown','keydown','wheel','touchstart'].forEach(t=>addEventListener(t,()=>{quiet=Date.now();},{passive:true,capture:true}));

@@ -1,5 +1,5 @@
 /* ---------- Stage: rooms for data, people, decisions; the island stays for the field ---------- */
-#stage{position:fixed;inset:0 0 56px;visibility:hidden;pointer-events:none;background:radial-gradient(120% 90% at 70% 20%,var(--glow),var(--sky) 70%);z-index:0}
+#stage{position:fixed;inset:0 0 44px;visibility:hidden;pointer-events:none;background:radial-gradient(120% 90% at 70% 20%,var(--glow),var(--sky) 70%);z-index:0}
 #pring{position:fixed;left:0;top:0;width:0;height:0;border-radius:50%;pointer-events:none;opacity:0;z-index:0;box-shadow:0 0 0 2px #e31e24,0 0 0 9px #e31e2422,0 0 46px 6px #e31e2440}
 :root[data-env=room] .deck .s{pointer-events:none}
 :root[data-env=room] .deck .s .cap{pointer-events:auto}

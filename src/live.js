@@ -99,6 +99,7 @@ function liveApply(s){if(!s||typeof s!=='object'||typeof s.i!=='number')return;L
 function liveDo(m){LIVE.mute=1;try{
   if(m.k==='go'&&typeof m.i==='number'){if(m.i!==S.i)go(m.i);}
   else if(m.k==='act'){if(m.i===S.i&&waiting())doAct();}
+  else if(m.k==='undo'){if(m.i===S.i)undoAct();}
   else if(m.k==='sheet'&&typeof m.n==='number')sheet(m.n);
   else if(m.k==='lab')liveLab(m);
   else if(m.k==='snap')liveApply(m.s);

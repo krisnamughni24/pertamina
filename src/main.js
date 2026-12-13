@@ -206,14 +206,27 @@ const HWB=['Rumuskan pertanyaan','Lihat jawaban'];
 function hwShow(){const g=S.hw||0,b=$('#hwb');if(!b)return;b.textContent=HWB[g]||'';b.hidden=g>=2;press('#hwx button',e=>+e.dataset.hw===g);}
 function hwGo(g){g=Math.max(0,Math.min(2,g));S.hw=g;S.hm=-1;S.done=g>=2?1:0;halt();hwShow();showAct();poke();wake();}
 function gsGo(g){g=Math.max(0,Math.min(5,g));S.gs=g;S.lk=-1;S.done=g>=5?1:0;halt();S.day=16;gsShow();showAct();wake();}
-const next=()=>waiting()?doAct():go(step(S.i,1));
+/* scenes whose steps are buttons rather than one action: n steps, the current one, and how to show step k.
+   Steps are taken by clicking the scene's own controls, so live followers see the same clicks. */
+const BRF=['','k','t','w'],tapq=s=>{const b=$(s);b&&b.click();};
+const FLOW={
+ 1:{n:4,at:()=>Math.max(0,BRF.indexOf(S.br||'')),to:k=>tapq(`#br [data-br="${BRF[k]||S.br}"]`)},
+ 13:{n:5,at:()=>$$('.pre button').findIndex(b=>b.getAttribute('aria-pressed')==='true'),to:k=>{const b=$$('.pre button')[k];b&&b.click();}},
+ 14:{n:4,at:()=>S.ks||0,to:k=>tapq(`#ksx [data-ks="${k}"]`)},
+ 16:{n:4,at:()=>!S.prot?0:1+(S.sv||0),to:k=>k<2?tapq(`#prot [data-v="${k}"]`):tapq(`#stage .e-kpi [data-s="${k-1}"]`)},
+ 20:{n:5,at:()=>{let a=0;while(a<4&&S.ok[a])a++;return a;},to:k=>$$('#dec input').forEach((c,i)=>{if(c.checked!==(i<k))c.click();})},
+ 21:{n:4,at:()=>LS.mode===2?3:LS.mode===1?2:LS.play||LS.t>0?1:0,to:k=>{if(k===3){LS.play=0;labMode(2);return;}labMode(k?k-1:0);LS.t=0;if(k)labPlay(1);else{LS.play=0;labUI();LS.sync&&LS.sync();}}}};
+/* one-action scenes: ← after the action puts the scene back as it was before it */
+const acted=()=>S.i===23?(S.kt||[]).some(Boolean):!waiting();
+function undoAct(){liveTell({k:'undo',i:S.i});halt();const cb=cameBack;cameBack=false;S.done=0;ENTER[S.i]?.();cameBack=cb;showDay();show4();showAct();wake();}
+const next=()=>{if(waiting())return doAct();const f=FLOW[S.i],a=f&&f.at();if(f&&a<f.n-1){f.to(a+1);return;}go(step(S.i,1));};
 /* Back inside the October chart steps back one layer first (through its step button, so live viewers follow) */
 /* scene 8: more trucks on top of 12–16 Oct, absorbed as the real extra was */
 function tqShow(){const q=S.tq||0,x=TQ[q],kept=Math.round(x*KEPT);press('#tqx button',b=>+b.dataset.tq===q);const r=$('#tqr');if(r)r.innerHTML=x?`<b>+${nf(x)} KL</b> kiriman → stok 16 Okt naik ±${nf(kept)} KL. <b>Antrean tetap.</b>`:`Aktual: kiriman ekstra <b>${nf(Math.round(XTRA))} KL</b>, stok hanya naik <b>${nf(STOCK[15]-STOCK[10])} KL</b>.`;poke();wake();}
-const stepBack=()=>{if(S.i===24&&(S.gs||0)>0){$(`#gsx [data-gs="${S.gs-1}"]`).click();return;}if(S.i===25&&(S.hw||0)>0){$(`#hwx [data-hw="${S.hw-1}"]`).click();return;}go(step(S.i,-1));};
-const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;if(cameBack){S.sh=2;S.done=1;api.shipIn&&api.shipIn();return;}S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>{S.day=12;S.tq=cameBack?2:0;S.done=cameBack?1:0;tqShow();},9:()=>S.day=16,10:()=>S.day=16,
- 11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;S.lv=[0,0,0,0,0,0,0];S.stage=0;S.safe=0;showStage();},14:()=>{S.day=4;S.ks=0;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=0;S.sv=0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
- 18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;},21:()=>{LS.play=0;LS.sync&&LS.sync();},22:()=>S.day=11,
+const stepBack=()=>{if(S.i===24&&(S.gs||0)>0){$(`#gsx [data-gs="${S.gs-1}"]`).click();return;}if(S.i===25&&(S.hw||0)>0){$(`#hwx [data-hw="${S.hw-1}"]`).click();return;}const f=FLOW[S.i],a=f&&f.at();if(f&&a>0){f.to(a-1);return;}if(ACT[S.i]&&S.i!==24&&S.i!==25&&acted()){undoAct();return;}go(step(S.i,-1));};
+const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr(cameBack?'w':'');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;if(cameBack){S.sh=2;S.done=1;api.shipIn&&api.shipIn();return;}S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>{S.day=12;S.tq=cameBack?2:0;S.done=cameBack?1:0;tqShow();},9:()=>S.day=16,10:()=>S.day=16,
+ 11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;const b=cameBack&&$$('.pre button')[4];S.lv=b?b.dataset.p.split(',').map(Number):[0,0,0,0,0,0,0];S.stage=b?detect(S.lv):0;S.safe=0;showStage();},14:()=>{S.day=4;S.ks=cameBack?3:0;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=cameBack?1:0;S.sv=cameBack?2:0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
+ 18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;const on=cameBack?1:0;S.ok=[on,on,on,on];$$('#dec input').forEach(c=>c.checked=!!on);show6();},21:()=>{LS.play=0;if(cameBack)labMode(2);else{LS.t=0;labMode(0);}},22:()=>S.day=11,
  23:()=>{S.day=11;S.kt=cameBack?[1,1,1,1]:[0,0,0,0];S.done=cameBack?1:0;S.ktSeq=null;},24:()=>{S.day=16;S.gs=cameBack?5:0;S.done=cameBack?1:0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;S.hw=cameBack?2:0;S.done=cameBack?1:0;hwShow();},26:()=>{S.day=4;S.ce=cameBack?5:-1;S.cy=-1;S.done=cameBack?1:0;},27:()=>{S.day=16;S.rk=cameBack?1:0;S.done=cameBack?1:0;S.uv=0;}};
 /* Six steps (scene 26): the Bali example, one event of the deck's timeline per turn of the loop */
 function runCycle(from){S.ce=from;S.cy=-1;wake();if(calm.matches){S.ce=5;wake();return;}play(2900,()=>{S.ce++;wake();return S.ce<5;});}

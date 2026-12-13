@@ -1,4 +1,4 @@
-#sheet{position:fixed;top:0;right:0;bottom:56px;width:min(680px,54vw);z-index:3;background:var(--surface);display:flex;flex-direction:column;box-shadow:-4px 0 24px #04102433;font-size:16px}
+#sheet{position:fixed;top:0;right:0;bottom:44px;width:min(680px,54vw);z-index:3;background:var(--surface);display:flex;flex-direction:column;box-shadow:-4px 0 24px #04102433;font-size:16px}
 .tabs{flex:none;display:flex;align-items:center;border-bottom:1px solid var(--line);padding:6px 8px 6px 14px;gap:6px}
 .tb{display:flex;overflow-x:auto;flex:1;gap:2px;scrollbar-width:none}
 .tb button{flex:none;min-height:44px;padding:0 11px;border-radius:8px;font-size:15px;font-weight:500;color:var(--mute)}

@@ -98,3 +98,19 @@ input[type=range]::-moz-range-thumb{background:var(--navy)}
 /* landscape: keep the caption clear of the page header */
 .s:not(.gdcov):not(.fin) .cap{padding-top:74px}
 @media(max-width:819px){.s:not(.gdcov):not(.fin) .cap{padding-top:18px}}
+/* live, follower side: a single dot in the top right corner; the words stay for screen readers only */
+#live.view{position:fixed;top:6px;right:6px;z-index:6;width:28px;height:28px;padding:0;justify-content:center;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer}
+.locked #live.view{background:transparent;box-shadow:none}
+#live.view i{width:11px;height:11px;background:#e31e24;box-shadow:0 0 0 2px #fff,0 1px 4px #0b2d5b40;animation:none}
+#live.view.on i{background:var(--s0)}
+#live.view b{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* lab panel: the flags (Tutup malam, Stok habis, Ganjil-genap) always sit at the right end of the top row,
+   stacked when there are two, in both modes, so the panel never changes height */
+.lp-top{flex-wrap:nowrap}
+.lp-fl{margin-left:auto;flex-direction:column;flex-wrap:nowrap!important;align-items:flex-end;justify-content:center;gap:3px!important;min-width:0}
+.lp-fl span{padding:3px 9px;font-size:11.5px;white-space:nowrap}
+.lp-fl .r{background:var(--navy)}
+/* keep the corner free for the follower dot */
+#hud{right:46px}
+@media(max-width:819px){#hud{top:38px;right:8px}}
+#live.view{top:4px;right:4px}

@@ -134,7 +134,12 @@ function pull(k){const n=LEV[k][1].length,i=(levI(k)+1)%n;S.L[k]=k==='R'?17-i:i;
 let tlKey='';
 /* Disturb the system by hand (scene 2) */
 const BR={k:['Kapal terlambat sandar','pengiriman truk berkurang','stok SPBU menipis','warga khawatir','antrean memanjang'],t:['Pengiriman truk terhambat','stok SPBU menipis','warga khawatir','antrean memanjang'],w:['Isu kelangkaan BBM beredar','warga khawatir','antrean memanjang','stok menipis meski pengiriman normal']};
-function showBr(){press('#br [data-br]',b=>!!S.br&&b.dataset.br===S.br);$('#brt').innerHTML=S.br?BR[S.br].map((t,i)=>`<span class="${i<=S.bs?'on':''}">${esc(t)}</span>`).join(''):'';wake();}
+/* the chain text is rebuilt only when the disruption changes; the looping highlight just toggles classes,
+   so screen readers hear the chain once and the colours can fade */
+let brK=null;
+function showBr(){press('#br [data-br]',b=>!!S.br&&b.dataset.br===S.br);const el=$('#brt');
+  if(brK!==S.br){brK=S.br;el.innerHTML=S.br?BR[S.br].map(t=>`<span>${esc(t)}</span>`).join(''):'';}
+  const k=S.bt??S.bs;[...el.children].forEach((e,i)=>e.classList.toggle('on',i<=k));wake();}
 /* Cover → "Satu pulau, satu sistem": while the camera pulls back, the October case lights up point by point, then calms down */
 /* from the symptom the camera starts on to the cause it pulls back to */
 const MTG=[['spbu','Stok hanya 0,53 hari',0,-40],['spbu','Antrean 4–8 jam',0,28],['warga','Kabar "BBM habis" menyebar',0,-34],['truck','Pengiriman hanya 49%',0,-30],['ship','Kapal terlambat sandar · 11 Okt',0,-34],['pemda','Pembatasan baru berlaku 17 Okt',0,-30]];
@@ -145,7 +150,11 @@ function mtTick(){if(!mtOn)return;const t=(performance.now()-mtT)/1000,el=$('#mt
   const k=t<6.4?Math.max(0,Math.min(MTG.length,Math.floor((t-.9)/.65)+1)):-1;if(k!==S.mt){S.mt=k;wake();}
   $$('span',el).forEach((sp,i)=>{const x=MTG[i],p=api.project&&api.project(x[0]);const on=k>i&&t<6.1;sp.classList.toggle('on',on);if(p){const w=sp.offsetWidth/2+8,h=sp.offsetHeight/2+6,X=Math.max(w,Math.min(el.clientWidth-w,p[0]+x[2])),Y=Math.max(h,Math.min(el.clientHeight-h,p[1]+x[3]));sp.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) translate(-50%,-50%)`;}});
   if(t>7){mtOn=0;S.mt=-1;el.hidden=true;el.innerHTML='';document.body.classList.remove('mtg');wake();return;}requestAnimationFrame(mtTick);}
-function runBr(k){if(k)montage(0);halt();S.br=k;S.bs=0;showBr();if(!k)return;const n=BR[k].length-1;if(calm.matches){S.bs=n;showBr();}else play(1250,()=>{S.bs++;showBr();return S.bs<n;});}
+/* 3x the old pace (was 1250 ms per link). The island plays the chain once and stays there;
+   the highlight in the text keeps looping, holding the full chain briefly before it starts again */
+function runBr(k){if(k)montage(0);halt();S.br=k;S.bs=0;S.bt=0;showBr();if(!k)return;const n=BR[k].length-1;
+  if(calm.matches){S.bs=S.bt=n;showBr();return;}
+  let t=0;play(420,()=>{t++;if(S.bs<n)S.bs++;S.bt=Math.min(t%(n+4),n);showBr();return true;});}
 function showOpt(){press('#opt button',b=>+b.dataset.o===S.opt);wake();}
 function showClock(){press('#ksx button',b=>+b.dataset.ks===(S.ks||0));$$('.clock button').forEach(b=>{const i=+b.dataset.c;b.classList.toggle('on',i===S.step);b.classList.toggle('past',i<S.step);});wake();}
 function showMon(){$('#mond').textContent=MON[S.mon][0]+': '+MON[S.mon][1].toLowerCase().replace('bali','Bali');press('#mon button',b=>+b.dataset.mon===S.mon);wake();}

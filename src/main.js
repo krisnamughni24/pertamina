@@ -23,16 +23,16 @@ const GRPX=0;
 const KPI=[{v:'≤ 60',u:'menit',t:'waktu tunggu',w:'4–8 jam',a:8,s:4,b:1,q:'jam',la:'4–8 jam',lb:'≤ 60 menit'},{v:'≤ 7',u:'hari',t:'lama krisis',w:'13 hari',a:13,s:13,b:7,q:'hari',la:'13 hari',lb:'≤ 7 hari'},{v:'≤ 24',u:'jam',t:'usulan ke Pemda',w:'tidak tercatat',a:6,s:6,b:1,q:'hari',la:'±6 hari',lb:'≤ 24 jam'},{v:'≤ +16',u:'%',t:'penjualan puncak',w:'+35%',a:35,s:35,b:16,q:'1%',la:'+35%',lb:'≤ +16%'}];
 const FTXT=[['Malam hari. Belum ada tanda bahaya.','H+1 siang: tanda bahaya baru terbaca.','RAE baru diminta.','Antrean belum turun ke bawah kapasitas.','Usulan baru sampai ke Pemda.','Beban mulai turun.','Kembali ke titik awal setelah sekitar 6 hari.'],['19.00 Waspada: percakapan "BBM habis" 5 kali normal. 22.00: RAE diminta dari depot terdekat.','Krisis: beban 88% di 6 SPBU pusat kota. Kuota QR, usulan ke Pemda, lalu RAE tiba sore hari.','Beban turun di bawah ambang Krisis.','Waspada: beban di bawah 70%.','Normal: transaksi kembali biasa.','Normal, pantauan harian.','Normal, pantauan harian.']],FST=[1,2,2,1,0,0,0];
 const MON=[['Bulan 1','Pengesahan dan data'],['Bulan 2','Telaah dan simulasi meja'],['Bulan 3–5','Uji coba bayangan Bali, 3 bulan'],['Bulan 6','Revisi ambang'],['Setelahnya','Perluasan ke wilayah rawan']];
-const ACTS=[['Sistem',2],['Problem',5],['Strategy',3],['Simulasi',2],['Opportunity loss',1],['Keputusan',2]];
-const N=28,LINK=[['Kapal',4],['Data Oktober',24],['Antrean',8]];
+const ACTS=[['Sistem',2],['Problem',5],['Strategy',3],['Simulasi',3],['Opportunity loss',1],['Keputusan',2]];
+const N=29,LINK=[['Kapal',4],['Data Oktober',24],['Antrean',8]];
 /* Scenes shown, in the order of the outline. A scene's id is its place in the markup; the order on screen comes from KEEP
    (CSS order on each section), so scenes added later (ids 23+) can sit anywhere. Scenes not in KEEP are hidden. */
-const KEEP=[0,1,23,4,24,8,25,26,13,14,21,16,27,20,22],POS={};KEEP.forEach((k,p)=>POS[k]=p);const NV=KEEP.length;
+const KEEP=[0,1,23,4,24,8,25,26,13,14,21,16,28,27,20,22],POS={};KEEP.forEach((k,p)=>POS[k]=p);const NV=KEEP.length;
 document.querySelectorAll('.deck>.s').forEach((s,k)=>{s.classList.toggle('skip',!(k in POS));s.style.order=k in POS?POS[k]:99;});
 const snap=i=>KEEP.reduce((b,k)=>Math.abs(k-i)<Math.abs(b-i)?k:b,KEEP[0]),step=(i,d)=>KEEP[Math.max(0,Math.min(NV-1,POS[snap(i)]+d))];
 /* Speaker script: [seconds, text] */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const S={sh:0,tq:0,i:0,kpi:1,day:10,lv:[0,0,0,0,2,0,0],stage:2,d4:12,h:0,mode:0,focus:-1,ok:[0,0,0,0],opt:2,dd:17,step:0,mon:2,sheet:0,prot:1,last:-1,qa:0,safe:0,done:0,sel:null,L:null,br:'',bs:0};
+const S={sh:0,tq:0,fm:0,i:0,kpi:1,day:10,lv:[0,0,0,0,2,0,0],stage:2,d4:12,h:0,mode:0,focus:-1,ok:[0,0,0,0],opt:2,dd:17,step:0,mon:2,sheet:0,prot:1,last:-1,qa:0,safe:0,done:0,sel:null,L:null,br:'',bs:0};
 const bukti=i=>i===7;
 let wake=()=>poke();const api={home(){},card(){},fly(){},sun(){}};
 
@@ -81,7 +81,7 @@ $$('.cap h1,.cap h2').forEach(wsplit);
 /* Standar Grand Design: page header on every scene (? to the appendix slide that explains it, act, page) */
 const bk=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 /* which appendix slide explains each scene (Data Oktober follows its step); shared by "?" and Lampiran */
-const QS={0:2,1:6,23:5,4:3,24:[3,3,3,3,13,12],8:4,25:7,26:8,13:9,14:11,21:14,16:14,27:17,20:20,22:20};
+const QS={28:12,0:2,1:6,23:5,4:3,24:[3,3,3,3,13,12],8:4,25:7,26:8,13:9,14:11,21:14,16:14,27:17,20:20,22:20};
 const qsl=i=>{const v=QS[i];return (Array.isArray(v)?v[S.gs||0]:v)||2;};
 {let k=0;const sec=$$('.s');ACTS.forEach(([nm,n],a)=>{for(let j=0;j<n;j++,k++){const i=KEEP[k],c=i&&sec[i]&&sec[i].querySelector('.cap');if(!c)continue;
   const d=document.createElement('div');d.className='gdh';d.innerHTML=`<button class="qb" type="button" aria-label="Penjelasan di lampiran">?</button><span class="gdhl"><b>${String(a+1).padStart(2,'0')}</b>${nm}</span><span class="gdpn">${String(k+1).padStart(2,'0')}</span>`;c.prepend(d);}});}
@@ -213,6 +213,7 @@ const FLOW={
  1:{n:4,at:()=>Math.max(0,BRF.indexOf(S.br||'')),to:k=>tapq(`#br [data-br="${BRF[k]||S.br}"]`)},
  13:{n:5,at:()=>$$('.pre button').findIndex(b=>b.getAttribute('aria-pressed')==='true'),to:k=>{const b=$$('.pre button')[k];b&&b.click();}},
  8:{n:4,at:()=>S.tq||0,to:k=>tapq(`#tqx [data-tq="${k}"]`)},
+ 28:{n:4,at:()=>S.fm||0,to:k=>tapq(`#fmx [data-fm="${k||S.fm}"]`)},
  14:{n:4,at:()=>S.ks||0,to:k=>tapq(`#ksx [data-ks="${k}"]`)},
  16:{n:4,at:()=>!S.prot?0:1+(S.sv||0),to:k=>k<2?tapq(`#prot [data-v="${k}"]`):tapq(`#stage .e-kpi [data-s="${k-1}"]`)},
  20:{n:5,at:()=>{let a=0;while(a<4&&S.ok[a])a++;return a;},to:k=>$$('#dec input').forEach((c,i)=>{if(c.checked!==(i<k))c.click();})},
@@ -225,12 +226,13 @@ const ktCard=q=>$(`#stage .e-kt .ktc[data-q="${q}"]`);
 const next=()=>{if(S.i===23&&waiting()){const c=ktCard(Math.max(0,(S.kt||[]).findIndex(v=>!v)));if(c){c.click();return;}}if(waiting())return doAct();const f=FLOW[S.i],a=f&&f.at();if(f&&a<f.n-1){f.to(a+1);return;}go(step(S.i,1));};
 /* Back inside the October chart steps back one layer first (through its step button, so live viewers follow) */
 /* scene 8: more trucks on top of 12–16 Oct, absorbed as the real extra was */
+function fmShow(){press('#fmx button',b=>+b.dataset.fm===(S.fm||0));poke();wake();}
 function tqShow(){const q=S.tq||0,x=TQ[q],kept=Math.round(x*KEPT);press('#tqx button',b=>+b.dataset.tq===q);const r=$('#tqr');if(r)r.innerHTML=x?`<b>+${nf(x)} KL</b> kiriman → stok 16 Okt naik ±${nf(kept)} KL. <b>Antrean tetap.</b>`:`Aktual: kiriman ekstra <b>${nf(Math.round(XTRA))} KL</b>, stok hanya naik <b>${nf(STOCK[15]-STOCK[10])} KL</b>.`;poke();wake();}
 const stepBack=()=>{if(S.i===24&&(S.gs||0)>0){$(`#gsx [data-gs="${S.gs-1}"]`).click();return;}if(S.i===25&&(S.hw||0)>0){$(`#hwx [data-hw="${S.hw-1}"]`).click();return;}if(S.i===23&&(S.kt||[]).some(Boolean)){const c=ktCard((S.kt||[]).lastIndexOf(1));if(c){c.click();return;}}const f=FLOW[S.i],a=f&&f.at();if(f&&a>0){f.to(a-1);return;}if(ACT[S.i]&&S.i!==24&&S.i!==25&&acted()){undoAct();return;}go(step(S.i,-1));};
 const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr(cameBack?'w':'');},2:()=>S.day=3,3:()=>S.day=4,4:()=>{S.day=11;if(cameBack){S.sh=2;S.done=1;api.shipIn&&api.shipIn();return;}S.sh=0;api.shipSea&&api.shipSea();if(!lively()){S.sh=1;return;}let n=0;play(250,()=>{if(api.flying&&api.flying())return true;if(++n<5)return true;S.sh=1;api.fly();wake();return false;});},5:()=>S.day=3,6:()=>S.day=11,7:()=>S.day=12,8:()=>{S.day=12;S.tq=cameBack?3:0;S.done=cameBack?1:0;tqShow();},9:()=>S.day=16,10:()=>S.day=16,
  11:()=>{S.L={...LV0};showSim();S.day=16;},12:()=>{S.day=16;},13:()=>{S.day=11;const b=cameBack&&$$('.pre button')[4];S.lv=b?b.dataset.p.split(',').map(Number):[0,0,0,0,0,0,0];S.stage=b?detect(S.lv):0;S.safe=0;showStage();},14:()=>{S.day=4;S.ks=cameBack?3:0;runClock();},15:()=>{S.day=11;runClock();},16:()=>{S.day=16;S.prot=cameBack?1:0;S.sv=cameBack?2:0;showProt();},17:()=>{S.day=3;S.h=0;S.mode=0;runH();},
  18:()=>S.day=11,19:()=>{S.day=3;S.mon=2;showMon();},20:()=>{S.day=3;S.last=-1;const on=cameBack?1:0;S.ok=[on,on,on,on];$$('#dec input').forEach(c=>c.checked=!!on);show6();},21:()=>{LS.play=0;if(cameBack)labMode(2);else{LS.t=0;labMode(0);}},22:()=>S.day=11,
- 23:()=>{S.day=11;S.kt=cameBack?[1,1,1,1]:[0,0,0,0];S.done=cameBack?1:0;S.ktSeq=null;},24:()=>{S.day=16;S.gs=cameBack?5:0;S.done=cameBack?1:0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;S.hw=cameBack?2:0;S.done=cameBack?1:0;hwShow();},26:()=>{S.day=4;S.ce=cameBack?5:-1;S.cy=-1;S.done=cameBack?1:0;},27:()=>{S.day=16;S.rk=cameBack?1:0;S.done=cameBack?1:0;S.uv=0;}};
+ 23:()=>{S.day=11;S.kt=cameBack?[1,1,1,1]:[0,0,0,0];S.done=cameBack?1:0;S.ktSeq=null;},24:()=>{S.day=16;S.gs=cameBack?5:0;S.done=cameBack?1:0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;S.hw=cameBack?2:0;S.done=cameBack?1:0;hwShow();},26:()=>{S.day=4;S.ce=cameBack?5:-1;S.cy=-1;S.done=cameBack?1:0;},27:()=>{S.day=16;S.rk=cameBack?1:0;S.done=cameBack?1:0;S.uv=0;},28:()=>{S.day=16;S.fm=cameBack?3:0;fmShow();}};
 /* Six steps (scene 26): the Bali example, one event of the deck's timeline per turn of the loop */
 function runCycle(from){S.ce=from;S.cy=-1;wake();if(calm.matches){S.ce=5;wake();return;}play(2900,()=>{S.ce++;wake();return S.ce<5;});}
 function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(630,()=>{S.step++;showClock();return S.step<n;});}
@@ -239,8 +241,8 @@ function runH(){show4();play(1500,()=>{S.h++;show4();return S.h<6;});}
 /* Film: the story plays by itself, including the events and the controls. Any touch or key hands it back to the viewer */
 let film=0,ft=[];const tap_=s=>()=>{const e=$(s);if(!e)return;if(typeof e.click==='function')e.click();else e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));},later=(ms,f)=>ft.push(setTimeout(f,ms));
 const DEMO={1:[7800,'#br [data-br="k"]'],8:[5600,'#tqx [data-tq="1"]',8800,'#tqx [data-tq="2"]',12000,'#tqx [data-tq="3"]'],24:[6800,()=>gsGo(2),11600,()=>gsGo(3),16000,()=>gsGo(4),21000,()=>gsGo(5)],11:[4000,()=>{S.L={...LV0,ship:2};showSim();replay(10);},13500,()=>{S.L={...LV0,extra:1};showSim();replay(6);}],12:[500,'#opt [data-o="0"]',5000,'#opt [data-o="1"]',9500,'#opt [data-o="2"]'],13:[2000,'.pre button:nth-child(2)',4800,'.pre button:nth-child(3)',7600,'.pre button:nth-child(4)',10400,'.pre button:nth-child(5)'],9:[],16:[300,'#prot [data-v="0"]',8000,'#prot [data-v="1"]',15000,'.e-kpi [data-s="1"]',20000,'.e-kpi [data-s="2"]',25000,'.e-kpi [data-s="2"]'],17:[11500,'.md [data-m="1"]'],18:[2500,'.e-qa .qc:nth-child(1) .qq',9000,'.e-qa .qc:nth-child(4) .qq'],19:[5000,'.e-plan [data-st="1"]',9000,'.e-plan [data-st="0"]'],20:[2000,'#k1',4600,'#k2',7200,'#k3',9800,'#k4'],21:[800,()=>{labMode(0);LS.t=0;labPlay(1);},14000,()=>{labMode(1);LS.t=0;labPlay(1);},29000,()=>labMode(2)],
- 14:[6000,'#ksx [data-ks="1"]',12000,'#ksx [data-ks="2"]',18000,'#ksx [data-ks="3"]'],25:[4500,'.e-hmw [data-hm="0"]',7500,'.e-hmw [data-hm="1"]',10000,()=>hwGo(2),12000,'.e-hmw [data-hm="0"]'],26:[18600,'.e-cycle [data-cs="1"]'],27:[]},
- LEN_={1:17,4:14,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:24,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:27,25:15,26:21,27:15};
+ 14:[6000,'#ksx [data-ks="1"]',12000,'#ksx [data-ks="2"]',18000,'#ksx [data-ks="3"]'],25:[4500,'.e-hmw [data-hm="0"]',7500,'.e-hmw [data-hm="1"]',10000,()=>hwGo(2),12000,'.e-hmw [data-hm="0"]'],26:[18600,'.e-cycle [data-cs="1"]'],27:[],28:[2600,'#fmx [data-fm="1"]',7600,'#fmx [data-fm="2"]',12400,'#fmx [data-fm="3"]']},
+ LEN_={1:17,4:14,5:17,3:15,7:15,8:16,9:15,10:15,11:27,12:15,13:14,14:24,15:15,16:30,17:24,18:14,19:12,20:15,21:44,22:14,23:16,24:27,25:15,26:21,27:15,28:17};
 function plan(){ft.forEach(clearTimeout);ft=[];if(!film)return;const i=S.i,d=DEMO[i]||[];let t=(LEN_[i]||Math.min(13,5+$$('.s')[i].querySelector('.cap').textContent.split(/\s+/).length/7))*1000;
   if(ACT[i])later(i===4?7600:2600,doAct);if(i===20)$$('#dec input').forEach(c=>c.checked&&c.click());
   for(let k=0;k<d.length;k+=2)later(d[k],typeof d[k+1]==='string'?tap_(d[k+1]):d[k+1]);
@@ -328,7 +330,7 @@ $$('#lev button').forEach(b=>b.onclick=()=>pull(b.dataset.lev));$('#rst').onclic
 $$('[data-act]').forEach(b=>b.onclick=doAct);$$('#br [data-br]').forEach(b=>b.onclick=()=>runBr(S.br===b.dataset.br?'':b.dataset.br));   /* second click on the same disruption undoes it */
 $$('#opt button').forEach(b=>b.onclick=()=>{S.opt=+b.dataset.o;showOpt();});
 $$('.clock button').forEach(b=>b.onclick=()=>{halt();S.step=+b.dataset.c;showClock();});$$('.replay').forEach(b=>b.onclick=runClock);
-$$('#gsx [data-gs]').forEach(b=>b.onclick=()=>gsGo(+b.dataset.gs));$$('#hwx [data-hw]').forEach(b=>b.onclick=()=>hwGo(+b.dataset.hw));$$('#tqx [data-tq]').forEach(b=>b.onclick=()=>{S.tq=+b.dataset.tq;tqShow();});$$('#ksx [data-ks]').forEach(b=>b.onclick=()=>{S.ks=+b.dataset.ks;runClock();});
+$$('#gsx [data-gs]').forEach(b=>b.onclick=()=>gsGo(+b.dataset.gs));$$('#hwx [data-hw]').forEach(b=>b.onclick=()=>hwGo(+b.dataset.hw));$$('#tqx [data-tq]').forEach(b=>b.onclick=()=>{S.tq=+b.dataset.tq;tqShow();});$$('#ksx [data-ks]').forEach(b=>b.onclick=()=>{S.ks=+b.dataset.ks;runClock();});$$('#fmx [data-fm]').forEach(b=>b.onclick=()=>{const v=+b.dataset.fm;S.fm=S.fm===v?0:v;fmShow();});   /* second click on the same view goes back a step */
 $$('#prot button').forEach(b=>b.onclick=()=>{S.prot=+b.dataset.v;S.sv=0;showProt();});$$('.qa details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(d.open){S.qa=i;wake();}}));
 $('#hh').oninput=e=>{halt();S.h=+e.target.value;show4();};$('#p4').onclick=()=>{S.h=0;runH();};
 $$('#mon button').forEach(b=>b.onclick=()=>{S.mon=+b.dataset.mon;showMon();});
@@ -344,7 +346,7 @@ $('#c2').onclick=e=>{halt();S.h=$('#c2')._x(e.offsetX);show4();};
 /* Sky per scene: [light sky, light glow, dark sky, dark glow, sun tint, warmth] */
 const MOOD={dawn:['#f4dccb','#fdf0e4','#15152f','#33244a',0xffe0cc],calm:['#c6e2eb','#e9f6f9','#06182a','#0f3350',0xffffff],pale:['#e7e6cd','#f8f6e4','#12190f','#2b321d',0xfff3cf],cold:['#c2cfd9','#e6edf2','#0a121c','#1c2c3d',0xe9f0ff],heat:['#f3cdb8','#fceadf','#260f14','#4d1e1d',0xffd6c2],turn:['#bde5dc','#e8f8f3','#04211f','#0b433c',0xf4fffc],deep:['#0b2d5b','#15437f','#05122b','#10305a',0xffffff]};
 for(const k in MOOD){MOOD[k][0]=MOOD[k][1]='#ffffff';MOOD[k][4]=0xffffff;}
-const SKY=['dawn','calm','pale','pale','cold','cold','calm','heat','cold','deep','turn','calm','calm','calm','pale','turn','calm','heat','cold','pale','calm','turn','dawn','pale','cold','calm','calm','heat'];
+const SKY=['dawn','calm','pale','pale','cold','cold','calm','heat','cold','deep','turn','calm','calm','calm','pale','turn','calm','heat','cold','pale','calm','turn','dawn','pale','cold','calm','calm','heat','calm'];
 const sky=()=>{const m=MOOD[SKY[S.i]],d=isDark()?2:0;root.style.setProperty('--sky',m[d]);root.style.setProperty('--glow',m[d+1]);document.body.classList.toggle('heli',[0,22].includes(S.i));};
 
 @@STAGE@@

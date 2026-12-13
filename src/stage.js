@@ -1,7 +1,7 @@
 var pk=0;function poke(){if(!pk)pk=requestAnimationFrame(()=>{pk=0;if(typeof envSync==='function')envSync();});}
 /* ---------------- Stage: every topic gets its own environment; the island is kept for the field ---------------- */
-const ENV=['map','map','data','data','map','data','talk','photo','line','time','map','sim','loop','panel','card','card','kpi','city','qa','plan','sign','map','map','kt','line','hmw','cycle','risk'];
-const ANCH={2:'truck',3:'spbu',5:'spbu',6:'warga',7:'spbu',8:'spbu',9:'hq',11:'spbu',12:'spbu',13:'hq',14:'hq',15:'hq',16:'spbu',17:'spbu',18:'hq',19:'hq',20:'pemda',21:'spbu',23:'hq',24:'spbu',25:'hq',26:'hq',27:'spbu'};
+const ENV=['map','map','data','data','map','data','talk','photo','line','time','map','sim','loop','panel','card','card','kpi','city','qa','plan','sign','map','map','kt','line','hmw','cycle','risk','fomo'];
+const ANCH={2:'truck',3:'spbu',5:'spbu',6:'warga',7:'spbu',8:'spbu',9:'hq',11:'spbu',12:'spbu',13:'hq',14:'hq',15:'hq',16:'spbu',17:'spbu',18:'hq',19:'hq',20:'pemda',21:'spbu',23:'hq',24:'spbu',25:'hq',26:'hq',27:'spbu',28:'spbu'};
 const stg=$('#stage'),pring=$('#pring'),VW=$$('.view'),EV={};let envOn='map',pz=0,pg=0,pRaf=0,pT=0,pO=[0,0],envAt=-1;
 const el_=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 const vb=i=>{const v=VW[i],p=v.parentElement;return[v.offsetParent===p?v.offsetLeft:v.offsetLeft-p.offsetLeft,v.offsetTop,v.offsetWidth,v.offsetHeight];};
@@ -448,6 +448,30 @@ const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${OLI[k]}</svg>`;
 /* before: deck figures; after: the simulated 2.0 million hours at the same rates (deck: Rp24–43 billion) */
 const OLA={lo:47,hi:82,h:'3,9 juta jam',l:'1,1 juta liter',ht:'= Rp36–72 miliar waktu yang hilang',lt:'= Rp11 miliar ikut terbakar',bb:10.9,t0:36.3,t1:72.2},
  OLB={lo:24,hi:43,h:'2,0 juta jam',l:'0,6 juta liter',ht:'turun 48% dengan protokol',lt:'turun 48% dengan protokol',bb:5.6,t0:18.6,t1:37};
+/* FOMO city (illustrative, deck slide 12): 40 stations, a viral "BBM akan habis", depot stock fine.
+   Service load at the city-centre stations, H0..H+6; without the protocol it peaks at 125%, with it at 90%. */
+const FM={a:[75,115,125,118,105,90,75],b:[75,90,78,66,60,58,58]};
+function fomoRoom(){
+  const el=el_('div','env e-fm'),W=640,H=360,L=46,R=92,T=18,B=40,X=i=>L+18+i*(W-L-R-36)/6,Y=v=>T+(140-v)/100*(H-T-B),
+    pts=a=>a.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' '),dots=(a,c)=>a.map((v,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4.5" class="${c}"/>`).join('');
+  el.innerHTML=`<p class="kick">Beban layanan SPBU pusat kota (%) · ilustrasi</p>
+   <div class="fmc"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Beban layanan SPBU pusat kota, H0 sampai H+6: tanpa protokol puncak 125%, dengan protokol puncak 90%">
+    ${[40,60,80,100,120,140].map(v=>`<line class="fgl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="fax" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')}
+    ${FM.a.map((_,i)=>`<text class="fax" x="${X(i)}" y="${H-14}" text-anchor="middle">H${i?'+'+i:'0'}</text>`).join('')}
+    <line class="fth k" x1="${L}" x2="${W-R}" y1="${Y(85)}" y2="${Y(85)}"/><text class="ftl k" x="${W-R+8}" y="${Y(85)+5}">Krisis 85%</text>
+    <line class="fth d" x1="${L}" x2="${W-R}" y1="${Y(100)}" y2="${Y(100)}"/><text class="ftl d" x="${W-R+8}" y="${Y(100)+5}">Darurat 100%</text>
+    <g class="fa"><polyline points="${pts(FM.a)}"/>${dots(FM.a,'pa')}<text class="fpk a" x="${X(2)}" y="${Y(125)-14}" text-anchor="middle">125%</text></g>
+    <g class="fb"><polyline points="${pts(FM.b)}"/>${dots(FM.b,'pb')}<text class="fpk b" x="${X(1)}" y="${Y(90)-14}" text-anchor="middle">90%</text>
+     <line class="fnl" x1="${X(1)}" x2="${X(1)}" y1="${Y(90)+8}" y2="${Y(50)}"/><text class="fnt" x="${X(1)+8}" y="${Y(50)+4}">H+1 Krisis: pesan resmi, kuota QR</text></g>
+    <circle class="f0" cx="${X(0)}" cy="${Y(75)}" r="5.5"/></svg>
+    <p class="fmm" aria-hidden="true"><small>Diteruskan berkali-kali</small><b>BBM AKAN HABIS. ISI PENUH SEKARANG!</b></p></div>
+   <div class="fmr"><p><small></small><b></b></p><p><small></small><b></b></p></div>`;
+  const T0=[['Stok depot','cukup',''],['Pemicu','pesan viral','r']],TS=[T0,[['Beban puncak','125%','r'],['Lama gangguan','±6 hari','r']],[['Beban puncak','90%',''],['Lama gangguan','±3 hari','']],[['Beban puncak','125% → 90%',''],['Lama gangguan','±6 → ±3 hari','']]];
+  let at=-1;
+  return{el,enter(){at=-1;},sync(){const f=S.fm||0;if(f===at)return;const was=at;at=f;el.dataset.fm=f;
+    $$('.fmr p',el).forEach((p,k)=>{const t=TS[f][k];$('small',p).textContent=t[0];$('b',p).textContent=t[1];p.classList.toggle('r',!!t[2]);});
+    if(f===1&&was!==3)drawIn($('.fa polyline',el));if(f===2&&was<2)drawIn($('.fb polyline',el));}};}
+
 function riskRoom(){
   const el=el_('div','env e-ol');
   el.innerHTML=`<section class="olh"><small class="kick">Ditanggung masyarakat · 12–17 Okt</small>
@@ -468,4 +492,4 @@ function riskRoom(){
     $('.rh',el).textContent=D.h;$('.rl',el).textContent=D.l;$('.rht',el).textContent=D.ht;$('.rlt',el).textContent=D.lt;tween([D.lo,D.hi],first?1100:900);}};}
 
 @@LAB@@
-const ROOM={data:()=>chartRoom(0),sim:()=>chartRoom(1),talk:talkRoom,photo:photoRoom,loop:loopRoom,time:timeRoom,panel:panelRoom,card:cardRoom,kpi:kpiRoom,city:cityRoom,qa:qaRoom,plan:planRoom,sign:signRoom,kt:ktRoom,line:lineRoom,hmw:hmwRoom,cycle:cycleRoom,risk:riskRoom};
+const ROOM={data:()=>chartRoom(0),sim:()=>chartRoom(1),talk:talkRoom,photo:photoRoom,loop:loopRoom,time:timeRoom,panel:panelRoom,card:cardRoom,kpi:kpiRoom,city:cityRoom,qa:qaRoom,plan:planRoom,sign:signRoom,kt:ktRoom,line:lineRoom,hmw:hmwRoom,cycle:cycleRoom,risk:riskRoom,fomo:fomoRoom};

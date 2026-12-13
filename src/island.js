@@ -282,4 +282,5 @@ const CAMS=[CLOSE,SYS,C(42,-10,25,14,4),C(19,-7,40,26,6,42),()=>[C(69,-21,26,18,
 ()=>[C(13,-6,20,16,6),C(34,5,20,12,8),C(28,-22,20,14,6),C(13,-9,26,20,6),C(13.5,-8.5,34,30,6),C(37.5,7,22,14,8)][S.qa],()=>[C(37,6,24,16,8),C(26,-1,50,30,7,42),C(13,-9,32,26,7),C(33,4,18,10,8),C(0,4,330,170,4,60,.62)][S.mon],()=>S.last<0?SYS:[C(35,5.5,22,15,8),C(6,1,50,38,7,42),HELI,C(33,-9,36,40,7,42)][S.last],C(9,-5,30,24,6),C(8,-4,176,104,4,54,.74)];
 /* rooms added later (23 Kepner-Tregoe, 24 stock line, 25 How Might We, 26 six steps, 27 risk): the field behind them during the portal */
 CAMS.push(SYS,CAMS[5],CAMS[13],CAMS[13],CAMS[16]);
+CAMS.push(CAMS[16]);   /* 28 FOMO city: a data room, the island waits as for scene 16 */
 const camNow=i=>typeof CAMS[i]==='function'?CAMS[i]():CAMS[i];

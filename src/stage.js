@@ -4,7 +4,7 @@ const ENV=['map','map','data','data','map','data','talk','photo','line','time','
 const ANCH={2:'truck',3:'spbu',5:'spbu',6:'warga',7:'spbu',8:'spbu',9:'hq',11:'spbu',12:'spbu',13:'hq',14:'hq',15:'hq',16:'spbu',17:'spbu',18:'hq',19:'hq',20:'pemda',21:'spbu',23:'hq',24:'spbu',25:'hq',26:'hq',27:'spbu'};
 const stg=$('#stage'),pring=$('#pring'),VW=$$('.view'),EV={};let envOn='map',pz=0,pg=0,pRaf=0,pT=0,pO=[0,0],envAt=-1;
 const el_=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
-const vb=i=>{const v=VW[i],p=v.parentElement;return[v.offsetLeft-p.offsetLeft,v.offsetTop,v.offsetWidth,v.offsetHeight];};
+const vb=i=>{const v=VW[i],p=v.parentElement;return[v.offsetParent===p?v.offsetLeft:v.offsetLeft-p.offsetLeft,v.offsetTop,v.offsetWidth,v.offsetHeight];};
 const sg_=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
 
 /* A loop that runs only while the environment on screen asks for it */

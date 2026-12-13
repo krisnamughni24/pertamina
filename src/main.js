@@ -75,7 +75,18 @@ const LEV={ship:['Kapal',['tepat waktu','telat 1 hari','telat 2 hari'],10],rumor
 const levI=k=>k==='R'?17-S.L.R:S.L[k],levT=k=>LEV[k][1][levI(k)];
 /* Story events: the presenter or the audience sets each one off */
 const ACT={2:'Jalankan 4 Oktober',3:'Putar seminggu',4:'Sandarkan kapal',5:'Buka SPBU hari itu',6:'Lanjut ke 12 Oktober',7:'Biarkan orang mengisi penuh',8:'Coba tambah truk',9:'Ulang dengan protokol',10:'Berlakukan pembatasan',23:'Lihat kenyataannya',24:'Gali lebih dalam',25:'Rumuskan pertanyaan',26:'Putar contoh Bali',27:'Terapkan protokol'};
-$$('.cap h1,.cap h2').forEach(h=>{const w=h.innerHTML.trim().split(/ +/);h.innerHTML=w.map((t,i)=>`<span class="w" style="--i:${i}">${t}</span>`).join(' ');});
+/* titles: one span per word for the entrance; a bold keyword (<b>) stays one unit */
+const wsplit=h=>{let i=0;const o=[],e=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');[...h.childNodes].forEach(n=>{if(n.nodeType===3)n.textContent.split(/( +)/).forEach(t=>{if(!t)return;o.push(/^ +$/.test(t)?' ':`<span class="w" style="--i:${i++}">${e(t)}</span>`);});else o.push(`<span class="w" style="--i:${i++}">${n.outerHTML}</span>`);});h.innerHTML=o.join('').trim();};
+$$('.cap h1,.cap h2').forEach(wsplit);
+/* Standar Grand Design: page header on every scene (? to the appendix slide that explains it, act, page) */
+const bk=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+/* which appendix slide explains each scene (Data Oktober follows its step); shared by "?" and Lampiran */
+const QS={0:2,1:6,23:5,4:3,24:[3,3,3,3,13,12],8:4,25:7,26:8,13:9,14:11,21:14,16:14,27:17,20:20,22:20};
+const qsl=i=>{const v=QS[i];return (Array.isArray(v)?v[S.gs||0]:v)||2;};
+{let k=0;const sec=$$('.s');ACTS.forEach(([nm,n],a)=>{for(let j=0;j<n;j++,k++){const i=KEEP[k],c=i&&sec[i]&&sec[i].querySelector('.cap');if(!c)continue;
+  const d=document.createElement('div');d.className='gdh';d.innerHTML=`<button class="qb" type="button" aria-label="Penjelasan di lampiran">?</button><span class="gdhl"><b>${String(a+1).padStart(2,'0')}</b>${nm}</span><span class="gdpn">${String(k+1).padStart(2,'0')}</span>`;c.prepend(d);}});}
+$$('.qb').forEach(b=>b.onclick=()=>sheet(qsl(S.i)));
+function qset(){const n=qsl(S.i);let t='';try{t=SVT[n-1]||'';}catch(e){}$$('.qb').forEach(b=>{b.title=`Lampiran ${n}${t?': '+t:''}`;b.setAttribute('aria-label',`Penjelasan di lampiran, slide ${n}${t?': '+t:''}`);});}
 $$('.cap').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));$$('.late').forEach(c=>[...c.children].forEach((e,i)=>e.style.setProperty('--d',i)));
 /* Static lists */
 $('#kpis').innerHTML=KPI.map(k=>`<div class="kpi"><p class="num">${k.v}<small>${k.u}</small></p><span>${k.t}</span><span class="was">Bali: ${k.w}</span></div>`).join('');
@@ -180,16 +191,16 @@ function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});if(S.i===24){gsG
 /* Chart scene (24): [when, headline, line, numbers] per step, and the button that opens the next step */
 /* October in one chart, six short steps; the speaker tells the rest */
 /* chronological: the month is revealed up to 14 Okt, then 16 Okt, then 22 Okt; steps 5-6 look back */
-const GSX=[['Stok SPBU Bali · 1–14 Oktober','Stok turun dua minggu.','',[]],
- ['Sales in dan sales out','Pasokan pulih sejak 12 Oktober.','Stok tetap rendah.',[]],
- ['13–16 Oktober','Panic buying.','',[]],
- ['17 Oktober','Pembatasan baru berlaku.','Setelah panic buying. Stok kembali naik.',[]],
- ['4–10 Oktober','Tanda sudah ada.','Kiriman 59% dan 49%. Tujuh hari tanpa tindakan.',[]],
- ['11–17 Oktober','Minggu keputusan.','Akar masalah: keputusan tanpa pemicu terukur.',[]]],
+const GSX=[['Stok SPBU Bali · 1–14 Oktober','Stok turun **dua minggu**.','',[]],
+ ['Sales in dan sales out','Pasokan **pulih** sejak 12 Oktober.','Stok tetap rendah.',[]],
+ ['13–16 Oktober','**Panic buying**.','',[]],
+ ['17 Oktober','Pembatasan **baru berlaku**.','Setelah panic buying. Stok kembali naik.',[]],
+ ['4–10 Oktober','Tanda **sudah ada**.','Kiriman 59% dan 49%. Tujuh hari tanpa tindakan.',[]],
+ ['11–17 Oktober','Minggu **keputusan**.','Akar masalah: keputusan tanpa pemicu terukur.',[]]],
  GSB=['Munculkan sales','Tandai panic buying','Lihat pembatasan','Lihat tandanya','Minggu keputusan'];
-function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').textContent=x[1];$('#gsp').textContent=x[2];$('#gsp').hidden=!x[2];
+function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').innerHTML=bk(x[1]);$('#gsp').textContent=x[2];$('#gsp').hidden=!x[2];
   const f=$('#gsf');f.className='flows'+(x[3].length>2?' f3':'');f.innerHTML=x[3].map(n=>`<p><b>${n[0]}</b><span>${n[1]}</span></p>`).join('');f.hidden=!x[3].length;$$('b',f).forEach(count);
-  const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=5;press('#gsx button',e=>+e.dataset.gs===g);}
+  const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=5;press('#gsx button',e=>+e.dataset.gs===g);qset();}
 /* scene 25: what is seen, then the two questions, then the answers */
 const HWB=['Rumuskan pertanyaan','Lihat jawaban'];
 function hwShow(){const g=S.hw||0,b=$('#hwb');if(!b)return;b.textContent=HWB[g]||'';b.hidden=g>=2;press('#hwx button',e=>+e.dataset.hw===g);}
@@ -257,7 +268,7 @@ function mark(i){
   $$('#acts button').forEach((b,k)=>{KEEP[k]===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.classList.toggle('done',k<POS[i]);});
   let k=0;const p=POS[i];$$('#acts div').forEach((d,a)=>{d.classList.toggle('cur',p>=k&&p<k+ACTS[a][1]);k+=ACTS[a][1];});
   $('#prev').disabled=!POS[i];$('#nextb').disabled=POS[i]===NV-1;$$('.s').forEach((s,k)=>s.inert=k!==i);
-  sky();try{history.replaceState(null,'',i?'#adegan-'+(POS[i]+1):location.pathname+location.search);}catch(e){}
+  sky();qset();try{history.replaceState(null,'',i?'#adegan-'+(POS[i]+1):location.pathname+location.search);}catch(e){}
   wake();
 }
 deck.addEventListener('scroll',()=>{wake();if(!cin&&CL){const t=deck.scrollLeft/deck.clientWidth;if(t>0&&t<1&&S.i<=1&&lively()){cloud(Math.pow(Math.sin(Math.PI*t),1.3),t>.5?1:0);api.road&&api.road.dive(SS(t*1.8));}else if(!CL.hidden){cloud(0,1);api.road&&api.road.dive(0);}}if(performance.now()>quiet){const i=KEEP[Math.max(0,Math.min(NV-1,Math.round(deck.scrollLeft/deck.clientWidth)))];if(i!==S.i){sheet(0);mark(i);}}},{passive:true});
@@ -279,8 +290,8 @@ function svShow(n){const im=$('#svi');if(im.dataset.n!=n){im.dataset.n=n;im.src=
     if(z)requestAnimationFrame(()=>{sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2;});});
   sc.addEventListener('pointerdown',e=>{x0=sc.classList.contains('z')||e.pointerType==='mouse'?null:e.clientX;y0=e.clientY;});
   sc.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))sheet(S.sheet+(dx<0?1:-1)||1);});}
-$('#lb').onclick=()=>sheet(S.sheet?0:S.i===24?[3,3,3,3,13,12][S.gs||0]:[1,2,3,3,3,13,4,3,4,12,3,14,12,9,11,11,14,12,16,20,20,14,2,5,3,7,8,17][S.i]);$('#sx').onclick=()=>sheet(0);
-document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e.target.closest('.cap button,.cap summary,.cap label')){S.sel=null;api.card();api.home();}const t=e.target.closest('[data-step],[data-sheet],[data-p],[data-m],.next24');if(!t)return;const d=t.dataset;
+$('#lb').onclick=()=>sheet(S.sheet?0:qsl(S.i));$('#sx').onclick=()=>sheet(0);
+document.addEventListener('click',e=>{if([12,14,15,18,19,20,21].includes(S.i)&&e.target.closest('.cap button:not(.qb),.cap summary,.cap label')){S.sel=null;api.card();api.home();}const t=e.target.closest('[data-step],[data-sheet],[data-p],[data-m],.next24');if(!t)return;const d=t.dataset;
   if(d.step)sheet(0),go(+d.step);else if(d.sheet)sheet(+d.sheet);
   else if(d.p){S.lv=d.p.split(',').map(Number);S.stage=detect(S.lv);S.safe=0;showStage();}
   else if(d.m){S.mode=+d.m;S.i===17&&!S.sheet?(S.h=0,runH()):show4();}
@@ -316,6 +327,7 @@ $('#c2').onclick=e=>{halt();S.h=$('#c2')._x(e.offsetX);show4();};
 
 /* Sky per scene: [light sky, light glow, dark sky, dark glow, sun tint, warmth] */
 const MOOD={dawn:['#f4dccb','#fdf0e4','#15152f','#33244a',0xffe0cc],calm:['#c6e2eb','#e9f6f9','#06182a','#0f3350',0xffffff],pale:['#e7e6cd','#f8f6e4','#12190f','#2b321d',0xfff3cf],cold:['#c2cfd9','#e6edf2','#0a121c','#1c2c3d',0xe9f0ff],heat:['#f3cdb8','#fceadf','#260f14','#4d1e1d',0xffd6c2],turn:['#bde5dc','#e8f8f3','#04211f','#0b433c',0xf4fffc],deep:['#0b2d5b','#15437f','#05122b','#10305a',0xffffff]};
+for(const k in MOOD){MOOD[k][0]=MOOD[k][1]='#ffffff';MOOD[k][4]=0xffffff;}
 const SKY=['dawn','calm','pale','pale','cold','cold','calm','heat','cold','deep','turn','calm','calm','calm','pale','turn','calm','heat','cold','pale','calm','turn','dawn','pale','cold','calm','calm','heat'];
 const sky=()=>{const m=MOOD[SKY[S.i]],d=isDark()?2:0;root.style.setProperty('--sky',m[d]);root.style.setProperty('--glow',m[d+1]);document.body.classList.toggle('heli',[0,22].includes(S.i));};
 

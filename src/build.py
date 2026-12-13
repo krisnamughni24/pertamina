@@ -17,11 +17,11 @@ m=m.rstrip();assert m.endswith('}');m=m[:-1]+open('live.js').read().replace('@@L
 m=m.replace('const GRPX=0;\n','').replace("const bukti=i=>i===7;\n",'')
 open('app.js','w').write(m)  # intermediate, git-ignored
 subprocess.run(['python3','mk_sheet.py'],check=True)
-h=open('head.html').read().replace('</head>','<style>\n'+open('stage.css').read()+'</style>\n</head>',1).replace('@@LOGO@@',base64.b64encode(open('assets/logo.webp','rb').read()).decode())
+h=open('head.html').read().replace('</head>','<style>\n'+open('stage.css').read()+'</style>\n</head>',1).replace('@@LOGO@@',base64.b64encode(open('assets/logo3.webp','rb').read()).decode()).replace('@@CONTOUR@@',base64.b64encode(open('assets/contour.svg','rb').read()).decode())
 sh=open('sheet.html').read(); k='<button class="t" id="nb"'; assert sh.count(k)==1
 import viewer; sh=viewer.apply(sh); m=m.replace('const SVT=0;',viewer.JS,1)
 sh=sh.replace(k,'<button id="film" aria-pressed="false" aria-label="Putar sebagai film"><svg viewBox="0 0 24 24"><path class="a" d="M7 5l12 7-12 7z" fill="currentColor"/><path class="b" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>\n'+k)
 import re as _re; sh=_re.sub(r'<button class="t" id="nb".*?</button>\n?','',sh,count=1,flags=_re.S).replace('<div id="note" hidden></div>\n','',1); assert 'id="nb"' not in sh and 'id="note"' not in sh
 from fxcss import fx_css
-open('../index.html','w').write(fx_css(h+sh+'<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>\n'+m+'</script>\n</body>\n</html>\n'))
+open('../index.html','w').write(fx_css(h+sh+'<style>\n'+open('gd.css').read()+'</style>\n'+'<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>\n'+m+'</script>\n</body>\n</html>\n'))
 print(subprocess.run(['node','--check','app.js'],capture_output=True,text=True).stderr[:800] or 'ok')

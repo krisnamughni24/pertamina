@@ -1,0 +1,100 @@
+/* Standar Grand Design Lintas Media v1.0 (Des 2026), applied to the pitch.
+   Identity: Jost for titles, numbers and labels; Libre Franklin for reading. Navy, red, grey, white.
+   Status colours only for a status, always with its name. Titles thin with one bold keyword.
+   Red only as a small marker: a short bar under the cover title, a small square before the page label.
+   Corner stripes (logo colours) only on the opening field. White, calm background; no tilt, no bounce. */
+:root{--s2:#e8731a;--gdb:#0068b8;--gdg:#a8c028;--gdr:#e81828;--hair:#d5dae1}
+body,html.fx #frame{background:var(--sky)}
+h1 b,h2 b,.cap h1 b,.cap h2 b{font-weight:650;color:var(--ink)}
+
+/* label above the title: small red spaced capitals (as "INFORMASI STOK RESMI") */
+.when{font:600 13.5px/1.25 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.cap h2{font-size:clamp(28px,3.3vw,58px);line-height:1.08}
+.lead{font-size:clamp(17px,1.45vw,22px)}
+.cap{font-size:18px}
+.cap .src{font-size:13px}
+
+/* buttons: navy leads, red stays a marker */
+.btn{background:var(--navy);border-radius:8px}
+.btn:hover{background:#0a2550}
+.btn.alt{box-shadow:inset 0 0 0 1.5px #b9c1cc}
+.chips button,.gdots button{box-shadow:inset 0 0 0 1.5px #c3cad4}
+input[type=range]::-webkit-slider-thumb{background:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+input[type=range]::-moz-range-thumb{background:var(--navy)}
+
+/* motion: straight, short, eased out; nothing tilts, bounces or keeps pulsing */
+@keyframes rise{from{opacity:0;translate:-14px 0}}
+@keyframes word{from{opacity:0;translate:-.35em 0}}
+.fresh .cap>*{animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+.fresh .w{animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+.s:not(.wait) .late>*{animation-duration:.45s}
+#mtg span{scale:1;translate:-8px 0;transition:opacity .3s,translate .4s cubic-bezier(.2,.7,.3,1)}#mtg span.on{translate:0 0}
+#mtg i{animation:none}
+
+/* page header: "?" to the appendix, red square, act number and name, page number, hairline */
+.s{position:relative}
+.gdh{position:absolute;z-index:2;top:20px;left:max(4vw,20px);width:calc(42% - max(4vw,20px) - 12px);display:flex;align-items:center;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--hair);font:500 12.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);pointer-events:auto}
+.gdh .gdhl{display:flex;align-items:center;gap:9px;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.gdh .gdhl::before{content:"";flex:none;width:8px;height:8px;background:#e31e24}
+.gdh .gdhl b{font-weight:600;color:var(--ink)}
+.gdh .gdpn{flex:none;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.qb{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy);font:600 16px/1 Jost,sans-serif;letter-spacing:0;text-transform:none;transition:background .2s,color .2s}
+.qb:hover,.qb:focus-visible{background:var(--navy);color:#fff}
+.fresh .cap>.gdh{animation:none}
+.cine .gdh,.sheeted .gdh{opacity:0;pointer-events:none}
+.s.gdcov .gdh{display:none}
+/* over the map (closing), the header sits on the card */
+.fin .gdh{position:static;width:auto;margin-bottom:-2px}
+
+/* cover = "slide judul": white field with contours, logos top left, corner stripes, thin-bold title,
+   short red bar, status strip with names. The road keeps running in the open part on the right. */
+.s.gdcov{grid-template-columns:minmax(0,52%) minmax(0,1fr)}
+.gdcov .gdf{position:absolute;inset:0 auto 0 0;width:58%;background:#fff;clip-path:polygon(0 0,100% 0,84% 100%,0 100%);pointer-events:none}
+.gdcov .gdf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.gdcov .gds{position:absolute;top:0;right:0;width:200px;height:200px;pointer-events:none;z-index:1}
+.s.gdcov .cap{position:relative;align-self:stretch;display:flex;flex-direction:column;gap:14px;padding:30px 12px 22px max(4vw,20px)}
+.gdcov .logos{width:auto;height:48px;max-width:100%;padding:0;border-radius:0;background:none;align-self:flex-start;object-fit:contain}
+.gdcov .when{margin-top:auto}
+.gdcov h1{font-size:clamp(34px,4.3vw,62px);line-height:1.06}
+.gdcov h1::after{content:"";display:block;width:56px;height:5px;margin-top:20px;background:#e31e24}
+.gdcov .lead{max-width:30em;color:var(--text)}
+.gdcov .meta{margin-top:2px}
+.stg{display:flex;gap:10px;margin:auto 0 2px}
+.stg span{display:grid;gap:6px;width:74px;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.stg span i{display:block;width:100%;height:5px;border-radius:0;background:var(--s0)}
+.stg span:nth-child(2) i{background:var(--s1)}.stg span:nth-child(3) i{background:var(--s2)}.stg span:nth-child(4) i{background:var(--s3)}
+
+/* closing card and the numbered conclusions: flat white, navy numbers */
+.fin .cap{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:14px;box-shadow:0 8px 28px #0b2d5b26}
+.fin h1::after{content:"";display:block;width:48px;height:4px;margin-top:14px;background:#e31e24}
+.concl li::before{background:var(--navy)}
+
+/* data rooms: navy base, one red highlight; status colours only where a status is named */
+#stage .hgg.y{--c:#0b2d5b;--ct:#0b2d5b}
+#stage .hgd.y{--c:#0b2d5b}
+#stage .e-cycle .c-nd.hot .c-n{fill:#e31e24}
+#stage .e-ol .olbar .sb{background:var(--navy)}
+#stage .e-ol .oi.f{background:color-mix(in srgb,var(--navy) 10%,transparent);color:var(--navy)}
+/* the approval sheet lies straight: no tilted text */
+#stage .doc{rotate:0deg;background:#fff;border-radius:8px;box-shadow:0 1px 3px #0b2d5b1f,0 10px 30px #0b2d5b1a}
+@keyframes deal{from{opacity:0;translate:-24px 0}}
+#stage .doc header small{color:var(--red)}
+
+@media(max-width:819px){
+ .gdh{position:static;width:auto;order:-1;padding-bottom:7px;font-size:11px;letter-spacing:.16em;gap:10px}
+ .qb{width:28px;height:28px;font-size:15px}
+ .s.gdcov{grid-template-columns:minmax(0,1fr)}
+ .gdcov .gdf{inset:auto 0 0 0;width:100%;height:auto;top:34%;clip-path:polygon(0 6%,100% 0,100% 100%,0 100%)}
+ .gdcov .gds{width:120px;height:120px}
+ .s.gdcov .cap{align-self:end;padding:20px 18px 14px;gap:10px;background:none}
+ .gdcov .logos{height:34px}
+ .gdcov .when{margin-top:0}
+ .gdcov h1{font-size:clamp(30px,8.2vw,42px)}.gdcov h1::after{margin-top:12px;width:44px;height:4px}
+ .stg{margin:2px 0 0}.stg span{width:56px}.stg span{font-size:9.5px;letter-spacing:.14em}
+ .when{font-size:12px}
+ .cap{font-size:16px}
+}
+#stage .e-lab{font-family:"Libre Franklin",system-ui,sans-serif;--S0:#2e8b57;--S1:#f2b705;--S2:#e8731a;--S3:#a50f15}
+/* landscape: keep the caption clear of the page header */
+.s:not(.gdcov):not(.fin) .cap{padding-top:74px}
+@media(max-width:819px){.s:not(.gdcov):not(.fin) .cap{padding-top:18px}}

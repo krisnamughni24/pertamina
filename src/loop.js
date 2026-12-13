@@ -7,8 +7,8 @@ R.shadowMap.autoUpdate=false;
 const views=$$('.view');let Wd=0,Hd=0;
 function rect(i){const n=layW()<820,hl=[0,22].includes(i);if(S.sheet&&i===S.i)return n?{x:Wd/2,y:Hd*.2,w:Wd*.95,h:Hd*.36}:{x:(Wd-$('#sheet').offsetWidth)/2,y:Hd/2,w:(Wd-$('#sheet').offsetWidth)*.96,h:Hd*.9};
   const v=views[i],p=v.parentElement;if(!n&&hl)return{x:Wd*.56,y:Hd*.46,w:Wd*.96,h:Hd*.88};if(!n&&(i===1||i===11))return{x:Wd*.69,y:Hd*.5,w:Wd*.66,h:Hd*.84};
-  if(i===21){const q=$('.labp'),ph=q?q.offsetHeight:0;return n?{x:Wd/2,y:(v.offsetTop+v.offsetHeight-ph)/2+8,w:Wd*.96,h:(v.offsetHeight-ph-v.offsetTop)*.95}:{x:v.offsetLeft-p.offsetLeft+v.offsetWidth/2,y:(Hd-ph-24)/2,w:v.offsetWidth*.96,h:(Hd-ph-24)*.92};}
-  return{x:v.offsetLeft-p.offsetLeft+v.offsetWidth/2,y:v.offsetTop+v.offsetHeight*(n?.55:.5)+(n&&i>1&&i<12?38:0),w:v.offsetWidth,h:v.offsetHeight*(n?.96:.94)-(n&&i>1&&i<12?72:0)};}
+  if(i===21){const q=$('.labp'),ph=q?q.offsetHeight:0;return n?{x:Wd/2,y:(v.offsetTop+v.offsetHeight-ph)/2+8,w:Wd*.96,h:(v.offsetHeight-ph-v.offsetTop)*.95}:{x:(v.offsetParent===p?v.offsetLeft:v.offsetLeft-p.offsetLeft)+v.offsetWidth/2,y:(Hd-ph-24)/2,w:v.offsetWidth*.96,h:(Hd-ph-24)*.92};}
+  return{x:(v.offsetParent===p?v.offsetLeft:v.offsetLeft-p.offsetLeft)+v.offsetWidth/2,y:v.offsetTop+v.offsetHeight*(n?.55:.5)+(n&&i>1&&i<12?38:0),w:v.offsetWidth,h:v.offsetHeight*(n?.96:.94)-(n&&i>1&&i<12?72:0)};}
 function size(){Wd=cv.clientWidth;Hd=cv.clientHeight;R.setPixelRatio(lq?Math.min(fpr(),[1,1,.8,.6][lq]):fpr());R.setSize(Wd,Hd,false);wake();}
 addEventListener('resize',()=>size());
 const YY=V(0,1,0);

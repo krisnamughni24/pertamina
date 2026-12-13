@@ -2124,7 +2124,7 @@ function lineRoom(){
     const L=sm?38:50,R=sm?10:18,ph=Math.min(H-(sm?76:100),(W-L-R)*.58),T=Math.max(sm?30:40,(H-ph-40)/2),P=T+ph,pw=W-L-R,cw=pw/22,X=d=>L+(d-.5)*cw,xL=d=>L+(d-1)*cw,Y=v=>T+ph*(1-v/6000),bw=Math.max(2.5,cw*.36);
     geo={W,H,L,R,T,ph,P,pw,sm,cx:L+pw/2};
     /* annotations belong to the whole-month view only, so they are placed once for it */
-    const band=(d0,d1,cls,t1,t2)=>`<g class="bnd ${cls}"><rect x="${f1(xL(d0))}" y="${T}" width="${f1(cw*(d1-d0+1))}" height="${f1(ph)}"/><text class="b1" x="${f1((xL(d0)+xL(d1+1))/2)}" y="${T+15}">${t1}</text>${t2?`<text class="b2" x="${f1((xL(d0)+xL(d1+1))/2)}" y="${T+29}">${t2}</text>`:''}</g>`;
+    const band=(d0,d1,cls,t1,t2)=>`<g class="bnd ${cls}" data-a="${d0}" data-b="${d1}"><rect x="${f1(xL(d0))}" y="${T}" width="${f1(cw*(d1-d0+1))}" height="${f1(ph)}"/><text class="b1" x="${f1((xL(d0)+xL(d1+1))/2)}" y="${T+15}">${t1}</text>${t2?`<text class="b2" x="${f1((xL(d0)+xL(d1+1))/2)}" y="${T+29}">${t2}</text>`:''}</g>`;
     const grid=[0,2000,4000,6000].map(v=>`<g class="gg" data-v="${v}"><line class="gl" x1="${L}" x2="${W-R}"/><text class="yl" x="${L-6}">${v?(v/1000)+'.000':'0'}</text></g>`).join('');
     const xl=Array.from({length:22},(_,k)=>`<text class="xl" data-d="${k+1}" y="${f1(P+16)}">${k+1}</text>`).join('');
     const bars=IN.map((v,k)=>`<g class="dy" data-d="${k+1}" style="--k:${k}"><rect class="bi${k===3||k===10?' lo':''}" rx="1.5"/><rect class="bo" rx="1.5"/>${k+1>=Z0&&k+1<=Z1?'<rect class="xi" rx="1.5"/><rect class="xo" rx="1.5"/>':''}</g>`).join('');
@@ -2156,13 +2156,18 @@ function lineRoom(){
     $('.ln',s1).setAttribute('d','M'+STOCK.map((v,k)=>`${f1(X(k+1))},${f1(Y(v))}`).join('L'));
     const sim=STOCK.map((v,k)=>v+kept*Math.max(0,Math.min(Z1-Z0+1,k+1-(Z0-1))));$('.ls',s1).setAttribute('d','M'+sim.map((v,k)=>`${f1(X(k+1))},${f1(Y(v))}`).join('L'));
     const t=$('.lst',s1);t.setAttribute('x',f1(X(Z1)-(sm?4:10)));t.setAttribute('y',f1(Y(sim[Z1-1])-14));t.textContent=x&&zr>=1?`stok +${nf(Math.round(kept*(Z1-Z0+1)))} KL`:'';
+    /* annotations follow the visible day range (the x axis grows with the story) */
+    const xE=d=>L+(d-a)*cw;$$('.bnd',s1).forEach(g=>{const x0=xE(+g.dataset.a),x1=xE(+g.dataset.b+1),r=g.querySelector('rect');r.setAttribute('x',f1(x0));r.setAttribute('width',f1(x1-x0));g.querySelectorAll('text').forEach(t=>t.setAttribute('x',f1((x0+x1)/2)));});
+    const p=$('.p17',s1);if(p){const x=X(17),y=Y(STOCK[16]);p.firstElementChild.setAttribute('cx',f1(x));p.firstElementChild.setAttribute('cy',f1(y));p.lastElementChild.setAttribute('x',f1(sm?x-12:x+12));p.lastElementChild.setAttribute('y',f1(y+(sm?24:30)));}
+    $$('.hi .call',s1).forEach((t,k)=>{const d=k?11:4;t.setAttribute('x',f1(X(d)-bw-3));t.setAttribute('y',f1(Y(IN[d-1])-6));});
     el.dataset.tq=q;el._X=X;clipW();}
   /* the plot clip shows the days revealed so far (Data Oktober tells the month in order) */
   function clipW(){const r=s1.querySelector('#lclip rect'),rl=s1.querySelector('#lclipl rect');if(!r||!geo)return;const{pw}=geo,[a,b]=dom,cw=pw/(b-a+1),w=v=>(qm>0?pw:Math.max(0,Math.min(pw,v))).toFixed(1);
     /* bars show the whole last day; the stock line stops at that day's point */
     r.setAttribute('width',w((rv-a+1)*cw));rl.setAttribute('width',w((rv-a+.5)*cw+6));}
-  function revealTo(r,now){cancelAnimationFrame(rva);rva=0;if(now||calm.matches){rv=r;clipW();return;}const r0=rv,t0=performance.now(),D=Math.min(1200,Math.abs(r-r0)*130+250);
-    const f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/D)),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;rv=r0+(r-r0)*e;clipW();if(u<1)rva=requestAnimationFrame(f);else rva=0;};rva=requestAnimationFrame(f);}
+  function revealTo(r,now){cancelAnimationFrame(rva);rva=0;if(qm>0){rv=r;return;}   /* Antrean keeps its own zoom */
+    if(now||calm.matches||!geo){rv=r;dom=[1,r];lay();return;}const r0=rv,t0=performance.now(),D=Math.min(1300,Math.abs(r-r0)*140+300);
+    const f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/D)),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;rv=r0+(r-r0)*e;dom=[1,rv];lay();if(u<1)rva=requestAnimationFrame(f);else rva=0;};rva=requestAnimationFrame(f);}
   /* the legend sits centred over the plot, whatever it currently lists */
   function lgc(){const lg=$('.lg',s1);if(!lg||!geo)return;try{const k=[...lg.children],show=[k[0],k[1],k[2]];if((S.gs||0)>=1||qm>0)show.push(k[3]);if(qm>0&&zr>=1)show.push(k[4]);
     const bs=show.map(e=>e.getBBox()),x0=Math.min(...bs.map(q=>q.x)),x1=Math.max(...bs.map(q=>q.x+q.width));lg.style.transform=`translateX(${(geo.cx-(x0+x1)/2).toFixed(1)}px)`;}catch(e){}}

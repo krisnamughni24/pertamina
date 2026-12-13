@@ -78,16 +78,7 @@ function labPanel(){const el=$('.labp');if(!el||el.dataset.on)return;el.dataset.
   LS.sync=sync;sync();}
 let lbSent='';function labUI(){if(LIVE&&LIVE.role==='op'){const k=JSON.stringify([LS.mode,LS.play?1:0,LS.sp,LS.play?-1:LS.t,LV]);if(k!==lbSent){lbSent=k;liveTell({k:'lab',LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}});}}press('#lmode button',b=>+b.dataset.lm===LS.mode);const p=$('#lplay');if(p){p.textContent=LS.play?'Jeda':LS.t>=LAB.HH-1?'Ulang ▶':'Jalan ▶';}press('#lsp button',b=>+b.dataset.s===LS.sp);
   $$('#lvar .var').forEach(v=>{const k=v.dataset.k,d=LBV.find(x=>x[0]===k);$('output',v).textContent=d[5](+$('input',v).value);v.classList.toggle('ch',+$('input',v).value!==LVD[k]);});
-  const ap=$('#lapply');if(ap)ap.classList.toggle('dirty',!!LS.dirty);labNarr();}
-/* Bandingkan: the comparison told in three short lines, from the two runs (it follows the assumptions) */
-let lnKey='';function labNarr(){const el=$('#lcmp');if(!el)return;el.hidden=LS.mode!==2;if(LS.mode!==2||!LS.A||!LS.B)return;
-  const A=LS.A,B=LS.B,k=[A.qh,B.qh,LV.jeda].join();if(k===lnKey)return;lnKey=k;
-  const dy=h=>h==null?'—':`${LAB.D0+Math.floor(h/24)} Okt`,ev=(R,c)=>(R.ev.find(e=>e[2]===c)||[])[0],
-    a24=ev(A,'warn'),aRs=ev(A,'ok'),bW=ev(B,'st1'),P=B.pemda||{},k2=(B.cards.find(c=>c[2][0]==='K2')||[])[1],
-    eh=r=>r.S.filter(v=>v*LAB.DV*8<8.5).length,early=aRs!=null&&P.laku!=null?Math.round((aRs-P.laku)/24):0,cut=A.qh?Math.round((1-B.qh/A.qh)*100):0;
-  el.innerHTML=`<p><b>Tanpa protokol</b> SPBU bertahan sendiri. Buka 24 jam baru ${dy(a24)}, tanpa operator cadangan. Ganjil-genap baru ${dy(aRs)}.</p>
-   <p><b>Dengan protokol</b> Waspada menyala ${dy(bW)}. Kartu aksi menyiapkan SPBU lebih dulu${k2!=null?`, buka 24 jam dengan cadangan sejak ${dy(k2)}`:''}. Usulan ke Pemda ${dy(P.usul)}, pembatasan berlaku ${dy(P.laku)}${early>0?`, ${early} hari lebih awal`:''}.</p>
-   <p class="lcr"><b>Hasilnya di SPBU ini</b> jam antre ${cut>0?'−'+cut+'%':'sama'} · tunggu maks ${de1(A.maxW)}&nbsp;→ ${de1(B.maxW)}&nbsp;jam · stok habis ${eh(A)}&nbsp;→ ${eh(B)}&nbsp;jam</p>`;}
+  const ap=$('#lapply');if(ap)ap.classList.toggle('dirty',!!LS.dirty);}
 let lbT=0,lbLast=0;function labTick(now){lbT=0;if(!LS.play||S.i!==21){LS.play=0;labUI();return;}const dt=Math.min(.1,(now-(lbLast||now))/1000);lbLast=now;
   LS.acc=(LS.acc||0)+dt*12*(LS.sp||1);if(LS.acc>=1){LS.t=Math.min(LAB.HH-1,LS.t+Math.floor(LS.acc));LS.acc%=1;LS.sync&&LS.sync();}
   if(LS.t>=LAB.HH-1){LS.play=0;labUI();return;}lbT=requestAnimationFrame(labTick);}

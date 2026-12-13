@@ -458,11 +458,11 @@
 @keyframes draw{from{stroke-dashoffset:100}}
 #stage .e-line .dt{fill:var(--surface);stroke:var(--red);stroke-width:2;transition:opacity .6s}#stage .e-line .dt.sel{fill:var(--red)}
 #stage .e-line .dts,#stage .e-line .ln{transition:opacity .6s}
-#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) :is(.ln,.dts){opacity:.32}
+#stage .e-line:is([data-gs="4"],[data-gs="5"]) :is(.ln,.dts){opacity:.32}
 /* bars grow in at step 4 */
 #stage .e-line .bi{fill:var(--in)}#stage .e-line .bo{fill:var(--out)}
 #stage .e-line .dy rect{transform-box:fill-box;transform-origin:50% 100%;scale:1 0;opacity:0;transition:scale .6s cubic-bezier(.2,.75,.2,1) calc(var(--k)*.03s),opacity .3s calc(var(--k)*.03s),fill .4s}
-#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) .dy rect{scale:1 1;opacity:1}
+#stage .e-line:is([data-gs="1"],[data-gs="2"],[data-gs="3"],[data-gs="4"],[data-gs="5"]) .dy rect{scale:1 1;opacity:1}
 #stage .e-line:is([data-gs="4"],[data-gs="5"]) .dy rect:not(.lo){opacity:.4}
 #stage .e-line:is([data-gs="4"],[data-gs="5"]) .bi.lo{fill:var(--red)}
 #stage .e-line.hl .dy:not(.sel) rect{opacity:.18}
@@ -475,7 +475,7 @@
 #stage .e-line[data-gs="4"] .bi.lo{transition:fill .45s .7s}
 #stage .e-line .call{font:700 13px Jost,sans-serif;fill:var(--red);text-anchor:middle}
 /* the legend names the red stock line from the first step; sales in and out join it when the bars appear */
-#stage .e-line .lgb{opacity:0;transition:opacity .5s .4s}#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) .lgb{opacity:1}
+#stage .e-line .lgb{opacity:0;transition:opacity .5s .4s}#stage .e-line:is([data-gs="1"],[data-gs="2"],[data-gs="3"],[data-gs="4"],[data-gs="5"]) .lgb{opacity:1}
 #stage :is(.e-line,.e-q) .lg{transition:transform .5s cubic-bezier(.2,.75,.2,1)}#stage :is(.e-line,.e-q) .xt{font:600 12px "Libre Franklin",sans-serif;fill:var(--mute);text-anchor:middle;letter-spacing:.02em}
 #stage .e-line .lg text{font:500 11px "Libre Franklin",sans-serif;fill:var(--mute)}#stage .e-line .lgi{fill:var(--in)}#stage .e-line .lgo{fill:var(--out)}
 #stage :is(.e-line,.e-q) .lgs{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}#stage :is(.e-line,.e-q) .lgd{fill:var(--surface);stroke:var(--red);stroke-width:1.8}
@@ -484,14 +484,14 @@
 #stage .e-line .bnd rect{fill:color-mix(in srgb,var(--c) 16%,transparent)}
 #stage .e-line .bnd .b1{font:600 12px "Libre Franklin",sans-serif;fill:var(--ct);text-anchor:middle}#stage .e-line .bnd .b2{font:500 11px "Libre Franklin",sans-serif;fill:var(--ct);text-anchor:middle}
 #stage .e-line .y{--c:#f2b705;--ct:light-dark(#8a6400,#f2c94c)}#stage .e-line .r{--c:var(--red);--ct:var(--red)}
-#stage .e-line:is([data-gs="1"],[data-gs="2"]) .pb{opacity:1}
+#stage .e-line:is([data-gs="2"],[data-gs="3"]) .pb{opacity:1}
 #stage .e-line:is([data-gs="4"],[data-gs="5"]) .wa{opacity:1;transition-delay:1.5s}
 #stage .e-line[data-gs="5"] .wa{transition-delay:0s}
 #stage .e-line[data-gs="5"] .mk{opacity:1;transition-delay:.2s}
 /* the restriction point */
-#stage .e-line .p17{opacity:0;transition:opacity .5s}#stage .e-line:is([data-gs="2"],[data-gs="3"],[data-gs="4"],[data-gs="5"]) .p17{opacity:1}
+#stage .e-line .p17{opacity:0;transition:opacity .5s}#stage .e-line:is([data-gs="3"],[data-gs="4"],[data-gs="5"]) .p17{opacity:1}
 #stage .e-line .pr{fill:none;stroke:light-dark(#1f9d5a,#43d184);stroke-width:2.5}
-#stage .e-line[data-gs="2"] .pr{animation:pulse2 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+#stage .e-line[data-gs="3"] .pr{animation:pulse2 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse2{0%{scale:.7;opacity:1}100%{scale:2;opacity:0}}
 #stage .e-line .pt1{font:600 12.5px Jost,sans-serif;fill:light-dark(#1d6b42,#5fd08e);transition:opacity .4s}#stage .e-line:is([data-gs="4"],[data-gs="5"]) .pt1{opacity:0}
 #stage .e-line :is(.b1,.b2,.call,.pt1){paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}

@@ -298,9 +298,9 @@ function lineRoom(){
      presenter add trucks. Nothing is swapped between the scenes, so the hand-off is seamless. */
   const el=el_('div','env e-line');
   el.innerHTML=`<svg class="sv1" role="img" aria-label="Stok, sales in dan sales out SPBU Bali 1–22 Oktober"></svg>`;
-  const s1=$('.sv1',el),Z0=13,Z1=16;let hov=0,sz='',hl='',gs_=-1,geo=null,drw=1,qm=-1,kq=-1,dom=[1,22],yM=6000,za=0,zr=0;
+  const s1=$('.sv1',el),Z0=13,Z1=16,RV=[14,14,16,22,22,22];let hov=0,sz='',hl='',gs_=-1,geo=null,drw=1,qm=-1,kq=-1,dom=[1,22],yM=6000,za=0,zr=0,rv=22,rva=0;
   try{new ResizeObserver(()=>{sz='';poke();}).observe(s1);}catch(e){}
-  const day=e=>{if(!geo)return 0;const r=s1.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*geo.W,[a,b]=dom,cw=geo.pw/(b-a+1);return clip(Math.round(a+(x-geo.L)/cw-.5),Math.ceil(a-.01),Math.floor(b+.01));};
+  const day=e=>{if(!geo)return 0;const r=s1.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*geo.W,[a,b]=dom,cw=geo.pw/(b-a+1);return clip(Math.round(a+(x-geo.L)/cw-.5),Math.ceil(a-.01),Math.floor(Math.min(b,qm>0?22:rv)+.01));};
   s1.addEventListener('pointermove',e=>{if(e.clientY-s1.getBoundingClientRect().top>(geo?geo.P*s1.getBoundingClientRect().height/geo.H:0)){if(hov){hov=0;poke();}return;}const d=day(e);if(d!==hov){hov=d;poke();}});
   s1.addEventListener('pointerleave',()=>{hov=0;poke();});
   const f1=v=>v.toFixed(1);
@@ -320,9 +320,9 @@ function lineRoom(){
     /* indicator 5 of the protocol: deliveries under 70% of normal mean Waspada; the two red bars fall under it */
     const yt=Y(.7*NIN),thr=`<g class="thg"><line class="thr" x1="${L}" x2="${W-R}" y1="${f1(yt)}" y2="${f1(yt)}"/><text class="thx" x="${W-R-4}" y="${f1(yt+15)}">${sm?'Waspada: BBM in < 70%':'Waspada: BBM in < 70% normal'}</text></g>`;
     const hi=`<g class="hi"><text class="call" x="${f1(X(4)-bw-3)}" y="${f1(Y(IN[3])-6)}">59%</text><text class="call" x="${f1(X(11)-bw-3)}" y="${f1(Y(IN[10])-6)}">49%</text></g>`;
-    s1.innerHTML=`<defs><clipPath id="lclip"><rect x="${L}" y="0" width="${f1(pw)}" height="${f1(H)}"/></clipPath></defs><g class="pl">${grid}<text class="yl u" x="${L-6}" y="${T-10}">KL/hari</text>${xl}
+    s1.innerHTML=`<defs><clipPath id="lclip"><rect x="${L}" y="0" width="${f1(pw)}" height="${f1(H)}"/></clipPath><clipPath id="lclipl"><rect x="${L}" y="0" width="${f1(pw)}" height="${f1(H)}"/></clipPath></defs><g class="pl">${grid}<text class="yl u" x="${L-6}" y="${T-10}">KL/hari</text>${xl}
       ${band(13,16,'y pb','Panic buying',sm?'':'penjualan s.d. +35%')}${band(4,10,'y wa','7 hari Waspada',sm?'tanpa tindakan':'tanpa tindakan')}${band(11,17,'r mk','Minggu keputusan',sm?'akar masalah':'akar masalah, bukan panic buying')}
-      <g clip-path="url(#lclip)"><g class="bars">${bars}</g></g>${thr}${hi}<g clip-path="url(#lclip)"><path class="ln"/><path class="ls"/><g class="dts">${dots}</g></g>${pt}<text class="lst"></text>
+      <g clip-path="url(#lclip)"><g class="bars">${bars}</g></g>${thr}${hi}<g clip-path="url(#lclipl)"><path class="ln"/><path class="ls"/><g class="dts">${dots}</g></g>${pt}<text class="lst"></text>
       <g class="lg"><path class="lgs" d="M${L} ${T-17}h16"/><circle class="lgd" cx="${L+8}" cy="${T-17}" r="3"/><text x="${L+21}" y="${T-13}">stok SPBU</text>
        <g class="lgb"><rect class="lgi" x="${L+(sm?84:94)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?98:108)}" y="${T-13}">sales in</text><rect class="lgo" x="${L+(sm?146:164)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?160:178)}" y="${T-13}">sales out</text></g>
        <g class="lgq"><rect class="lgx" x="${L+(sm?212:240)}" y="${T-22}" width="10" height="10" rx="2"/><text x="${L+(sm?226:254)}" y="${T-13}">tambahan truk</text></g></g>
@@ -342,9 +342,15 @@ function lineRoom(){
     $('.ln',s1).setAttribute('d','M'+STOCK.map((v,k)=>`${f1(X(k+1))},${f1(Y(v))}`).join('L'));
     const sim=STOCK.map((v,k)=>v+kept*Math.max(0,Math.min(Z1-Z0+1,k+1-(Z0-1))));$('.ls',s1).setAttribute('d','M'+sim.map((v,k)=>`${f1(X(k+1))},${f1(Y(v))}`).join('L'));
     const t=$('.lst',s1);t.setAttribute('x',f1(X(Z1)-(sm?4:10)));t.setAttribute('y',f1(Y(sim[Z1-1])-14));t.textContent=x&&zr>=1?`stok +${nf(Math.round(kept*(Z1-Z0+1)))} KL`:'';
-    el.dataset.tq=q;el._X=X;}
+    el.dataset.tq=q;el._X=X;clipW();}
+  /* the plot clip shows the days revealed so far (Data Oktober tells the month in order) */
+  function clipW(){const r=s1.querySelector('#lclip rect'),rl=s1.querySelector('#lclipl rect');if(!r||!geo)return;const{pw}=geo,[a,b]=dom,cw=pw/(b-a+1),w=v=>(qm>0?pw:Math.max(0,Math.min(pw,v))).toFixed(1);
+    /* bars show the whole last day; the stock line stops at that day's point */
+    r.setAttribute('width',w((rv-a+1)*cw));rl.setAttribute('width',w((rv-a+.5)*cw+6));}
+  function revealTo(r,now){cancelAnimationFrame(rva);rva=0;if(now||calm.matches){rv=r;clipW();return;}const r0=rv,t0=performance.now(),D=Math.min(1200,Math.abs(r-r0)*130+250);
+    const f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/D)),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;rv=r0+(r-r0)*e;clipW();if(u<1)rva=requestAnimationFrame(f);else rva=0;};rva=requestAnimationFrame(f);}
   /* the legend sits centred over the plot, whatever it currently lists */
-  function lgc(){const lg=$('.lg',s1);if(!lg||!geo)return;try{const k=[...lg.children],show=[k[0],k[1],k[2]];if((S.gs||0)>=3||qm>0)show.push(k[3]);if(qm>0&&zr>=1)show.push(k[4]);
+  function lgc(){const lg=$('.lg',s1);if(!lg||!geo)return;try{const k=[...lg.children],show=[k[0],k[1],k[2]];if((S.gs||0)>=1||qm>0)show.push(k[3]);if(qm>0&&zr>=1)show.push(k[4]);
     const bs=show.map(e=>e.getBBox()),x0=Math.min(...bs.map(q=>q.x)),x1=Math.max(...bs.map(q=>q.x+q.width));lg.style.transform=`translateX(${(geo.cx-(x0+x1)/2).toFixed(1)}px)`;}catch(e){}}
   /* zoom: the month narrows to the panic-buying days and the scale opens to 7.000 KL for the extra trucks */
   function zoomTo(z,delay){cancelAnimationFrame(za);za=0;const d0=dom.slice(),y0=yM,d1=z?[Z0,Z1]:[1,22],y1=z?7000:6000;
@@ -363,12 +369,12 @@ function lineRoom(){
     const k=cw0+','+ch0;if(k!==sz){sz=k;build();hl='';gs_=-1;lgc();}
     if(drw){drw=0;if(i!==8)drawIn($('.ln',s1));}
     mode(i===8?1:0,qm>=0);
-    const g=S.gs||0;if(g!==gs_){gs_=g;el.dataset.gs=g;hl='';lgc();}
+    const g=S.gs||0;if(g!==gs_){revealTo(RV[g],gs_<0);gs_=g;el.dataset.gs=g;hl='';lgc();}
     const q=qm>0?(S.tq||0):0;if(q!==kq){kq=q;lay();}
     const h=[hov,g,qm].join('|');if(h===hl)return;hl=h;
     el.classList.toggle('hl',!!hov);$$('[data-d]',el).forEach(e=>e.classList.toggle('sel',+e.dataset.d===hov));
     const cur=$('.l-cur',s1);if(hov&&el._X){cur.setAttribute('x1',el._X(hov));cur.setAttribute('x2',el._X(hov));cur.style.opacity=1;}else cur.style.opacity=0;
-    $('.rd',s1).textContent=hov?`${hov} Okt · stok ${nf(STOCK[hov-1])} KL`+(g>=3||qm>0?` · masuk ${nf(IN[hov-1])} · terjual ${nf(OUT[hov-1])}`:''):'';}};}
+    $('.rd',s1).textContent=hov?`${hov} Okt · stok ${nf(STOCK[hov-1])} KL`+(g>=1||qm>0?` · masuk ${nf(IN[hov-1])} · terjual ${nf(OUT[hov-1])}`:''):'';}};}
 
 /* ---------- Room: How Might We, from what Bali showed to what answers it (deck slide 4) ---------- */
 /* Scene 25: two gaps on the October timeline become the two How Might We questions (deck slide 4).

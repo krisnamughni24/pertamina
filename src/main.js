@@ -179,13 +179,14 @@ const counts=()=>{if(!waiting())$$('.fact b,.flows b',$$('.s')[S.i]).forEach(cou
 function doAct(){if(!waiting())return;liveTell({k:'act',i:S.i});if(S.i===24){gsGo((S.gs||0)+1);return;}if(S.i===25){hwGo((S.hw||0)+1);return;}S.done=1;showAct();counts();DO[S.i]();wake();}
 /* Chart scene (24): [when, headline, line, numbers] per step, and the button that opens the next step */
 /* October in one chart, six short steps; the speaker tells the rest */
-const GSX=[['Stok SPBU Bali · 1–22 Oktober','Stok turun dua minggu.','',[]],
- ['13–16 Oktober','Panic buying.','',[]],
- ['17 Oktober','Pembatasan baru berlaku.','Setelah panic buying.',[]],
+/* chronological: the month is revealed up to 14 Okt, then 16 Okt, then 22 Okt; steps 5-6 look back */
+const GSX=[['Stok SPBU Bali · 1–14 Oktober','Stok turun dua minggu.','',[]],
  ['Sales in dan sales out','Pasokan pulih sejak 12 Oktober.','Stok tetap rendah.',[]],
+ ['13–16 Oktober','Panic buying.','',[]],
+ ['17 Oktober','Pembatasan baru berlaku.','Setelah panic buying. Stok kembali naik.',[]],
  ['4–10 Oktober','Tanda sudah ada.','Kiriman 59% dan 49%. Tujuh hari tanpa tindakan.',[]],
  ['11–17 Oktober','Minggu keputusan.','Akar masalah: keputusan tanpa pemicu terukur.',[]]],
- GSB=['Tandai panic buying','Lihat pembatasan','Munculkan sales','Lihat tandanya','Minggu keputusan'];
+ GSB=['Munculkan sales','Tandai panic buying','Lihat pembatasan','Lihat tandanya','Minggu keputusan'];
 function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').textContent=x[1];$('#gsp').textContent=x[2];$('#gsp').hidden=!x[2];
   const f=$('#gsf');f.className='flows'+(x[3].length>2?' f3':'');f.innerHTML=x[3].map(n=>`<p><b>${n[0]}</b><span>${n[1]}</span></p>`).join('');f.hidden=!x[3].length;$$('b',f).forEach(count);
   const b=$('#gsb');b.textContent=GSB[g]||'';b.hidden=g>=5;press('#gsx button',e=>+e.dataset.gs===g);}

@@ -371,24 +371,21 @@ function lineRoom(){
     $('.rd',s1).textContent=hov?`${hov} Okt · stok ${nf(STOCK[hov-1])} KL`+(g>=3||qm>0?` · masuk ${nf(IN[hov-1])} · terjual ${nf(OUT[hov-1])}`:''):'';}};}
 
 /* ---------- Room: How Might We, from what Bali showed to what answers it (deck slide 4) ---------- */
-const HPB=[['4 Okt: kiriman 59%',24,0],['4–10 Okt: tanpa status',24,0],['SPBU tolak 24 jam',23,1],['Pembatasan baru 17 Okt',24,1]],
- HQS=['Membaca tanda dini sebagai pemicu tindakan?','Siap tenaga, pasokan, koordinasi sebelum lonjakan?'],
- HAS=[['7 indikator · 4 status','',13],['Kartu aksi bertenggat','',14]];
+/* Scene 25: two gaps on the October timeline become the two How Might We questions (deck slide 4).
+   Gap 1 evidence is the ATG data (59% delivery on 4 Okt, seven days without a status); gap 2 evidence is
+   the SBM Retail Bali interview (Full Data deck slide 4). Answers come from the Bali test (deck slide 5). */
+const HG=[{d:[4,10],c:'y',k:'Celah 1',t:'Tanda ada, tidak dibaca',ev:['Kiriman 59%','7 hari tanpa status'],q:'Bagaimana membaca tanda dini sebagai pemicu tindakan?',a:'7 indikator · 4 status',s:'Waspada menyala 4 Okt',st:13,ic:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.5"/>'},
+ {d:[11,17],c:'r',k:'Celah 2',t:'Lonjakan datang, SPBU belum siap',ev:['Buka 24 jam mendadak','Belum ada kesepakatan Pemda'],q:'Bagaimana menyiapkan tenaga, pasokan, dan koordinasi sebelum lonjakan?',a:'Kartu aksi bertenggat',s:'Usulan ke Pemda 12 Okt',st:14,ic:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'}];
 function hmwRoom(){
-  const el=el_('div','env e-hmw');let sz='',hw=-1;
-  el.innerHTML=`<svg class="wires" aria-hidden="true"></svg>
-   <div class="hk h0"><small class="kick">Yang terlihat</small>${HPB.map((p,k)=>`<button class="hp" data-step="${p[1]}" data-g="${p[2]}" style="--q:${k}"><span>${esc(p[0])}</span><i>›</i></button>`).join('')}</div>
-   <div class="hk h1"><small class="kick">How might we</small>${HQS.map((q,k)=>`<button class="hq" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>HMW ${k+1}</b><span>${esc(q)}</span></button>`).join('')}</div>
-   <div class="hk h2"><small class="kick">Jawaban</small>${HAS.map((a,k)=>`<button class="ha" data-step="${a[2]}" data-g="${k}" style="--q:${k}"><b>${a[0]}</b><em>Strategy ›</em></button>`).join('')}</div>`;
-  $$('.hq',el).forEach(b=>b.onclick=()=>{const k=+b.dataset.hm;S.hm=S.hm===k?-1:k;poke();});
-  const wires=$('.wires',el);
-  function wire(){const rr=el.getBoundingClientRect(),sc=rr.width/el.offsetWidth||1,loc=e=>{const r=e.getBoundingClientRect();return{l:(r.left-rr.left)/sc,r:(r.right-rr.left)/sc,y:(r.top+r.height/2-rr.top)/sc};};
-    const P=$$('.hp',el).map(loc),Q=$$('.hq',el).map(loc),A=$$('.ha',el).map(loc),c=(a,b,g,w)=>{const m=(a.r+b.l)/2;return`<path class="hw" data-g="${g}" data-w="${w}" pathLength="100" d="M${a.r.toFixed(1)},${a.y.toFixed(1)} C${m.toFixed(1)},${a.y.toFixed(1)} ${m.toFixed(1)},${b.y.toFixed(1)} ${b.l.toFixed(1)},${b.y.toFixed(1)}"/>`;};
-    wires.setAttribute('viewBox',`0 0 ${el.offsetWidth} ${el.offsetHeight}`);
-    wires.innerHTML=HPB.map((p,k)=>c(P[k],Q[p[2]],p[2],1)).join('')+HQS.map((q,k)=>c(Q[k],A[k],k,2)).join('');}
-  return{el,enter(){sz='';hw=-1;el.classList.remove('rvl');},sync(){const k=[el.offsetWidth,el.offsetHeight,el.classList.contains('sm')].join();if(k!==sz){sz=k;requestAnimationFrame(wire);}
-    const g=S.hw||0;if(g!==hw){if(hw>=0&&g>hw)el.classList.add('rvl');hw=g;el.dataset.hw=g;}
-    el.dataset.hm=S.hm>=0?S.hm:'';$$('[data-g]',el).forEach(e=>e.classList.toggle('on',S.hm>=0&&+e.dataset.g===S.hm));$$('.hq',el).forEach((b,q)=>b.setAttribute('aria-pressed',S.hm===q));}};}
+  const el=el_('div','env e-hmw'),pos=d=>2+(d-1)/21*96,dw=96/21,pc=v=>v.toFixed(2)+'%';let hw=-1;
+  el.innerHTML=`<div class="hgq">${HG.map((g,k)=>`<button class="hgc" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>HMW ${k+1}</b><span>${esc(g.q)}</span></button>`).join('')}</div>
+   <div class="hgt">${HG.map((g,k)=>`<div class="hgg ${g.c}" data-g="${k}" style="left:${pc(pos(g.d[0])-dw/2)};width:${pc((g.d[1]-g.d[0]+1)*dw)};--q:${k}"><span class="hgh"><b class="hgk">${g.k}</b><span class="hgs">${esc(g.t)}</span></span><span class="hge">${g.ev.map(e=>`<i>${esc(e)}</i>`).join('')}</span></div>`).join('')}
+    <div class="hga">${Array.from({length:22},(_,k)=>`<i class="hgtk${[1,4,11,17,22].includes(k+1)?' b':''}" style="left:${pc((k)/21*100)}"></i>`).join('')}${[[4,'y'],[11,'r'],[17,'g']].map(([d,c])=>`<i class="hgd ${c}" style="left:${pc((d-1)/21*100)}"></i>`).join('')}</div>
+    <div class="hgx">${[1,4,11,17,22].map(d=>`<span style="left:${pc(pos(d))}">${d}</span>`).join('')}</div><p class="hgl">Oktober 2026 · seluruh SPBU Bali</p></div>
+   <div class="hgr">${HG.map((g,k)=>`<button class="hgans" data-step="${g.st}" data-g="${k}" style="--q:${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${g.ic}</svg><span><b>${g.a}</b><small>${g.s}</small></span><em>›</em></button>`).join('')}</div>`;
+  $$('.hgc',el).forEach(b=>b.onclick=()=>{const k=+b.dataset.hm;S.hm=S.hm===k?-1:k;poke();});
+  return{el,enter(){hw=-1;},sync(){el.classList.toggle('tight',el.clientHeight<430);const g=S.hw||0;if(g!==hw){hw=g;el.dataset.hw=g;}
+    el.dataset.hm=S.hm>=0?S.hm:'';$$('[data-g]',el).forEach(e=>e.classList.toggle('on',S.hm>=0&&+e.dataset.g===S.hm));$$('.hgc',el).forEach((b,q)=>b.setAttribute('aria-pressed',S.hm===q));}};}
 
 /* ---------- Room: six steps, steps 2 to 6 repeated every day (deck slide 5) ---------- */
 const CS6=[['Data masuk','ATG · QR/EDC · laporan · AI publik',0],['Baca 7 indikator','Banding dengan 3 ambang',13],['SBM verifikasi','Cek lapangan ≤ 30 menit',0],['Tetapkan status','Per SPBU · wilayah bila ≥ 5% Krisis',0],['Jalankan kartu aksi','Tindakan bertenggat',14],['Komunikasi dan turun','Satu pintu · turun per 24 jam aman',0]];

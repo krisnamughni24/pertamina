@@ -211,7 +211,7 @@
 #stage .e-card .clk{position:absolute;left:clamp(6px,2cqw,30px);top:clamp(6px,3cqh,30px);z-index:2}
 #stage .clk{display:grid;place-items:center;width:clamp(96px,15cqw,150px);aspect-ratio:1;filter:drop-shadow(0 8px 18px #04102433)}
 #stage .clk svg{position:absolute;inset:0;rotate:-90deg}#stage .clk .bg{fill:var(--surface);stroke:var(--line);stroke-width:8}
-#stage .clk .fg{fill:none;stroke:var(--sc);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1s cubic-bezier(.2,.75,.2,1)}
+#stage .clk .fg{fill:none;stroke:var(--sc);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .34s cubic-bezier(.2,.75,.2,1)}
 #stage .clk div{position:relative;display:grid;justify-items:center;text-align:center;gap:2px}
 #stage .ct{font:500 clamp(20px,3.2cqw,30px)/1.05 Jost,sans-serif;color:var(--ink)}#stage .cw{font-size:11px;line-height:1.25;color:var(--mute);max-width:13ch}
 #stage .kc{background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #04102440}
@@ -222,10 +222,10 @@
 #stage .kc dl{display:grid;grid-template-columns:1.5fr .7fr 1.2fr;gap:12px;margin:0;padding:10px 18px;border-bottom:1px solid var(--line)}
 #stage .kc dt{font:700 10.5px "Libre Franklin",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}#stage .kc dd{margin:0;font-size:13px;line-height:1.3;color:var(--ink)}
 #stage .kc ol{list-style:none;margin:0;padding:6px 8px}
-#stage .kc li{display:grid;grid-template-columns:20px 84px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;font-size:13.5px;line-height:1.3;color:var(--ink);cursor:pointer;opacity:.5;transition:background .35s,opacity .35s}
+#stage .kc li{display:grid;grid-template-columns:20px 84px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;font-size:13.5px;line-height:1.3;color:var(--ink);cursor:pointer;opacity:.5;transition:background .12s,opacity .12s}
 #stage .kc li.done{opacity:1}#stage .kc li.cur{background:color-mix(in srgb,var(--sc) 20%,transparent)}
 #stage .ck{position:relative;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--line)}
-#stage .done .ck{background:var(--s0);box-shadow:none}#stage .done .ck::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg;animation:tickin .3s backwards}
+#stage .done .ck{background:var(--s0);box-shadow:none}#stage .done .ck::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg;animation:tickin .1s backwards}
 #stage .kc .pl{position:static;justify-self:start;font:600 11.5px "Libre Franklin",sans-serif;padding:2px 9px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--sc);color:var(--ink);white-space:nowrap}
 #stage .by{max-width:120px;text-align:right;font-size:11.5px;color:var(--mute)}
 #stage .kc footer{padding:4px 18px 10px;font-size:11px;color:var(--mute)}
@@ -516,35 +516,40 @@
 #stage .svq{width:100%;height:100%;display:block;overflow:visible}
 
 /* ---------- How Might We (scene 25): from what Bali showed, through two questions, to the answers ---------- */
-#stage .e-hmw{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);column-gap:clamp(22px,5cqw,56px);align-content:center;align-items:center;position:relative}
-#stage .e-hmw .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#stage .e-hmw .hw{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 5;transition:stroke .3s,opacity .3s,stroke-width .3s}
-#stage .e-hmw.fresh .hw{animation:soft 1s .9s backwards}
-#stage .e-hmw[data-hm="0"] .hw[data-g="0"],#stage .e-hmw[data-hm="1"] .hw[data-g="1"]{stroke:var(--red);stroke-width:3;stroke-dasharray:none}
-#stage .e-hmw[data-hm="0"] .hw[data-g="1"],#stage .e-hmw[data-hm="1"] .hw[data-g="0"]{opacity:.25}
-#stage .hk{display:grid;gap:10px;position:relative}
-#stage .hk .kick{margin-left:2px}
-#stage .hp,#stage .hq,#stage .ha{text-align:left;border-radius:14px;transition:box-shadow .3s,opacity .3s,translate .2s,background .3s;animation:up .55s cubic-bezier(.2,.75,.2,1) backwards}
-#stage .hp{display:flex;gap:8px;align-items:center;padding:9px 12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-size:13px;line-height:1.35;color:var(--text);animation-delay:calc(.15s + var(--q)*.1s)}
-#stage .hp i{margin-left:auto;font:600 16px Jost,sans-serif;color:var(--mute);font-style:normal}
-#stage .hq{display:grid;gap:6px;padding:14px 16px;background:color-mix(in srgb,#f2b705 18%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#f2b705 70%,transparent);animation-delay:calc(.55s + var(--q)*.15s)}
-#stage .hq b{font:600 13px "Libre Franklin",sans-serif;letter-spacing:.06em;color:light-dark(#8a6400,#f2c94c)}
-#stage .hq span{font:500 clamp(14px,1.9cqw,17px)/1.32 Jost,sans-serif;color:var(--ink)}
-#stage .ha{display:grid;gap:3px;padding:12px 14px;background:var(--navy);color:#fff;animation-delay:calc(1s + var(--q)*.15s)}
-#stage .ha b{font:600 15px/1.25 Jost,sans-serif}#stage .ha span{font-size:12.5px;line-height:1.3;opacity:.85}#stage .ha em{font-style:normal;font-size:12px;color:#f2b705;margin-top:2px}
-#stage .hp:hover,#stage .hq:hover,#stage .ha:hover{translate:0 -1px}
+/* scene 25: two gaps on the October timeline, then the two HMW questions (data-hw=1), then the answers (data-hw=2) */
+#stage .e-hmw{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;--S:clamp(22px,5cqh,44px);--BH:clamp(140px,30cqh,212px)}
+#stage :is(.hgq,.hgr){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(10px,2.4cqw,22px)}
+#stage .hgc{display:grid;gap:5px;align-content:start;text-align:left;padding:clamp(10px,1.8cqh,16px) clamp(12px,2.2cqw,20px);border-radius:14px;background:var(--surface);box-shadow:0 10px 28px #0b2d5b1f;transition:opacity .3s,box-shadow .3s,translate .2s;animation:up .55s cubic-bezier(.2,.75,.2,1) calc(.1s + var(--q)*.14s) backwards}
+#stage .hgc b{font:700 11.5px "Libre Franklin",sans-serif;letter-spacing:.12em;color:var(--red)}
+#stage .hgc span{font:500 clamp(14px,2.4cqw,19px)/1.28 Jost,sans-serif;color:var(--ink)}
+#stage .hgc.on{box-shadow:0 10px 28px #0b2d5b1f,inset 0 0 0 2.5px var(--red)}
+#stage .hgt{position:relative;height:calc(var(--S) + var(--BH) + 54px)}
+#stage .hgg{position:absolute;top:var(--S);height:var(--BH);border-radius:12px;border:1.5px dashed var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:10px 6px;transition:background .5s,border-color .5s,opacity .3s}
+#stage .e-hmw.fresh .hgg{animation:up .55s cubic-bezier(.2,.75,.2,1) calc(.1s + var(--q)*.12s) backwards}
+#stage .hgg.y{--c:#f2b705;--ct:light-dark(#8a6400,#f2c94c)}#stage .hgg.r{--c:var(--red);--ct:var(--red)}
+#stage .e-hmw[data-hw="2"] .hgg{--c:#1f8a55;--ct:light-dark(#1a7a4b,#5fd08e)}
+#stage .hgg::before{content:"";position:absolute;left:50%;bottom:100%;margin-bottom:1px;width:2px;height:var(--S);background:var(--ink);opacity:.35;transform-origin:50% 0;scale:1 0;transition:scale .45s .2s}
+#stage .e-hmw:not([data-hw="0"]) .hgg::before{scale:1 1}
+#stage .hgh{display:grid;gap:3px}#stage .hgk{font:700 11.5px "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ct)}#stage .e-hmw[data-hw="2"] .hgk::after{content:" ✓"}
+#stage .hgs{font:600 clamp(12px,1.9cqw,14.5px)/1.25 "Libre Franklin",sans-serif;color:var(--ink)}
+#stage .hge{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#stage .hge i{font:600 clamp(10.5px,1.6cqw,12.5px)/1.25 "Libre Franklin",sans-serif;font-style:normal;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+#stage .hga{position:absolute;left:2%;right:2%;top:calc(var(--S) + var(--BH)/2 - 1.5px);height:3px;background:var(--ink);border-radius:2px}
+#stage .hgtk{position:absolute;top:-3px;width:2px;height:9px;translate:-50% 0;background:var(--ink)}#stage .hgtk.b{top:-6px;height:15px}
+#stage .hgd{position:absolute;top:-7px;width:17px;height:17px;translate:-50% 0;border-radius:50%;border:3px solid var(--surface);background:var(--c)}#stage .hgd.y{--c:#f2b705}#stage .hgd.r{--c:var(--red)}#stage .hgd.g{--c:#1f9d5a}
+#stage .hgx{position:absolute;left:0;right:0;top:calc(var(--S) + var(--BH) + 8px);height:18px}
+#stage .hgx span{position:absolute;translate:-50% 0;font:600 13px "Libre Franklin",sans-serif;color:var(--ink)}
+#stage .hgl{position:absolute;left:0;right:0;top:calc(var(--S) + var(--BH) + 30px);margin:0;text-align:center;font:600 12px "Libre Franklin",sans-serif;color:var(--mute)}
+#stage .hgr{margin-top:clamp(4px,1.2cqh,12px)}
+#stage .hgans{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;border-radius:12px;background:#1f8a55;color:#fff;transition:opacity .3s,translate .2s,box-shadow .3s;animation:up .55s cubic-bezier(.2,.75,.2,1) calc(.15s + var(--q)*.14s) backwards}
+#stage .hgans svg{width:26px;height:26px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#stage .hgans b{display:block;font:600 clamp(14px,2cqw,16px)/1.25 Jost,sans-serif}#stage .hgans small{display:block;font:500 12.5px/1.3 "Libre Franklin",sans-serif;opacity:.9}#stage .hgans em{margin-left:auto;font:600 20px Jost,sans-serif;font-style:normal}
+#stage :is(.hgc,.hgans):hover{translate:0 -1px}#stage .hgans.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 55%,transparent)}
+#stage .e-hmw[data-hw="0"] .hgq,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .hgr{visibility:hidden}
+#stage .e-hmw[data-hw="0"] .hgc,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .hgans{animation:none}
 #stage .e-hmw[data-hm="0"] [data-g="1"],#stage .e-hmw[data-hm="1"] [data-g="0"]{opacity:.35}
-#stage .hp.on{box-shadow:inset 0 0 0 2px var(--red)}#stage .hq.on{box-shadow:inset 0 0 0 2.5px var(--red)}#stage .ha.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 55%,transparent)}
-/* scene 25 in three steps: seen, then the questions (data-hw=1), then the answers (data-hw=2) */
-#stage .e-hmw .hk .kick{animation:up .5s cubic-bezier(.2,.75,.2,1) backwards}
-#stage .e-hmw[data-hw="0"] .h1,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .h2{visibility:hidden}
-#stage .e-hmw[data-hw="0"] .h1>*,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .h2>*{animation:none}
-#stage .e-hmw[data-hw="0"] .hw[data-g],#stage .e-hmw[data-hw="1"] .hw[data-w="2"][data-g]{opacity:0;animation:none}
-#stage .e-hmw.rvl .hq,#stage .e-hmw.rvl .ha{animation-delay:calc(.15s + var(--q)*.12s)}
-#stage .e-hmw.rvl .hw{transition:opacity .5s .25s,stroke .3s,stroke-width .3s}
-#stage .e-hmw.sm{grid-template-columns:minmax(0,1fr);row-gap:6px;align-content:start;overflow:auto}
-#stage .e-hmw.sm .wires{display:none}#stage .e-hmw.sm .hp{padding:7px 10px;font-size:12px}#stage .e-hmw.sm .hk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}#stage .e-hmw.sm .hk .kick{grid-column:1/-1}
-#stage .e-hmw.sm .hq{padding:8px 10px}#stage .e-hmw.sm .hq span{font-size:12.5px}#stage .e-hmw.sm .ha{padding:8px 10px}#stage .e-hmw.sm .ha span{display:none}
+#stage .e-hmw.sm{--S:18px;--BH:206px}#stage .e-hmw.sm .hgg{padding:8px 4px}#stage .e-hmw.sm .hge{gap:3px}#stage .e-hmw.sm .hge i{white-space:normal;padding:2px 6px;font-size:10px}#stage .e-hmw.sm .hgs{font-size:11.5px}#stage .e-hmw.sm .hgans{padding:9px 11px;gap:8px}#stage .e-hmw.sm .hgans svg{width:20px;height:20px}#stage .e-hmw.sm .hgans small{display:none}#stage .e-hmw.sm .hgc span{font-size:13px}
+#stage .e-hmw.tight{--S:12px;--BH:122px;align-content:start}#stage .e-hmw.tight :is(.hgs,.hgl){display:none}#stage .e-hmw.tight .hgt{height:calc(var(--S) + var(--BH) + 26px)}#stage .e-hmw.tight .hgc{padding:7px 9px;gap:2px}#stage .e-hmw.tight .hgc span{font-size:12px;line-height:1.22}#stage .e-hmw.tight .hgans{padding:7px 9px}#stage .e-hmw.tight .hgans b{font-size:12.5px}
 
 /* ---------- Six steps (scene 26) ---------- */
 #stage .e-cycle{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:8px}
@@ -631,7 +636,7 @@
 #stage .hck{margin-left:auto;display:flex;align-items:center;gap:8px}
 #stage .hck svg{width:42px;height:42px;rotate:-90deg;flex:none;order:2}
 #stage .hck .bg{fill:color-mix(in srgb,var(--sf) 16%,transparent);stroke:color-mix(in srgb,var(--sf) 30%,transparent);stroke-width:12}
-#stage .hck .fg{fill:none;stroke:var(--sf);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1s cubic-bezier(.2,.75,.2,1)}
+#stage .hck .fg{fill:none;stroke:var(--sf);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .34s cubic-bezier(.2,.75,.2,1)}
 #stage .hck b{font:600 20px Jost,sans-serif;color:var(--sf);font-variant-numeric:tabular-nums;white-space:nowrap}
 #stage .e-card[data-l="2"]{padding-left:clamp(14px,4cqw,60px)}
 

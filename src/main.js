@@ -196,7 +196,7 @@ const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=
  23:()=>{S.day=11;S.kt=cameBack?[1,1,1,1]:[0,0,0,0];S.done=cameBack?1:0;S.ktSeq=null;},24:()=>{S.day=16;S.gs=cameBack?5:0;S.done=cameBack?1:0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;S.hw=cameBack?2:0;S.done=cameBack?1:0;hwShow();},26:()=>{S.day=4;S.ce=cameBack?5:-1;S.cy=-1;S.done=cameBack?1:0;},27:()=>{S.day=16;S.rk=cameBack?1:0;S.done=cameBack?1:0;S.uv=0;}};
 /* Six steps (scene 26): the Bali example, one event of the deck's timeline per turn of the loop */
 function runCycle(from){S.ce=from;S.cy=-1;wake();if(calm.matches){S.ce=5;wake();return;}play(2900,()=>{S.ce++;wake();return S.ce<5;});}
-function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(1900,()=>{S.step++;showClock();return S.step<n;});}
+function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(630,()=>{S.step++;showClock();return S.step<n;});}
 function runH(){show4();play(1500,()=>{S.h++;show4();return S.h<6;});}
 
 /* Film: the story plays by itself, including the events and the controls. Any touch or key hands it back to the viewer */

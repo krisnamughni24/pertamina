@@ -263,7 +263,7 @@ a{color:inherit}
 #stage .e-card .clk{position:absolute;left:clamp(6px,2cqw,30px);top:clamp(6px,3cqh,30px);z-index:2}
 #stage .clk{display:grid;place-items:center;width:clamp(96px,15cqw,150px);aspect-ratio:1;filter:drop-shadow(0 8px 18px #04102433)}
 #stage .clk svg{position:absolute;inset:0;rotate:-90deg}#stage .clk .bg{fill:var(--surface);stroke:var(--line);stroke-width:8}
-#stage .clk .fg{fill:none;stroke:var(--sc);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1s cubic-bezier(.2,.75,.2,1)}
+#stage .clk .fg{fill:none;stroke:var(--sc);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .34s cubic-bezier(.2,.75,.2,1)}
 #stage .clk div{position:relative;display:grid;justify-items:center;text-align:center;gap:2px}
 #stage .ct{font:500 clamp(20px,3.2cqw,30px)/1.05 Jost,sans-serif;color:var(--ink)}#stage .cw{font-size:11px;line-height:1.25;color:var(--mute);max-width:13ch}
 #stage .kc{background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #04102440}
@@ -274,10 +274,10 @@ a{color:inherit}
 #stage .kc dl{display:grid;grid-template-columns:1.5fr .7fr 1.2fr;gap:12px;margin:0;padding:10px 18px;border-bottom:1px solid var(--line)}
 #stage .kc dt{font:700 10.5px "Libre Franklin",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}#stage .kc dd{margin:0;font-size:13px;line-height:1.3;color:var(--ink)}
 #stage .kc ol{list-style:none;margin:0;padding:6px 8px}
-#stage .kc li{display:grid;grid-template-columns:20px 84px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;font-size:13.5px;line-height:1.3;color:var(--ink);cursor:pointer;opacity:.5;transition:background .35s,opacity .35s}
+#stage .kc li{display:grid;grid-template-columns:20px 84px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 10px;border-radius:9px;font-size:13.5px;line-height:1.3;color:var(--ink);cursor:pointer;opacity:.5;transition:background .12s,opacity .12s}
 #stage .kc li.done{opacity:1}#stage .kc li.cur{background:color-mix(in srgb,var(--sc) 20%,transparent)}
 #stage .ck{position:relative;width:18px;height:18px;border-radius:5px;box-shadow:inset 0 0 0 2px var(--line)}
-#stage .done .ck{background:var(--s0);box-shadow:none}#stage .done .ck::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg;animation:tickin .3s backwards}
+#stage .done .ck{background:var(--s0);box-shadow:none}#stage .done .ck::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;rotate:45deg;animation:tickin .1s backwards}
 #stage .kc .pl{position:static;justify-self:start;font:600 11.5px "Libre Franklin",sans-serif;padding:2px 9px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--sc);color:var(--ink);white-space:nowrap}
 #stage .by{max-width:120px;text-align:right;font-size:11.5px;color:var(--mute)}
 #stage .kc footer{padding:4px 18px 10px;font-size:11px;color:var(--mute)}
@@ -568,35 +568,40 @@ a{color:inherit}
 #stage .svq{width:100%;height:100%;display:block;overflow:visible}
 
 /* ---------- How Might We (scene 25): from what Bali showed, through two questions, to the answers ---------- */
-#stage .e-hmw{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.9fr);column-gap:clamp(22px,5cqw,56px);align-content:center;align-items:center;position:relative}
-#stage .e-hmw .wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#stage .e-hmw .hw{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 5;transition:stroke .3s,opacity .3s,stroke-width .3s}
-#stage .e-hmw.fresh .hw{animation:soft 1s .9s backwards}
-#stage .e-hmw[data-hm="0"] .hw[data-g="0"],#stage .e-hmw[data-hm="1"] .hw[data-g="1"]{stroke:var(--red);stroke-width:3;stroke-dasharray:none}
-#stage .e-hmw[data-hm="0"] .hw[data-g="1"],#stage .e-hmw[data-hm="1"] .hw[data-g="0"]{opacity:.25}
-#stage .hk{display:grid;gap:10px;position:relative}
-#stage .hk .kick{margin-left:2px}
-#stage .hp,#stage .hq,#stage .ha{text-align:left;border-radius:14px;transition:box-shadow .3s,opacity .3s,translate .2s,background .3s;animation:up .55s cubic-bezier(.2,.75,.2,1) backwards}
-#stage .hp{display:flex;gap:8px;align-items:center;padding:9px 12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-size:13px;line-height:1.35;color:var(--text);animation-delay:calc(.15s + var(--q)*.1s)}
-#stage .hp i{margin-left:auto;font:600 16px Jost,sans-serif;color:var(--mute);font-style:normal}
-#stage .hq{display:grid;gap:6px;padding:14px 16px;background:color-mix(in srgb,#f2b705 18%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#f2b705 70%,transparent);animation-delay:calc(.55s + var(--q)*.15s)}
-#stage .hq b{font:600 13px "Libre Franklin",sans-serif;letter-spacing:.06em;color:light-dark(#8a6400,#f2c94c)}
-#stage .hq span{font:500 clamp(14px,1.9cqw,17px)/1.32 Jost,sans-serif;color:var(--ink)}
-#stage .ha{display:grid;gap:3px;padding:12px 14px;background:var(--navy);color:#fff;animation-delay:calc(1s + var(--q)*.15s)}
-#stage .ha b{font:600 15px/1.25 Jost,sans-serif}#stage .ha span{font-size:12.5px;line-height:1.3;opacity:.85}#stage .ha em{font-style:normal;font-size:12px;color:#f2b705;margin-top:2px}
-#stage .hp:hover,#stage .hq:hover,#stage .ha:hover{translate:0 -1px}
+/* scene 25: two gaps on the October timeline, then the two HMW questions (data-hw=1), then the answers (data-hw=2) */
+#stage .e-hmw{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;--S:clamp(22px,5cqh,44px);--BH:clamp(140px,30cqh,212px)}
+#stage :is(.hgq,.hgr){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(10px,2.4cqw,22px)}
+#stage .hgc{display:grid;gap:5px;align-content:start;text-align:left;padding:clamp(10px,1.8cqh,16px) clamp(12px,2.2cqw,20px);border-radius:14px;background:var(--surface);box-shadow:0 10px 28px #0b2d5b1f;transition:opacity .3s,box-shadow .3s,translate .2s;animation:up .55s cubic-bezier(.2,.75,.2,1) calc(.1s + var(--q)*.14s) backwards}
+#stage .hgc b{font:700 11.5px "Libre Franklin",sans-serif;letter-spacing:.12em;color:var(--red)}
+#stage .hgc span{font:500 clamp(14px,2.4cqw,19px)/1.28 Jost,sans-serif;color:var(--ink)}
+#stage .hgc.on{box-shadow:0 10px 28px #0b2d5b1f,inset 0 0 0 2.5px var(--red)}
+#stage .hgt{position:relative;height:calc(var(--S) + var(--BH) + 54px)}
+#stage .hgg{position:absolute;top:var(--S);height:var(--BH);border-radius:12px;border:1.5px dashed var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:10px 6px;transition:background .5s,border-color .5s,opacity .3s}
+#stage .e-hmw.fresh .hgg{animation:up .55s cubic-bezier(.2,.75,.2,1) calc(.1s + var(--q)*.12s) backwards}
+#stage .hgg.y{--c:#f2b705;--ct:light-dark(#8a6400,#f2c94c)}#stage .hgg.r{--c:var(--red);--ct:var(--red)}
+#stage .e-hmw[data-hw="2"] .hgg{--c:#1f8a55;--ct:light-dark(#1a7a4b,#5fd08e)}
+#stage .hgg::before{content:"";position:absolute;left:50%;bottom:100%;margin-bottom:1px;width:2px;height:var(--S);background:var(--ink);opacity:.35;transform-origin:50% 0;scale:1 0;transition:scale .45s .2s}
+#stage .e-hmw:not([data-hw="0"]) .hgg::before{scale:1 1}
+#stage .hgh{display:grid;gap:3px}#stage .hgk{font:700 11.5px "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ct)}#stage .e-hmw[data-hw="2"] .hgk::after{content:" ✓"}
+#stage .hgs{font:600 clamp(12px,1.9cqw,14.5px)/1.25 "Libre Franklin",sans-serif;color:var(--ink)}
+#stage .hge{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#stage .hge i{font:600 clamp(10.5px,1.6cqw,12.5px)/1.25 "Libre Franklin",sans-serif;font-style:normal;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+#stage .hga{position:absolute;left:2%;right:2%;top:calc(var(--S) + var(--BH)/2 - 1.5px);height:3px;background:var(--ink);border-radius:2px}
+#stage .hgtk{position:absolute;top:-3px;width:2px;height:9px;translate:-50% 0;background:var(--ink)}#stage .hgtk.b{top:-6px;height:15px}
+#stage .hgd{position:absolute;top:-7px;width:17px;height:17px;translate:-50% 0;border-radius:50%;border:3px solid var(--surface);background:var(--c)}#stage .hgd.y{--c:#f2b705}#stage .hgd.r{--c:var(--red)}#stage .hgd.g{--c:#1f9d5a}
+#stage .hgx{position:absolute;left:0;right:0;top:calc(var(--S) + var(--BH) + 8px);height:18px}
+#stage .hgx span{position:absolute;translate:-50% 0;font:600 13px "Libre Franklin",sans-serif;color:var(--ink)}
+#stage .hgl{position:absolute;left:0;right:0;top:calc(var(--S) + var(--BH) + 30px);margin:0;text-align:center;font:600 12px "Libre Franklin",sans-serif;color:var(--mute)}
+#stage .hgr{margin-top:clamp(4px,1.2cqh,12px)}
+#stage .hgans{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;border-radius:12px;background:#1f8a55;color:#fff;transition:opacity .3s,translate .2s,box-shadow .3s;animation:up .55s cubic-bezier(.2,.75,.2,1) calc(.15s + var(--q)*.14s) backwards}
+#stage .hgans svg{width:26px;height:26px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#stage .hgans b{display:block;font:600 clamp(14px,2cqw,16px)/1.25 Jost,sans-serif}#stage .hgans small{display:block;font:500 12.5px/1.3 "Libre Franklin",sans-serif;opacity:.9}#stage .hgans em{margin-left:auto;font:600 20px Jost,sans-serif;font-style:normal}
+#stage :is(.hgc,.hgans):hover{translate:0 -1px}#stage .hgans.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 55%,transparent)}
+#stage .e-hmw[data-hw="0"] .hgq,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .hgr{visibility:hidden}
+#stage .e-hmw[data-hw="0"] .hgc,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .hgans{animation:none}
 #stage .e-hmw[data-hm="0"] [data-g="1"],#stage .e-hmw[data-hm="1"] [data-g="0"]{opacity:.35}
-#stage .hp.on{box-shadow:inset 0 0 0 2px var(--red)}#stage .hq.on{box-shadow:inset 0 0 0 2.5px var(--red)}#stage .ha.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 55%,transparent)}
-/* scene 25 in three steps: seen, then the questions (data-hw=1), then the answers (data-hw=2) */
-#stage .e-hmw .hk .kick{animation:up .5s cubic-bezier(.2,.75,.2,1) backwards}
-#stage .e-hmw[data-hw="0"] .h1,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .h2{visibility:hidden}
-#stage .e-hmw[data-hw="0"] .h1>*,#stage .e-hmw:is([data-hw="0"],[data-hw="1"]) .h2>*{animation:none}
-#stage .e-hmw[data-hw="0"] .hw[data-g],#stage .e-hmw[data-hw="1"] .hw[data-w="2"][data-g]{opacity:0;animation:none}
-#stage .e-hmw.rvl .hq,#stage .e-hmw.rvl .ha{animation-delay:calc(.15s + var(--q)*.12s)}
-#stage .e-hmw.rvl .hw{transition:opacity .5s .25s,stroke .3s,stroke-width .3s}
-#stage .e-hmw.sm{grid-template-columns:minmax(0,1fr);row-gap:6px;align-content:start;overflow:auto}
-#stage .e-hmw.sm .wires{display:none}#stage .e-hmw.sm .hp{padding:7px 10px;font-size:12px}#stage .e-hmw.sm .hk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}#stage .e-hmw.sm .hk .kick{grid-column:1/-1}
-#stage .e-hmw.sm .hq{padding:8px 10px}#stage .e-hmw.sm .hq span{font-size:12.5px}#stage .e-hmw.sm .ha{padding:8px 10px}#stage .e-hmw.sm .ha span{display:none}
+#stage .e-hmw.sm{--S:18px;--BH:206px}#stage .e-hmw.sm .hgg{padding:8px 4px}#stage .e-hmw.sm .hge{gap:3px}#stage .e-hmw.sm .hge i{white-space:normal;padding:2px 6px;font-size:10px}#stage .e-hmw.sm .hgs{font-size:11.5px}#stage .e-hmw.sm .hgans{padding:9px 11px;gap:8px}#stage .e-hmw.sm .hgans svg{width:20px;height:20px}#stage .e-hmw.sm .hgans small{display:none}#stage .e-hmw.sm .hgc span{font-size:13px}
+#stage .e-hmw.tight{--S:12px;--BH:122px;align-content:start}#stage .e-hmw.tight :is(.hgs,.hgl){display:none}#stage .e-hmw.tight .hgt{height:calc(var(--S) + var(--BH) + 26px)}#stage .e-hmw.tight .hgc{padding:7px 9px;gap:2px}#stage .e-hmw.tight .hgc span{font-size:12px;line-height:1.22}#stage .e-hmw.tight .hgans{padding:7px 9px}#stage .e-hmw.tight .hgans b{font-size:12.5px}
 
 /* ---------- Six steps (scene 26) ---------- */
 #stage .e-cycle{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:8px}
@@ -683,7 +688,7 @@ a{color:inherit}
 #stage .hck{margin-left:auto;display:flex;align-items:center;gap:8px}
 #stage .hck svg{width:42px;height:42px;rotate:-90deg;flex:none;order:2}
 #stage .hck .bg{fill:color-mix(in srgb,var(--sf) 16%,transparent);stroke:color-mix(in srgb,var(--sf) 30%,transparent);stroke-width:12}
-#stage .hck .fg{fill:none;stroke:var(--sf);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1s cubic-bezier(.2,.75,.2,1)}
+#stage .hck .fg{fill:none;stroke:var(--sf);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .34s cubic-bezier(.2,.75,.2,1)}
 #stage .hck b{font:600 20px Jost,sans-serif;color:var(--sf);font-variant-numeric:tabular-nums;white-space:nowrap}
 #stage .e-card[data-l="2"]{padding-left:clamp(14px,4cqw,60px)}
 
@@ -1246,11 +1251,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section class="s">
 <div class="cap">
 <p class="when">Masalah</p>
-<h2>Dua pertanyaan kunci.</h2>
+<h2>Dua celah, dua pertanyaan.</h2>
 <p>Untuk SBM dan pengawas SPBU.</p>
 <button class="btn" data-act id="hwb">Rumuskan pertanyaan</button>
 <div class="row gdots" id="hwx" aria-label="Langkah"><button data-hw="0" aria-label="Langkah 1">1</button><button data-hw="1" aria-label="Langkah 2">2</button><button data-hw="2" aria-label="Langkah 3">3</button></div>
-<p class="src">SBM = Sales Branch Manager</p>
+<p class="src">Celah 1: ATG seluruh SPBU Bali, 1–22 Okt 2026. Celah 2: wawancara SBM Retail Bali, Nov 2026. SBM = Sales Branch Manager · HMW = How Might We</p>
 </div><div class="view"></div>
 </section>
 <section class="s">
@@ -1682,7 +1687,7 @@ const ENTER={0:()=>S.day=3,1:()=>{S.day=3;runBr('');},2:()=>S.day=3,3:()=>S.day=
  23:()=>{S.day=11;S.kt=cameBack?[1,1,1,1]:[0,0,0,0];S.done=cameBack?1:0;S.ktSeq=null;},24:()=>{S.day=16;S.gs=cameBack?5:0;S.done=cameBack?1:0;S.lk=-1;gsShow();},25:()=>{S.day=16;S.hm=-1;S.hw=cameBack?2:0;S.done=cameBack?1:0;hwShow();},26:()=>{S.day=4;S.ce=cameBack?5:-1;S.cy=-1;S.done=cameBack?1:0;},27:()=>{S.day=16;S.rk=cameBack?1:0;S.done=cameBack?1:0;S.uv=0;}};
 /* Six steps (scene 26): the Bali example, one event of the deck's timeline per turn of the loop */
 function runCycle(from){S.ce=from;S.cy=-1;wake();if(calm.matches){S.ce=5;wake();return;}play(2900,()=>{S.ce++;wake();return S.ce<5;});}
-function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(1900,()=>{S.step++;showClock();return S.step<n;});}
+function runClock(){const n=(CK[S.ks||0]||[0]).length-1;S.step=calm.matches?n:0;showClock();if(!calm.matches)play(630,()=>{S.step++;showClock();return S.step<n;});}
 function runH(){show4();play(1500,()=>{S.h++;show4();return S.h<6;});}
 
 /* Film: the story plays by itself, including the events and the controls. Any touch or key hands it back to the viewer */
@@ -2168,24 +2173,21 @@ function lineRoom(){
     $('.rd',s1).textContent=hov?`${hov} Okt · stok ${nf(STOCK[hov-1])} KL`+(g>=3||qm>0?` · masuk ${nf(IN[hov-1])} · terjual ${nf(OUT[hov-1])}`:''):'';}};}
 
 /* ---------- Room: How Might We, from what Bali showed to what answers it (deck slide 4) ---------- */
-const HPB=[['4 Okt: kiriman 59%',24,0],['4–10 Okt: tanpa status',24,0],['SPBU tolak 24 jam',23,1],['Pembatasan baru 17 Okt',24,1]],
- HQS=['Membaca tanda dini sebagai pemicu tindakan?','Siap tenaga, pasokan, koordinasi sebelum lonjakan?'],
- HAS=[['7 indikator · 4 status','',13],['Kartu aksi bertenggat','',14]];
+/* Scene 25: two gaps on the October timeline become the two How Might We questions (deck slide 4).
+   Gap 1 evidence is the ATG data (59% delivery on 4 Okt, seven days without a status); gap 2 evidence is
+   the SBM Retail Bali interview (Full Data deck slide 4). Answers come from the Bali test (deck slide 5). */
+const HG=[{d:[4,10],c:'y',k:'Celah 1',t:'Tanda ada, tidak dibaca',ev:['Kiriman 59%','7 hari tanpa status'],q:'Bagaimana membaca tanda dini sebagai pemicu tindakan?',a:'7 indikator · 4 status',s:'Waspada menyala 4 Okt',st:13,ic:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.5"/>'},
+ {d:[11,17],c:'r',k:'Celah 2',t:'Lonjakan datang, SPBU belum siap',ev:['Buka 24 jam mendadak','Belum ada kesepakatan Pemda'],q:'Bagaimana menyiapkan tenaga, pasokan, dan koordinasi sebelum lonjakan?',a:'Kartu aksi bertenggat',s:'Usulan ke Pemda 12 Okt',st:14,ic:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'}];
 function hmwRoom(){
-  const el=el_('div','env e-hmw');let sz='',hw=-1;
-  el.innerHTML=`<svg class="wires" aria-hidden="true"></svg>
-   <div class="hk h0"><small class="kick">Yang terlihat</small>${HPB.map((p,k)=>`<button class="hp" data-step="${p[1]}" data-g="${p[2]}" style="--q:${k}"><span>${esc(p[0])}</span><i>›</i></button>`).join('')}</div>
-   <div class="hk h1"><small class="kick">How might we</small>${HQS.map((q,k)=>`<button class="hq" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>HMW ${k+1}</b><span>${esc(q)}</span></button>`).join('')}</div>
-   <div class="hk h2"><small class="kick">Jawaban</small>${HAS.map((a,k)=>`<button class="ha" data-step="${a[2]}" data-g="${k}" style="--q:${k}"><b>${a[0]}</b><em>Strategy ›</em></button>`).join('')}</div>`;
-  $$('.hq',el).forEach(b=>b.onclick=()=>{const k=+b.dataset.hm;S.hm=S.hm===k?-1:k;poke();});
-  const wires=$('.wires',el);
-  function wire(){const rr=el.getBoundingClientRect(),sc=rr.width/el.offsetWidth||1,loc=e=>{const r=e.getBoundingClientRect();return{l:(r.left-rr.left)/sc,r:(r.right-rr.left)/sc,y:(r.top+r.height/2-rr.top)/sc};};
-    const P=$$('.hp',el).map(loc),Q=$$('.hq',el).map(loc),A=$$('.ha',el).map(loc),c=(a,b,g,w)=>{const m=(a.r+b.l)/2;return`<path class="hw" data-g="${g}" data-w="${w}" pathLength="100" d="M${a.r.toFixed(1)},${a.y.toFixed(1)} C${m.toFixed(1)},${a.y.toFixed(1)} ${m.toFixed(1)},${b.y.toFixed(1)} ${b.l.toFixed(1)},${b.y.toFixed(1)}"/>`;};
-    wires.setAttribute('viewBox',`0 0 ${el.offsetWidth} ${el.offsetHeight}`);
-    wires.innerHTML=HPB.map((p,k)=>c(P[k],Q[p[2]],p[2],1)).join('')+HQS.map((q,k)=>c(Q[k],A[k],k,2)).join('');}
-  return{el,enter(){sz='';hw=-1;el.classList.remove('rvl');},sync(){const k=[el.offsetWidth,el.offsetHeight,el.classList.contains('sm')].join();if(k!==sz){sz=k;requestAnimationFrame(wire);}
-    const g=S.hw||0;if(g!==hw){if(hw>=0&&g>hw)el.classList.add('rvl');hw=g;el.dataset.hw=g;}
-    el.dataset.hm=S.hm>=0?S.hm:'';$$('[data-g]',el).forEach(e=>e.classList.toggle('on',S.hm>=0&&+e.dataset.g===S.hm));$$('.hq',el).forEach((b,q)=>b.setAttribute('aria-pressed',S.hm===q));}};}
+  const el=el_('div','env e-hmw'),pos=d=>2+(d-1)/21*96,dw=96/21,pc=v=>v.toFixed(2)+'%';let hw=-1;
+  el.innerHTML=`<div class="hgq">${HG.map((g,k)=>`<button class="hgc" data-hm="${k}" data-g="${k}" style="--q:${k}"><b>HMW ${k+1}</b><span>${esc(g.q)}</span></button>`).join('')}</div>
+   <div class="hgt">${HG.map((g,k)=>`<div class="hgg ${g.c}" data-g="${k}" style="left:${pc(pos(g.d[0])-dw/2)};width:${pc((g.d[1]-g.d[0]+1)*dw)};--q:${k}"><span class="hgh"><b class="hgk">${g.k}</b><span class="hgs">${esc(g.t)}</span></span><span class="hge">${g.ev.map(e=>`<i>${esc(e)}</i>`).join('')}</span></div>`).join('')}
+    <div class="hga">${Array.from({length:22},(_,k)=>`<i class="hgtk${[1,4,11,17,22].includes(k+1)?' b':''}" style="left:${pc((k)/21*100)}"></i>`).join('')}${[[4,'y'],[11,'r'],[17,'g']].map(([d,c])=>`<i class="hgd ${c}" style="left:${pc((d-1)/21*100)}"></i>`).join('')}</div>
+    <div class="hgx">${[1,4,11,17,22].map(d=>`<span style="left:${pc(pos(d))}">${d}</span>`).join('')}</div><p class="hgl">Oktober 2026 · seluruh SPBU Bali</p></div>
+   <div class="hgr">${HG.map((g,k)=>`<button class="hgans" data-step="${g.st}" data-g="${k}" style="--q:${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${g.ic}</svg><span><b>${g.a}</b><small>${g.s}</small></span><em>›</em></button>`).join('')}</div>`;
+  $$('.hgc',el).forEach(b=>b.onclick=()=>{const k=+b.dataset.hm;S.hm=S.hm===k?-1:k;poke();});
+  return{el,enter(){hw=-1;},sync(){el.classList.toggle('tight',el.clientHeight<430);const g=S.hw||0;if(g!==hw){hw=g;el.dataset.hw=g;}
+    el.dataset.hm=S.hm>=0?S.hm:'';$$('[data-g]',el).forEach(e=>e.classList.toggle('on',S.hm>=0&&+e.dataset.g===S.hm));$$('.hgc',el).forEach((b,q)=>b.setAttribute('aria-pressed',S.hm===q));}};}
 
 /* ---------- Room: six steps, steps 2 to 6 repeated every day (deck slide 5) ---------- */
 const CS6=[['Data masuk','ATG · QR/EDC · laporan · AI publik',0],['Baca 7 indikator','Banding dengan 3 ambang',13],['SBM verifikasi','Cek lapangan ≤ 30 menit',0],['Tetapkan status','Per SPBU · wilayah bila ≥ 5% Krisis',0],['Jalankan kartu aksi','Tindakan bertenggat',14],['Komunikasi dan turun','Satu pintu · turun per 24 jam aman',0]];

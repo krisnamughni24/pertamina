@@ -1217,6 +1217,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <h2>Satu SPBU, <b>17 hari</b>.</h2>
 <div class="row chips" id="lmode"><button data-lm="0">Tanpa protokol</button><button data-lm="1">Dengan protokol</button><button data-lm="2">Bandingkan</button></div>
 <div class="row lrun"><button class="btn" id="lplay">Jalan ▶</button><div class="row chips" id="lsp"><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="3">3×</button></div></div>
+<div class="lcmp" id="lcmp" aria-live="polite" hidden></div>
 <details id="lvar"><summary>Ubah asumsi</summary><div class="vars"></div><div class="row"><button class="btn" id="lapply">Terapkan ▶</button><button class="btn alt" id="lreset">Reset</button></div></details>
 <p class="src">Model ilustratif · 2.200 kendaraan/hari</p>
 </div><div class="view"></div><div class="labp"></div>
@@ -1562,6 +1563,14 @@ input[type=range]::-moz-range-thumb{background:var(--navy)}
 #live.view{top:4px;right:4px}
 /* self-update notice (operator only) */
 .updn{position:fixed;z-index:96;left:50%;bottom:56px;transform:translateX(-50%);padding:9px 16px;border-radius:99px;background:var(--navy);color:#fff;font:600 13px "Libre Franklin",sans-serif;box-shadow:0 6px 20px #0b2d5b40}
+/* lab, Bandingkan: the comparison in words */
+.lcmp{display:grid;gap:8px;max-width:34em}
+.lcmp[hidden]{display:none}
+.lcmp p{margin:0;font-size:15px;line-height:1.45;color:var(--text)}
+.lcmp b{display:block;font:600 11.5px/1.3 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:1px}
+.lcmp .lcr{padding-top:8px;border-top:1px solid var(--hair);font:500 15px/1.4 "Libre Franklin",sans-serif;color:var(--ink)}
+.lcmp .lcr b{color:var(--red)}
+@media(max-width:819px){html:not(.fx) .lcmp p{font-size:14px}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -2339,7 +2348,7 @@ function lineRoom(){
 /* Scene 25: two gaps on the October timeline become the two How Might We questions (deck slide 4).
    Gap 1 evidence is the ATG data (59% delivery on 4 Okt, seven days without a status); gap 2 evidence is
    the SBM Retail Bali interview (Full Data deck slide 4). Answers come from the Bali test (deck slide 5). */
-const HG=[{d:[4,10],c:'y',k:'Celah 1',t:'Tanda ada, tidak dibaca',ev:['Kiriman 59%','7 hari tanpa status'],q:'Bagaimana membaca tanda dini sebagai pemicu tindakan?',a:'7 indikator · 4 status',s:'Waspada menyala 4 Okt',st:13,ic:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.5"/>'},
+const HG=[{d:[4,10],c:'y',k:'Celah 1',t:'Tanda ada, tidak terealisasi optimal',ev:['Kiriman 59%','7 hari tanpa status'],q:'Bagaimana membaca tanda dini sebagai pemicu tindakan?',a:'7 indikator · 4 status',s:'Waspada menyala 4 Okt',st:13,ic:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.5"/>'},
  {d:[11,17],c:'r',k:'Celah 2',t:'Lonjakan datang, SPBU belum siap',ev:['Buka 24 jam mendadak','Belum ada kesepakatan Pemda'],q:'Bagaimana menyiapkan tenaga, pasokan, dan koordinasi sebelum lonjakan?',a:'Kartu aksi bertenggat',s:'Usulan ke Pemda 12 Okt',st:14,ic:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'}];
 function hmwRoom(){
   const el=el_('div','env e-hmw'),pos=d=>2+(d-1)/21*96,dw=96/21,pc=v=>v.toFixed(2)+'%';let hw=-1;
@@ -2501,7 +2510,16 @@ function labPanel(){const el=$('.labp');if(!el||el.dataset.on)return;el.dataset.
   LS.sync=sync;sync();}
 let lbSent='';function labUI(){if(LIVE&&LIVE.role==='op'){const k=JSON.stringify([LS.mode,LS.play?1:0,LS.sp,LS.play?-1:LS.t,LV]);if(k!==lbSent){lbSent=k;liveTell({k:'lab',LS:{mode:LS.mode,t:LS.t,play:LS.play,sp:LS.sp},LV:{...LV}});}}press('#lmode button',b=>+b.dataset.lm===LS.mode);const p=$('#lplay');if(p){p.textContent=LS.play?'Jeda':LS.t>=LAB.HH-1?'Ulang ▶':'Jalan ▶';}press('#lsp button',b=>+b.dataset.s===LS.sp);
   $$('#lvar .var').forEach(v=>{const k=v.dataset.k,d=LBV.find(x=>x[0]===k);$('output',v).textContent=d[5](+$('input',v).value);v.classList.toggle('ch',+$('input',v).value!==LVD[k]);});
-  const ap=$('#lapply');if(ap)ap.classList.toggle('dirty',!!LS.dirty);}
+  const ap=$('#lapply');if(ap)ap.classList.toggle('dirty',!!LS.dirty);labNarr();}
+/* Bandingkan: the comparison told in three short lines, from the two runs (it follows the assumptions) */
+let lnKey='';function labNarr(){const el=$('#lcmp');if(!el)return;el.hidden=LS.mode!==2;if(LS.mode!==2||!LS.A||!LS.B)return;
+  const A=LS.A,B=LS.B,k=[A.qh,B.qh,LV.jeda].join();if(k===lnKey)return;lnKey=k;
+  const dy=h=>h==null?'—':`${LAB.D0+Math.floor(h/24)} Okt`,ev=(R,c)=>(R.ev.find(e=>e[2]===c)||[])[0],
+    a24=ev(A,'warn'),aRs=ev(A,'ok'),bW=ev(B,'st1'),P=B.pemda||{},k2=(B.cards.find(c=>c[2][0]==='K2')||[])[1],
+    eh=r=>r.S.filter(v=>v*LAB.DV*8<8.5).length,early=aRs!=null&&P.laku!=null?Math.round((aRs-P.laku)/24):0,cut=A.qh?Math.round((1-B.qh/A.qh)*100):0;
+  el.innerHTML=`<p><b>Tanpa protokol</b> SPBU bertahan sendiri. Buka 24 jam baru ${dy(a24)}, tanpa operator cadangan. Ganjil-genap baru ${dy(aRs)}.</p>
+   <p><b>Dengan protokol</b> Waspada menyala ${dy(bW)}. Kartu aksi menyiapkan SPBU lebih dulu${k2!=null?`, buka 24 jam dengan cadangan sejak ${dy(k2)}`:''}. Usulan ke Pemda ${dy(P.usul)}, pembatasan berlaku ${dy(P.laku)}${early>0?`, ${early} hari lebih awal`:''}.</p>
+   <p class="lcr"><b>Hasilnya di SPBU ini</b> jam antre ${cut>0?'−'+cut+'%':'sama'} · tunggu maks ${de1(A.maxW)}&nbsp;→ ${de1(B.maxW)}&nbsp;jam · stok habis ${eh(A)}&nbsp;→ ${eh(B)}&nbsp;jam</p>`;}
 let lbT=0,lbLast=0;function labTick(now){lbT=0;if(!LS.play||S.i!==21){LS.play=0;labUI();return;}const dt=Math.min(.1,(now-(lbLast||now))/1000);lbLast=now;
   LS.acc=(LS.acc||0)+dt*12*(LS.sp||1);if(LS.acc>=1){LS.t=Math.min(LAB.HH-1,LS.t+Math.floor(LS.acc));LS.acc%=1;LS.sync&&LS.sync();}
   if(LS.t>=LAB.HH-1){LS.play=0;labUI();return;}lbT=requestAnimationFrame(labTick);}
@@ -3526,7 +3544,7 @@ setTimeout(liveStart,0);
 /* ---------- Self-update (the copy served from GitHub through Vercel). Each build writes version.json beside index.html and
    stamps the same id here. When a newer build is online, the page reloads itself at a quiet moment and resumes the same
    scene and step. A live operator is never reloaded mid-broadcast: a small notice offers it instead. ---------- */
-const BUILD='519b0fe77f5e';
+const BUILD='b1b9959c7d2e';
 (()=>{if(!/^https?:$/.test(location.protocol)||/claude/i.test(location.hostname))return;
   const KR='protokol-resume',KT='protokol-upd';let pend=0,quiet=Date.now(),off=0,tried='';try{tried=sessionStorage.getItem(KT)||'';}catch(e){}
   ['pointerdown','keydown','wheel','touchstart'].forEach(t=>addEventListener(t,()=>{quiet=Date.now();},{passive:true,capture:true}));

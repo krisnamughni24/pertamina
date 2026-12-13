@@ -385,7 +385,7 @@ function lineRoom(){
 /* Scene 25: two gaps on the October timeline become the two How Might We questions (deck slide 4).
    Gap 1 evidence is the ATG data (59% delivery on 4 Okt, seven days without a status); gap 2 evidence is
    the SBM Retail Bali interview (Full Data deck slide 4). Answers come from the Bali test (deck slide 5). */
-const HG=[{d:[4,10],c:'y',k:'Celah 1',t:'Tanda ada, tidak dibaca',ev:['Kiriman 59%','7 hari tanpa status'],q:'Bagaimana membaca tanda dini sebagai pemicu tindakan?',a:'7 indikator · 4 status',s:'Waspada menyala 4 Okt',st:13,ic:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.5"/>'},
+const HG=[{d:[4,10],c:'y',k:'Celah 1',t:'Tanda ada, tidak terealisasi optimal',ev:['Kiriman 59%','7 hari tanpa status'],q:'Bagaimana membaca tanda dini sebagai pemicu tindakan?',a:'7 indikator · 4 status',s:'Waspada menyala 4 Okt',st:13,ic:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/><circle cx="12" cy="17" r="1.5"/>'},
  {d:[11,17],c:'r',k:'Celah 2',t:'Lonjakan datang, SPBU belum siap',ev:['Buka 24 jam mendadak','Belum ada kesepakatan Pemda'],q:'Bagaimana menyiapkan tenaga, pasokan, dan koordinasi sebelum lonjakan?',a:'Kartu aksi bertenggat',s:'Usulan ke Pemda 12 Okt',st:14,ic:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'}];
 function hmwRoom(){
   const el=el_('div','env e-hmw'),pos=d=>2+(d-1)/21*96,dw=96/21,pc=v=>v.toFixed(2)+'%';let hw=-1;

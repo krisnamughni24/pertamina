@@ -834,7 +834,9 @@ html.fx body{background:var(--bars)}
 html.fx #frame{position:fixed;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;overflow:clip;background:radial-gradient(120% 90% at 70% 20%,var(--glow),var(--sky) 70%);box-shadow:0 0 32px #0000002e}
 /* followers see the presentation only: the footer fades away except the live pill, and the scene takes the full height */
 .nav{transition:background-color .3s,border-color .3s}.nav>*{transition:opacity .3s,visibility .3s}
-.locked .nav{background:transparent;border-color:transparent;pointer-events:none}.locked .nav>:not(#live){opacity:0;visibility:hidden}
+.locked .nav{background:transparent;border-color:transparent;pointer-events:none}.locked .nav>:not(#live):not(#full){opacity:0;visibility:hidden}
+/* followers keep the full-screen button */
+.locked #full{pointer-events:auto;border-radius:99px;background:var(--surface);box-shadow:0 4px 18px #04102433}.locked #full:not([hidden]){display:flex}
 .locked #live{pointer-events:auto;background:var(--surface);box-shadow:0 4px 18px #04102433}
 /* backgrounds and the map fill the screen; scenes, data rooms and captions end above the pill */
 .locked #world,.locked .scrim,.locked #tags,.locked #stage,.locked #sheet{bottom:0}.locked .deck{bottom:46px}.locked #world{height:100%}

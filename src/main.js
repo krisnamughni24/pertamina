@@ -23,11 +23,11 @@ const GRPX=0;
 const KPI=[{v:'≤ 60',u:'menit',t:'waktu tunggu',w:'4–8 jam',a:8,s:4,b:1,q:'jam',la:'4–8 jam',lb:'≤ 60 menit'},{v:'≤ 7',u:'hari',t:'lama krisis',w:'13 hari',a:13,s:13,b:7,q:'hari',la:'13 hari',lb:'≤ 7 hari'},{v:'≤ 24',u:'jam',t:'usulan ke Pemda',w:'tidak tercatat',a:6,s:6,b:1,q:'hari',la:'±6 hari',lb:'≤ 24 jam'},{v:'≤ +16',u:'%',t:'penjualan puncak',w:'+35%',a:35,s:35,b:16,q:'1%',la:'+35%',lb:'≤ +16%'}];
 const FTXT=[['Malam hari. Belum ada tanda bahaya.','H+1 siang: tanda bahaya baru terbaca.','RAE baru diminta.','Antrean belum turun ke bawah kapasitas.','Usulan baru sampai ke Pemda.','Beban mulai turun.','Kembali ke titik awal setelah sekitar 6 hari.'],['19.00 Waspada: percakapan "BBM habis" 5 kali normal. 22.00: RAE diminta dari depot terdekat.','Krisis: beban 88% di 6 SPBU pusat kota. Kuota QR, usulan ke Pemda, lalu RAE tiba sore hari.','Beban turun di bawah ambang Krisis.','Waspada: beban di bawah 70%.','Normal: transaksi kembali biasa.','Normal, pantauan harian.','Normal, pantauan harian.']],FST=[1,2,2,1,0,0,0];
 const MON=[['Bulan 1','Pengesahan dan data'],['Bulan 2','Telaah dan simulasi meja'],['Bulan 3–5','Uji coba bayangan Bali, 3 bulan'],['Bulan 6','Revisi ambang'],['Setelahnya','Perluasan ke wilayah rawan']];
-const ACTS=[['Sistem',2],['Problem',5],['Strategy',3],['Simulasi',3],['Opportunity loss',1],['Keputusan',2]];
+const ACTS=[['Sistem',2],['Problem',5],['Strategy',3],['Simulasi 1',1],['Opportunity loss',1],['Simulasi 2',1],['Keputusan',2]];
 const N=29,LINK=[['Kapal',4],['Data Oktober',24],['Antrean',8]];
 /* Scenes shown, in the order of the outline. A scene's id is its place in the markup; the order on screen comes from KEEP
    (CSS order on each section), so scenes added later (ids 23+) can sit anywhere. Scenes not in KEEP are hidden. */
-const KEEP=[0,1,23,4,24,8,25,26,13,14,21,16,28,27,20,22],POS={};KEEP.forEach((k,p)=>POS[k]=p);const NV=KEEP.length;
+const KEEP=[0,1,23,4,24,8,25,26,13,14,21,27,28,20,22],POS={};KEEP.forEach((k,p)=>POS[k]=p);const NV=KEEP.length;
 document.querySelectorAll('.deck>.s').forEach((s,k)=>{s.classList.toggle('skip',!(k in POS));s.style.order=k in POS?POS[k]:99;});
 const snap=i=>KEEP.reduce((b,k)=>Math.abs(k-i)<Math.abs(b-i)?k:b,KEEP[0]),step=(i,d)=>KEEP[Math.max(0,Math.min(NV-1,POS[snap(i)]+d))];
 /* Speaker script: [seconds, text] */

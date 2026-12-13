@@ -1241,7 +1241,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 <section class="s">
 <div class="cap">
-<p class="when">Lab simulasi</p>
+<p class="when">Simulasi 1 · Lab</p>
 <h2>Satu SPBU, <b>17 hari</b>.</h2>
 <div class="row chips" id="lmode"><button data-lm="0">Tanpa protokol</button><button data-lm="1">Dengan protokol</button><button data-lm="2">Bandingkan</button></div>
 <div class="row lrun"><button class="btn" id="lplay">Jalan ▶</button><div class="row chips" id="lsp"><button data-s="1">1×</button><button data-s="2">2×</button><button data-s="3">3×</button></div></div>
@@ -1313,7 +1313,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </section>
 <section class="s">
 <div class="cap">
-<p class="when">Ilustrasi · kota 40 SPBU</p>
+<p class="when">Simulasi 2 · Ilustrasi · kota 40 SPBU</p>
 <h2>Stok cukup, <b>antrean tetap datang</b>.</h2>
 <p class="lead">Pesan viral "BBM akan habis". Stok depot cukup.</p>
 <div class="row chips" id="fmx"><button data-fm="1">Tanpa protokol</button><button data-fm="2">Dengan protokol</button><button data-fm="3">Bandingkan</button></div>
@@ -1653,11 +1653,11 @@ const IND=[['Volume per transaksi','QR MyPertamina, EDC','+10%','+25%','+50%'],[
 const KPI=[{v:'≤ 60',u:'menit',t:'waktu tunggu',w:'4–8 jam',a:8,s:4,b:1,q:'jam',la:'4–8 jam',lb:'≤ 60 menit'},{v:'≤ 7',u:'hari',t:'lama krisis',w:'13 hari',a:13,s:13,b:7,q:'hari',la:'13 hari',lb:'≤ 7 hari'},{v:'≤ 24',u:'jam',t:'usulan ke Pemda',w:'tidak tercatat',a:6,s:6,b:1,q:'hari',la:'±6 hari',lb:'≤ 24 jam'},{v:'≤ +16',u:'%',t:'penjualan puncak',w:'+35%',a:35,s:35,b:16,q:'1%',la:'+35%',lb:'≤ +16%'}];
 const FTXT=[['Malam hari. Belum ada tanda bahaya.','H+1 siang: tanda bahaya baru terbaca.','RAE baru diminta.','Antrean belum turun ke bawah kapasitas.','Usulan baru sampai ke Pemda.','Beban mulai turun.','Kembali ke titik awal setelah sekitar 6 hari.'],['19.00 Waspada: percakapan "BBM habis" 5 kali normal. 22.00: RAE diminta dari depot terdekat.','Krisis: beban 88% di 6 SPBU pusat kota. Kuota QR, usulan ke Pemda, lalu RAE tiba sore hari.','Beban turun di bawah ambang Krisis.','Waspada: beban di bawah 70%.','Normal: transaksi kembali biasa.','Normal, pantauan harian.','Normal, pantauan harian.']],FST=[1,2,2,1,0,0,0];
 const MON=[['Bulan 1','Pengesahan dan data'],['Bulan 2','Telaah dan simulasi meja'],['Bulan 3–5','Uji coba bayangan Bali, 3 bulan'],['Bulan 6','Revisi ambang'],['Setelahnya','Perluasan ke wilayah rawan']];
-const ACTS=[['Sistem',2],['Problem',5],['Strategy',3],['Simulasi',3],['Opportunity loss',1],['Keputusan',2]];
+const ACTS=[['Sistem',2],['Problem',5],['Strategy',3],['Simulasi 1',1],['Opportunity loss',1],['Simulasi 2',1],['Keputusan',2]];
 const N=29,LINK=[['Kapal',4],['Data Oktober',24],['Antrean',8]];
 /* Scenes shown, in the order of the outline. A scene's id is its place in the markup; the order on screen comes from KEEP
    (CSS order on each section), so scenes added later (ids 23+) can sit anywhere. Scenes not in KEEP are hidden. */
-const KEEP=[0,1,23,4,24,8,25,26,13,14,21,16,28,27,20,22],POS={};KEEP.forEach((k,p)=>POS[k]=p);const NV=KEEP.length;
+const KEEP=[0,1,23,4,24,8,25,26,13,14,21,27,28,20,22],POS={};KEEP.forEach((k,p)=>POS[k]=p);const NV=KEEP.length;
 document.querySelectorAll('.deck>.s').forEach((s,k)=>{s.classList.toggle('skip',!(k in POS));s.style.order=k in POS?POS[k]:99;});
 const snap=i=>KEEP.reduce((b,k)=>Math.abs(k-i)<Math.abs(b-i)?k:b,KEEP[0]),step=(i,d)=>KEEP[Math.max(0,Math.min(NV-1,POS[snap(i)]+d))];
 /* Speaker script: [seconds, text] */
@@ -2269,7 +2269,7 @@ const KTI={what:'<path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5
 const KT=[['what','Apa','Pasokan BBM kurang','pasokan masuk hingga 154%','Warga tetap mengantre','stok SPBU tipis 4–11 Okt',24],
  ['where','Di mana','Lonjakan musiman','','Gangguan tak terduga','petugas SPBU belum berpedoman',4],
  ['when','Kapan','Setelah 17 Oktober','','13–17 Oktober','puncak krisis 14–15 Okt',8],
- ['how','Sejauh apa','SPBU siap melayani','','13 hari','warga menunggu 4–8 jam',16]];
+ ['how','Sejauh apa','SPBU siap melayani','','13 hari','warga menunggu 4–8 jam',21]];
 /* each card flips on its own; the reveal button flips the rest in sequence. Flipping all four counts as the reveal */
 const ktOn=q=>!!(S.kt&&S.kt[q]);
 function ktFlip(q){const k=(S.kt||[0,0,0,0]).slice();k[q]=k[q]?0:1;S.kt=k;S.ktSeq=null;S.done=k.every(Boolean)?1:0;showAct();counts();poke();wake();}
@@ -3614,7 +3614,7 @@ setTimeout(liveStart,0);
 /* ---------- Self-update (the copy served from GitHub through Vercel). Each build writes version.json beside index.html and
    stamps the same id here. When a newer build is online, the page reloads itself at a quiet moment and resumes the same
    scene and step. A live operator is never reloaded mid-broadcast: a small notice offers it instead. ---------- */
-const BUILD='a41889e8d7e2';
+const BUILD='ae46ff3b52db';
 (()=>{if(!/^https?:$/.test(location.protocol)||/claude/i.test(location.hostname))return;
   const KR='protokol-resume',KT='protokol-upd';let pend=0,quiet=Date.now(),off=0,tried='';try{tried=sessionStorage.getItem(KT)||'';}catch(e){}
   ['pointerdown','keydown','wheel','touchstart'].forEach(t=>addEventListener(t,()=>{quiet=Date.now();},{passive:true,capture:true}));

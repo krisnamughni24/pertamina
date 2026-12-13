@@ -267,7 +267,7 @@ const KTI={what:'<path d="M12 3c3.5 4.2 6 7.6 6 10.6A6 6 0 0 1 6 13.6C6 10.6 8.5
 const KT=[['what','Apa','Pasokan BBM kurang','pasokan masuk hingga 154%','Warga tetap mengantre','stok SPBU tipis 4–11 Okt',24],
  ['where','Di mana','Lonjakan musiman','','Gangguan tak terduga','petugas SPBU belum berpedoman',4],
  ['when','Kapan','Setelah 17 Oktober','','13–17 Oktober','puncak krisis 14–15 Okt',8],
- ['how','Sejauh apa','SPBU siap melayani','','13 hari','warga menunggu 4–8 jam',16]];
+ ['how','Sejauh apa','SPBU siap melayani','','13 hari','warga menunggu 4–8 jam',21]];
 /* each card flips on its own; the reveal button flips the rest in sequence. Flipping all four counts as the reveal */
 const ktOn=q=>!!(S.kt&&S.kt[q]);
 function ktFlip(q){const k=(S.kt||[0,0,0,0]).slice();k[q]=k[q]?0:1;S.kt=k;S.ktSeq=null;S.done=k.every(Boolean)?1:0;showAct();counts();poke();wake();}

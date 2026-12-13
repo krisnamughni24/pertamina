@@ -31,7 +31,7 @@ let paused=false,lastC=null;
 api.pause=v=>{if(paused===v)return;paused=v;if(!v){last=performance.now();wake();}};
 api.project=id=>{const o=OBJ[id];if(!o||!lastC)return null;const p=o[3]().clone().sub(F);return[p.dot(RT)*px+lastC.x,lastC.y-p.dot(UP)*px];};
 function frame(now){
-  raf=0;if(paused||roadOwn)return;const real=Math.max(0,(now-last)/1000)||.016,dt=Math.min(.2,real);if(real<.5)pace(real);last=now;time+=dt;let move=false;
+  raf=0;if(paused||roadOwn)return;if(Wd<2||Hd<2){last=now;return;}const real=Math.max(0,(now-last)/1000)||.016,dt=Math.min(.2,real);if(real<.5)pace(real);last=now;time+=dt;let move=false;
   const t=Math.max(0,Math.min(NV-1,deck.scrollLeft/deck.clientWidth)),p0=Math.floor(t+1e-4),fr=Math.max(0,t-p0),i0=KEEP[p0],i1=KEEP[Math.min(NV-1,p0+1)];
   if(tick(dt,time))move=true;
   let c,bk=0;
@@ -41,7 +41,7 @@ function frame(now){
     if(fl){fl.t=Math.min(1,fl.t+dt/fl.d);const u=fl.t,q=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;c=mix(fl.a,g,q);c.s-=fl.up*Math.sin(Math.PI*q);bk=fl.z*(1-q)+fl.b*Math.sin(Math.PI*q);if(u>=1)fl=null;move=true;}
     else if(G&&!calm.matches){const far=G.f.distanceTo(g.f)*Math.exp(Math.min(G.s,g.s))/Math.max(Wd,Hd);c=mix(G,g,1-Math.exp(-dt*(far>.4?3:5)));if(c.f.distanceTo(g.f)<.01&&Math.abs(c.s-g.s)<.002&&Math.abs(c.y-g.y)<.2&&Math.abs(c.x-g.x)<.2)c=g;else move=true;}
     else c=g;}
-  G={f:c.f.clone(),s:c.s,x:c.x,y:c.y,p:c.p,a:bk};
+  if(!isFinite(c.s)||!isFinite(c.x)||!isFinite(c.y)){G=null;return;}G={f:c.f.clone(),s:c.s,x:c.x,y:c.y,p:c.p,a:bk};
   /* Drift like a hovering helicopter: a slow swing round the scene */
   const hv=[0,1,11,22].includes(S.i);amb+=((lively()&&!S.sel&&!S.sheet&&!isMoved()&&!pts.size?1:0)-amb)*(1-Math.exp(-dt*1.6));
   az=bk+amb*(S.i===0?.17:hv?.1:.06)*Math.sin(time*.19);if(amb>.01){c.s+=amb*.014*Math.sin(time*.31);move=true;}

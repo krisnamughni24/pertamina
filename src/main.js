@@ -195,7 +195,7 @@ const GSX=[['Stok SPBU Bali · 1–14 Oktober','Stok turun **dua minggu**.','',[
  ['Sales in dan sales out','Pasokan **pulih** sejak 12 Oktober.','Stok tetap rendah.',[]],
  ['13–16 Oktober','**Panic buying**.','',[]],
  ['17 Oktober','Pembatasan **baru berlaku**.','Setelah panic buying. Stok kembali naik.',[]],
- ['4–10 Oktober','Tanda **sudah ada**.','Kiriman 59% dan 49%. Tujuh hari tanpa tindakan.',[]],
+ ['4–10 Oktober','Tanda **sudah ada**.','Kiriman 59% dan 49%. Tujuh hari tindakan belum berdampak.',[]],
  ['11–17 Oktober','Minggu **keputusan**.','Akar masalah: keputusan tanpa pemicu terukur.',[]]],
  GSB=['Munculkan sales','Tandai panic buying','Lihat pembatasan','Lihat tandanya','Minggu keputusan'];
 function gsShow(){const g=S.gs||0,x=GSX[g];$('#gsw').textContent=x[0];$('#gsh').innerHTML=bk(x[1]);$('#gsp').textContent=x[2];$('#gsp').hidden=!x[2];

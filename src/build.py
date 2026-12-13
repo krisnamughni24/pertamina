@@ -23,5 +23,9 @@ import viewer; sh=viewer.apply(sh); m=m.replace('const SVT=0;',viewer.JS,1)
 sh=sh.replace(k,'<button id="film" aria-pressed="false" aria-label="Putar sebagai film"><svg viewBox="0 0 24 24"><path class="a" d="M7 5l12 7-12 7z" fill="currentColor"/><path class="b" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>\n'+k)
 import re as _re; sh=_re.sub(r'<button class="t" id="nb".*?</button>\n?','',sh,count=1,flags=_re.S).replace('<div id="note" hidden></div>\n','',1); assert 'id="nb"' not in sh and 'id="note"' not in sh
 from fxcss import fx_css
-open('../index.html','w').write(fx_css(h+sh+'<style>\n'+open('gd.css').read()+'</style>\n'+'<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>\n'+m+'</script>\n</body>\n</html>\n'))
+import hashlib
+out=fx_css(h+sh+'<style>\n'+open('gd.css').read()+'</style>\n'+'<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>\n'+m+'</script>\n</body>\n</html>\n')
+# build id: the page polls version.json and updates itself when a newer build is deployed
+assert out.count('@@BUILD@@')==1;bid=hashlib.sha1(out.encode()).hexdigest()[:12];out=out.replace('@@BUILD@@',bid)
+open('../index.html','w').write(out);open('../version.json','w').write(json.dumps({'v':bid})+'\n')
 print(subprocess.run(['node','--check','app.js'],capture_output=True,text=True).stderr[:800] or 'ok')

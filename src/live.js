@@ -160,3 +160,22 @@ async function liveStart(){
   setInterval(()=>{if(LIVE.role==='view'){liveLock();if(++LIVE.tick%4===0&&Date.now()-LIVE.heard<60000)liveHi();}liveBadge();},5000);
   addEventListener('pagehide',()=>{if(LIVE.role==='op')liveLeave(0);});}
 setTimeout(liveStart,0);
+/* ---------- Self-update (the copy served from GitHub through Vercel). Each build writes version.json beside index.html and
+   stamps the same id here. When a newer build is online, the page reloads itself at a quiet moment and resumes the same
+   scene and step. A live operator is never reloaded mid-broadcast: a small notice offers it instead. ---------- */
+const BUILD='@@BUILD@@';
+(()=>{if(!/^https?:$/.test(location.protocol)||/claude/i.test(location.hostname))return;
+  const KR='protokol-resume',KT='protokol-upd';let pend=0,quiet=Date.now(),off=0,tried='';try{tried=sessionStorage.getItem(KT)||'';}catch(e){}
+  ['pointerdown','keydown','wheel','touchstart'].forEach(t=>addEventListener(t,()=>{quiet=Date.now();},{passive:true,capture:true}));
+  /* after an update: back to the same scene and step (followers take the operator's state instead) */
+  try{const r=JSON.parse(sessionStorage.getItem(KR)||'null');sessionStorage.removeItem(KR);
+    if(r&&r.s&&Date.now()-r.at<120000){let n=0;const t=setInterval(()=>{if(!LIVE&&++n<20)return;clearInterval(t);
+      if(LIVE&&LIVE.role==='view'&&liveOnAir())return;const L=LIVE;if(!L)LIVE={mute:0};try{liveApply(r.s);}catch(e){}if(!L)LIVE=null;},150);}}catch(e){}
+  const now=v=>{try{sessionStorage.setItem(KT,v);sessionStorage.setItem(KR,JSON.stringify({at:Date.now(),s:liveSnap()}));}catch(e){}location.reload();};
+  const note=v=>{if($('#updn'))return;const b=document.createElement('button');b.id='updn';b.type='button';b.className='updn';b.textContent='Versi baru tersedia · Muat ulang';b.onclick=()=>now(v);($('#frame')||document.body).appendChild(b);};
+  const apply=()=>{if(!pend)return;if(LIVE&&LIVE.role==='op'){note(pend);return;}
+    if(document.hidden||(LIVE&&LIVE.role==='view'&&liveOnAir())||(!film&&!S.sheet&&Date.now()-quiet>15000))now(pend);};
+  const check=async()=>{if(off||pend)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok){if(r.status===404)off=1;return;}
+    const j=await r.json();if(j&&j.v&&j.v!==BUILD&&j.v!==tried){pend=j.v;apply();}}catch(e){}};
+  setTimeout(check,8000);setInterval(check,60000);setInterval(apply,3000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)apply();else check();});addEventListener('online',check);})();

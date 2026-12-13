@@ -31,8 +31,10 @@ The page is assembled from the parts in `src/`:
 
 ```
 cd src
-python3 build.py     # writes ../index.html
+python3 build.py     # writes ../index.html and ../version.json
 ```
+
+Every build stamps an id into `index.html` and writes the same id to `version.json`. An open page checks `version.json` every minute; when a newer build is deployed it reloads itself at a quiet moment (no input for 15 s, film not playing, appendix closed, or the tab hidden) and returns to the same scene and step. Live followers update at once and take the operator's state again; a live operator only gets a "Versi baru tersedia" button, so a broadcast is never cut. Commit `version.json` together with `index.html`.
 
 | file | role |
 | --- | --- |

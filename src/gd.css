@@ -114,3 +114,5 @@ input[type=range]::-moz-range-thumb{background:var(--navy)}
 #hud{right:46px}
 @media(max-width:819px){#hud{top:38px;right:8px}}
 #live.view{top:4px;right:4px}
+/* self-update notice (operator only) */
+.updn{position:fixed;z-index:96;left:50%;bottom:56px;transform:translateX(-50%);padding:9px 16px;border-radius:99px;background:var(--navy);color:#fff;font:600 13px "Libre Franklin",sans-serif;box-shadow:0 6px 20px #0b2d5b40}

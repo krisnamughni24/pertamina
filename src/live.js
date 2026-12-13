@@ -56,7 +56,9 @@ const LIVE_SKIP='#live,#live *,#pind,#pind *,#pinmenu,#pinmenu *,#ltoast,#full,#
 
 /* receiving: verify the signature, then follow the newest operator session in order */
 function liveRecv(topic,txt,retained){
-  if(topic===LIVE.T+'/hi'){if(LIVE.role!=='op')return;try{const h=JSON.parse(txt);if(h&&typeof h.c==='string'&&h.c.length<40&&LIVE.hi.size<600)LIVE.hi.set(h.c,Date.now());}catch(e){}return;}
+  if(topic===LIVE.T+'/hi'){if(LIVE.role!=='op')return;try{const h=JSON.parse(txt);if(h&&typeof h.c==='string'&&h.c.length<40&&LIVE.hi.size<600)LIVE.hi.set(h.c,Date.now());
+    /* a page that just opened asks for the state: answer now rather than at the next heartbeat */
+    if(h&&h.n&&LIVE.on&&Date.now()-(LIVE.ans||0)>1500){LIVE.ans=Date.now();liveTell({k:'snap',s:liveSnap()});}}catch(e){}return;}
   if(!txt||txt.length>300000)return;let w;try{w=JSON.parse(txt);}catch(e){return;}
   if(!w||typeof w.b!=='string'||typeof w.s!=='string')return;
   LIVE.vq=LIVE.vq.then(async()=>{let ok=false;try{ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},LIVE.pk,b64d(w.s),new TextEncoder().encode(w.b));}catch(e){}
@@ -72,7 +74,7 @@ function liveGot(m,retained){if(!m||typeof m!=='object'||typeof m.seq!=='number'
   if(retained&&(m.away||age>45000))return;                           /* late joiner: only a fresh snapshot of an operator on air */
   if(now-LIVE.heard>60000)liveHi();
   LIVE.last=m.seq;LIVE.heard=now;if(m.k!=='away')LIVE.away=m.away?1:0;liveDo(m);liveLock();liveBadge();}
-function liveHi(){LIVE.relays.forEach(r=>r.pub(LIVE.T+'/hi',JSON.stringify({c:LIVE.cid}),false));}
+function liveHi(need){LIVE.relays.forEach(r=>r.pub(LIVE.T+'/hi',JSON.stringify(need?{c:LIVE.cid,n:1}:{c:LIVE.cid}),false));}
 
 function liveRole(r){LIVE.role=r;root.classList.toggle('operator',r==='op');liveLock();liveBadge();}
 /* followers are locked only while an operator is on air; with nobody on air the page can be explored */
@@ -156,8 +158,9 @@ async function liveStart(){
   $('#pinf').onsubmit=pinSubmit;$('#pinx').onclick=()=>$('#pind').hidden=true;$('#pind').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();$('#pind').hidden=true;}});
   $('#pmon').onclick=()=>{LIVE.on=!LIVE.on;liveSend('ev',{k:'away',v:LIVE.on?0:1,seq:++LIVE.seq},false);if(LIVE.on)liveTell({k:'snap',s:liveSnap()});else liveSave();$('#pinmenu').hidden=true;liveBadge();};
   $('#pmout').onclick=()=>liveLeave(0);
-  LIVE.relays=LIVE_RELAYS.map(u=>Relay(u,LIVE.T+'/+',liveRecv,()=>{liveBadge();if(LIVE.role==='op'&&LIVE.on&&liveUp())liveTell({k:'snap',s:liveSnap()});}));liveBadge();
-  setInterval(()=>{if(LIVE.role==='view'){liveLock();if(++LIVE.tick%4===0&&Date.now()-LIVE.heard<60000)liveHi();}liveBadge();},5000);
+  LIVE.relays=LIVE_RELAYS.map(u=>Relay(u,LIVE.T+'/+',liveRecv,()=>{liveBadge();if(LIVE.role==='op'&&LIVE.on&&liveUp())liveTell({k:'snap',s:liveSnap()});
+    if(LIVE.role==='view'&&!liveOnAir())setTimeout(()=>liveHi(1),400);}));liveBadge();
+  setInterval(()=>{if(LIVE.role==='view'){liveLock();++LIVE.tick;if(!liveOnAir()){if(LIVE.tick%2===0&&liveUp())liveHi(1);}else if(LIVE.tick%4===0)liveHi();}liveBadge();},5000);
   addEventListener('pagehide',()=>{if(LIVE.role==='op')liveLeave(0);});}
 setTimeout(liveStart,0);
 /* ---------- Self-update (the copy served from GitHub through Vercel). Each build writes version.json beside index.html and

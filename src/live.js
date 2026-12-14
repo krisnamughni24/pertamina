@@ -89,11 +89,13 @@ function liveLock(){const on=!!LIVE&&liveOnAir();if(on===root.classList.contains
 function liveUp(){return LIVE.relays.some(r=>r.up());}
 function liveBadge(){const b=$('#live');if(!b||!LIVE)return;const up=liveUp();
   if(LIVE.role==='op'){const t=Date.now()-50000;let n=0;LIVE.hi.forEach((v,k)=>{if(v>t)n++;else LIVE.hi.delete(k);});
-    b.hidden=false;b.className='lv op'+(LIVE.on&&up?' on':'');
-    b.innerHTML=!up?'<i></i><b>Menyambung ulang…</b>':`<i></i><b>${LIVE.on?'Siaran':'Siaran dijeda'}</b><span>${n?n+' penonton':'belum ada penonton'}</span>`;
-    b.title='Anda operator. Ketuk untuk menjeda atau keluar.';return;}
+    /* operator: the same corner dot. Green and pulsing = on air, amber = paused, grey = reconnecting; tap it for the menu */
+    LIVE.st_=!up?'Menyambung ulang…':`${LIVE.on?'Siaran berjalan':'Siaran dijeda'} · ${n?n+' penonton':'belum ada penonton'}`;
+    b.hidden=false;b.className='lv op dot'+(!up?' wait':LIVE.on?' on':' pause');
+    b.innerHTML=`<i></i><b>${LIVE.st_}</b>`;b.setAttribute('aria-expanded',!$('#pinmenu').hidden);
+    b.title=`Anda operator · ${LIVE.st_}. Ketuk untuk menjeda atau menyelesaikan siaran.`;pmSync();return;}
   /* followers: only a dot at the top right. Green = following the operator, red = free (no operator on air); tap it to sign in */
-  const on=liveOnAir();b.hidden=false;b.className='lv view'+(on?' on':'');
+  const on=liveOnAir();b.hidden=false;b.className='lv view dot'+(on?' on':'');b.removeAttribute('aria-expanded');
   b.innerHTML=`<i></i><b>${on?'Mengikuti operator':'Tanpa operator'}</b>`;
   b.title=on?'Mengikuti operator':(up?'Tanpa operator, bebas menjelajah.':'Belum tersambung ke server siaran.')+' Ketuk untuk masuk sebagai operator.';}
 function liveRefresh(){[showDay,show4,tqShow,fmShow,gsShow,hwShow,showStage,showSim,showBr,showProt,showOpt,showClock,showMon,show5,show6,showAct,labUI].forEach(f=>{try{f();}catch(e){}});try{LS.sync&&LS.sync();}catch(e){}poke();wake();}
@@ -111,7 +113,7 @@ function liveDo(m){LIVE.mute=1;try{
   else if(m.k==='sheet'&&typeof m.n==='number')sheet(m.n);
   else if(m.k==='lab')liveLab(m);
   else if(m.k==='snap')liveApply(m.s);
-  else if(m.k==='away'){LIVE.away=m.v?1:0;}
+  else if(m.k==='away'){const was=!LIVE.away;LIVE.away=m.v?1:0;if(m.end&&was&&LIVE.away)liveToast('Siaran selesai.');}
   else if(m.k==='click'||m.k==='in'){let n=0;const run=()=>{const el=liveFind(m.p);if(!el){if(++n<8)setTimeout(run,150);return;}LIVE.mute=1;try{
       if(m.k==='in'){if('checked' in m)el.checked=!!m.checked;if(typeof m.v==='string')el.value=m.v;el.dispatchEvent(new Event(m.t==='change'?'change':'input',{bubbles:true}));}
       else{const r=el.getBoundingClientRect(),x=r.left+r.width*(+m.fx||.5),y=r.top+r.height*(+m.fy||.5);el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:x,clientY:y}));}}catch(e){}LIVE.mute=0;};run();}
@@ -134,7 +136,11 @@ async function pinSubmit(e){e.preventDefault();const p1=$('#pin1').value.trim(),
   msg.textContent='Memeriksa PIN…';btn.disabled=true;let sk=null;try{sk=await liveUnlock(p1);}catch(err){}btn.disabled=false;
   if(!sk){if(++pinTries>=5){pinWait=Date.now()+30000;pinTries=0;}msg.textContent='PIN salah.';return;}
   pinTries=0;$('#pind').hidden=true;LIVE.sk=sk;liveBecomeOp();}
-function pinMenu(){const m=$('#pinmenu');m.hidden=!m.hidden;$('#pmon').textContent=LIVE.on?'Jeda siaran':'Lanjutkan siaran';}
+function pinMenu(open){const m=$('#pinmenu');m.hidden=open===undefined?!m.hidden:!open;$('#pmcf').hidden=true;$('#pmmain').hidden=false;pmSync();
+  const b=$('#live');if(b&&LIVE.role==='op')b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden)setTimeout(()=>$('#pmon').focus(),20);}
+function pmSync(){const m=$('#pinmenu');if(!m||m.hidden)return;$('#pmst').textContent=LIVE.st_||'';$('#pmon').textContent=LIVE.on?'Jeda siaran':'Lanjutkan siaran';}
+/* end the broadcast for everyone: followers are released and this device goes back to being a follower */
+function liveEnd(){liveLeave(0);liveToast('Siaran selesai. Penonton kini bebas menjelajah.');}
 function liveToast(t){const e=$('#ltoast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,4200);}
 function liveBecomeOp(){LIVE.sid=liveId(8);LIVE.mine.add(LIVE.sid);LIVE.seq=0;LIVE.since=nowC();LIVE.on=1;LIVE.hi.clear();liveRole('op');
   if(!LIVE.capOn){LIVE.capOn=1;
@@ -147,8 +153,8 @@ function liveBecomeOp(){LIVE.sid=liveId(8);LIVE.mine.add(LIVE.sid);LIVE.seq=0;LI
   liveTell({k:'snap',s:liveSnap()});}
 /* quiet: another operator took over, so send nothing that would disturb their broadcast */
 function liveLeave(quiet){clearTimeout(LIVE.st);
-  if(!quiet){liveSend('ev',{k:'away',v:1,seq:++LIVE.seq},false);const T=LIVE.T;LIVE.q=LIVE.q.then(()=>LIVE.relays.forEach(r=>r.pub(T+'/st','',true)));}
-  LIVE.sk=null;LIVE.fsid='';LIVE.fos=0;LIVE.last=0;LIVE.away=0;liveRole('view');$('#pinmenu').hidden=true;}
+  if(!quiet){liveSend('ev',{k:'away',v:1,end:1,seq:++LIVE.seq},false);const T=LIVE.T;LIVE.q=LIVE.q.then(()=>LIVE.relays.forEach(r=>r.pub(T+'/st','',true)));}
+  LIVE.sk=null;LIVE.fsid='';LIVE.fos=0;LIVE.last=0;LIVE.away=0;pinMenu(false);liveRole('view');}
 async function liveStart(){
   if(!window.WebSocket||!(window.crypto&&crypto.subtle)||!LIVE_KEY||!LIVE_KEY.pub||!LIVE_KEY.topic)return;
   LIVE={role:'view',on:1,seq:0,last:0,heard:0,mute:0,away:0,sid:'',fsid:'',fos:0,since:0,mine:new Set(),tick:0,sk:null,pk:null,T:LIVE_KEY.topic,relays:[],hi:new Map(),cid:liveId(8),q:Promise.resolve(),vq:Promise.resolve()};
@@ -158,12 +164,19 @@ async function liveStart(){
   const ui=document.createElement('div');ui.innerHTML=`<div id="pind" class="pind" role="dialog" aria-modal="true" aria-labelledby="pint" hidden><form id="pinf" class="pinc" autocomplete="off"><h3 id="pint"></h3><p id="pins"></p>
    <label><span>PIN</span><input id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off"></label>
    <p id="pinm" class="pinm" role="alert"></p><div class="row"><button class="btn" type="submit">Masuk</button><button class="btn alt" type="button" id="pinx">Batal</button></div></form></div>
-   <div id="pinmenu" class="pinmenu" hidden><button type="button" id="pmon"></button><button type="button" id="pmout">Keluar dari operator</button></div><div id="ltoast" class="ltoast" role="status" hidden></div>`;
+   <div id="pinmenu" class="pinmenu" hidden><p id="pmst" class="pmst"></p><div id="pmmain" class="pmg"><button type="button" id="pmon"></button><button type="button" id="pmend" class="pmend">Selesaikan siaran</button></div>
+   <div id="pmcf" class="pmg" hidden><p class="pmq">Akhiri siaran untuk semua penonton?</p><button type="button" id="pmno">Batal</button><button type="button" id="pmyes" class="pmend">Ya, selesaikan</button></div></div><div id="ltoast" class="ltoast" role="status" hidden></div>`;
   /* the PIN dialog covers the real screen; the menu and toast live in the (possibly scaled) frame beside the pill */
   const host=$('#frame')||document.body;[...ui.children].forEach(c=>(c.id==='pind'?document.body:host).appendChild(c));
   $('#pinf').onsubmit=pinSubmit;$('#pinx').onclick=()=>$('#pind').hidden=true;$('#pind').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();$('#pind').hidden=true;}});
-  $('#pmon').onclick=()=>{LIVE.on=!LIVE.on;liveSend('ev',{k:'away',v:LIVE.on?0:1,seq:++LIVE.seq},false);if(LIVE.on)liveTell({k:'snap',s:liveSnap()});else liveSave();$('#pinmenu').hidden=true;liveBadge();};
-  $('#pmout').onclick=()=>liveLeave(0);
+  $('#pmon').onclick=()=>{LIVE.on=!LIVE.on;liveSend('ev',{k:'away',v:LIVE.on?0:1,seq:++LIVE.seq},false);if(LIVE.on)liveTell({k:'snap',s:liveSnap()});else liveSave();pinMenu(false);liveBadge();};
+  /* "Batal" takes the place of "Selesaikan siaran" and a fast second tap is ignored, so a double tap cannot end the broadcast */
+  $('#pmend').onclick=()=>{$('#pmmain').hidden=true;$('#pmcf').hidden=false;LIVE.cfAt=Date.now();$('#pmno').focus();};
+  $('#pmno').onclick=()=>{$('#pmcf').hidden=true;$('#pmmain').hidden=false;$('#pmend').focus();};
+  $('#pmyes').onclick=()=>{if(Date.now()-(LIVE.cfAt||0)>400)liveEnd();};
+  /* the menu closes on Escape or a tap anywhere else */
+  $('#pinmenu').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();pinMenu(false);$('#live').focus();}});
+  document.addEventListener('pointerdown',e=>{const m=$('#pinmenu');if(m.hidden)return;const t=e.target;if(t instanceof Element&&t.closest('#pinmenu,#live'))return;pinMenu(false);},true);
   LIVE.relays=LIVE_RELAYS.map(u=>Relay(u,LIVE.T+'/+',liveRecv,()=>{liveBadge();if(LIVE.role==='op'&&LIVE.on&&liveUp())liveTell({k:'snap',s:liveSnap()});
     if(LIVE.role==='view'&&!liveOnAir())setTimeout(()=>liveHi(1),400);}));liveBadge();
   setInterval(()=>{if(LIVE.role==='view'){liveLock();++LIVE.tick;if(!liveOnAir()){if(LIVE.tick%2===0&&liveUp())liveHi(1);}else if(LIVE.tick%4===0)liveHi();}liveBadge();},5000);

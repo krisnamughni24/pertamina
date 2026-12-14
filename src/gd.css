@@ -98,12 +98,25 @@ input[type=range]::-moz-range-thumb{background:var(--navy)}
 /* landscape: keep the caption clear of the page header */
 .s:not(.gdcov):not(.fin) .cap{padding-top:74px}
 @media(max-width:819px){.s:not(.gdcov):not(.fin) .cap{padding-top:18px}}
-/* live, follower side: a single dot in the top right corner; the words stay for screen readers only */
-#live.view{position:fixed;top:6px;right:6px;z-index:6;width:28px;height:28px;padding:0;justify-content:center;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer}
-.locked #live.view{background:transparent;box-shadow:none}
-#live.view i{width:11px;height:11px;background:#e31e24;box-shadow:0 0 0 2px #fff,0 1px 4px #0b2d5b40;animation:none}
+/* live: a single dot in the top right corner, for followers and the operator alike; the words stay for screen readers only */
+#live.dot{position:fixed;top:6px;right:6px;z-index:6;width:28px;height:28px;padding:0;justify-content:center;border-radius:50%;background:transparent;box-shadow:none;cursor:pointer}
+.locked #live.dot{background:transparent;box-shadow:none}
+#live.dot i{width:11px;height:11px;background:#e31e24;box-shadow:0 0 0 2px #fff,0 1px 4px #0b2d5b40;animation:none}
 #live.view.on i{background:var(--s0)}
-#live.view b{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#live.dot b{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* operator: green and pulsing while on air, amber while paused, grey while reconnecting */
+#live.op.on i{background:var(--s0);animation:opp 1.8s ease-out infinite}
+#live.op.pause i{background:var(--s1)}
+#live.op.wait i{background:#9aa5b4}
+@keyframes opp{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px #2e8b5799}75%,100%{box-shadow:0 0 0 2px #fff,0 0 0 10px #2e8b5700}}
+@media(prefers-reduced-motion:reduce){#live.op.on i{animation:none}}
+html[data-motion="soft"] #live.op.on i{animation:none}
+/* the operator's menu drops down from the dot */
+.pinmenu{top:38px;right:6px;bottom:auto;min-width:220px;gap:2px}
+.pinmenu .pmg{display:grid;gap:2px}.pinmenu .pmg[hidden]{display:none}
+.pmst{margin:0;padding:8px 14px 9px;border-bottom:1px solid var(--hair);font:500 12.5px/1.35 "Libre Franklin",sans-serif;color:var(--mute)}
+.pmq{margin:0;padding:9px 14px 4px;font:500 13.5px/1.4 "Libre Franklin",sans-serif;color:var(--text)}
+.pinmenu .pmend{color:var(--red)}
 /* lab panel: the flags (Tutup malam, Stok habis, Ganjil-genap) always sit at the right end of the top row,
    stacked when there are two, in both modes, so the panel never changes height */
 .lp-top{flex-wrap:nowrap}
@@ -113,6 +126,7 @@ input[type=range]::-moz-range-thumb{background:var(--navy)}
 /* keep the corner free for the follower dot */
 #hud{right:46px}
 @media(max-width:819px){#hud{top:38px;right:8px}}
-#live.view{top:4px;right:4px}
+#live.dot{top:4px;right:4px}
+.pinmenu{top:34px;right:4px}
 /* self-update notice (operator only) */
 .updn{position:fixed;z-index:96;left:50%;bottom:56px;transform:translateX(-50%);padding:9px 16px;border-radius:99px;background:var(--navy);color:#fff;font:600 13px "Libre Franklin",sans-serif;box-shadow:0 6px 20px #0b2d5b40}
